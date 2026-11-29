@@ -82,6 +82,12 @@
             <span class="menu-name">{{ resolveMenuLabel(item.labelKey) }}</span>
           </a>
         </li>
+        <li class="nav-item">
+          <button class="nav-link nav-link-button" type="button" (click)="shareApp()">
+            <i class="menu-icon bi bi-share"></i>
+            <span class="menu-name">{{ 'MENU.SHARE_APP' | translate }}</span>
+          </button>
+        </li>
         <li class="nav-item" *ngIf="isLoggedIn">
           <button class="nav-link nav-link-button" type="button" (click)="logout()">
             <i class="menu-icon bi bi-box-arrow-right"></i>

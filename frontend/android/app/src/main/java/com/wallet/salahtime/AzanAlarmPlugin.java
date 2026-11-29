@@ -2,6 +2,8 @@ package com.wallet.salahtime;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -22,6 +24,66 @@ import org.json.JSONObject;
  */
 @CapacitorPlugin(name = "AzanAlarm")
 public class AzanAlarmPlugin extends Plugin {
+
+    /** Azan picker preview (CR-032): plays res/raw on the media stream, so the APK needs no web copy of the mp3s. */
+    private MediaPlayer previewPlayer;
+
+    /** { sound: raw resource name without extension, e.g. "adhan_makkah" }. Emits "previewEnded" when it finishes. */
+    @PluginMethod
+    public void preview(PluginCall call) {
+        String sound = call.getString("sound", "");
+        int resId = sound == null || sound.isEmpty()
+                ? 0
+                : getContext().getResources().getIdentifier(sound, "raw", getContext().getPackageName());
+        if (resId == 0) {
+            call.reject("Unknown azan sound: " + sound);
+            return;
+        }
+        releasePreview();
+        try {
+            MediaPlayer player = new MediaPlayer();
+            player.setAudioAttributes(new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build());
+            player.setDataSource(getContext(), Uri.parse("android.resource://" + getContext().getPackageName() + "/" + resId));
+            player.setOnCompletionListener(done -> {
+                releasePreview();
+                notifyListeners("previewEnded", new JSObject());
+            });
+            player.prepare();
+            player.start();
+            previewPlayer = player;
+            call.resolve();
+        } catch (Exception error) {
+            releasePreview();
+            call.reject("Unable to play the azan preview", error);
+        }
+    }
+
+    @PluginMethod
+    public void stopPreview(PluginCall call) {
+        releasePreview();
+        call.resolve();
+    }
+
+    private void releasePreview() {
+        if (previewPlayer != null) {
+            try {
+                previewPlayer.stop();
+            } catch (IllegalStateException ignored) {
+                // not started yet
+            }
+            previewPlayer.release();
+            previewPlayer = null;
+        }
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        releasePreview();
+        super.handleOnDestroy();
+    }
 
     /** { alarms: [{ id, at (ms), title, body, city, timeLabel, sound, stopLabel, swipeLabel }] } — replaces all. */
     @PluginMethod

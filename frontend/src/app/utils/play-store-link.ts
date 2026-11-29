@@ -5,10 +5,16 @@ import { environment } from 'src/environments/environment';
  * installs that came from the website and from which section.
  *   medium   – where the link sits: 'banner' (bottom bar), 'header' (Play icon) or 'home'
  *              (NF-020 website home page cards) or 'card' (CR-021 prayer-times page)
+ *              or 'share' (NF-031 invite a friend)
  *   path     – the current router URL; its first segment becomes the campaign (home for '/')
+ *   source   – 'website', or 'app' when the link is made inside the Android app (NF-031 shares)
  */
-export function playStoreLink(medium: 'banner' | 'header' | 'home' | 'card', path: string): string {
-  const referrer = `utm_source=website&utm_medium=${medium}&utm_campaign=${siteSection(path)}`;
+export function playStoreLink(
+  medium: 'banner' | 'header' | 'home' | 'card' | 'share',
+  path: string,
+  source: 'website' | 'app' = 'website'
+): string {
+  const referrer = `utm_source=${source}&utm_medium=${medium}&utm_campaign=${siteSection(path)}`;
   return `${environment.playStoreUrl}&referrer=${encodeURIComponent(referrer)}`;
 }
 

@@ -232,7 +232,8 @@ export class SalahDetailDialogComponent implements OnInit, OnChanges, OnDestroy 
       'Sunnah Ghair Muâ€™akkadah': 'SUNNAH_GHAIR_MUAKKADAH',
       'Sunnah': 'SUNNAH',
       'Fard': 'FARD',
-      'Nafl': 'NAFL'
+      'Nafl': 'NAFL',
+      'Wajib (Witr)': 'WAJIB_WITR'
     };
 
     return labelMap[label] ?? null;

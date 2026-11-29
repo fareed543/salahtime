@@ -117,6 +117,7 @@
     "CALENDAR": "Calendar"
   },
   "MENU": {
+    "SHARE_APP": "SalahTime share cheyandi",
     "HOME": "Home",
     "LOGIN": "Login",
     "LOGOUT": "Logout",
@@ -158,6 +159,17 @@
     "NOTIFICATIONS": "Notifications"
   },
   "DASHBOARD": {
+    "HERO": {
+      "NOW": "Ippudu",
+      "NEXT": "Tarvata",
+      "TODAYS_PRAYERS": "Eeroju namazulu",
+      "MARK_ALL": "Anni chadivaanu",
+      "NOW_TILL": "Ippudu · {{time}} varaku",
+      "TO_NEXT": "{{name}} varaku",
+      "AZAN_ON": "Azan on",
+      "AZAN_OFF": "Azan off",
+      "COUNT": "{{total}} lo {{count}}"
+    },
     "PAGE_TITLE": "Eeroju Namaz samayaalu",
     "MARK_ALL_AS_PRAYED": "Anni Namaz chesinatlugaa gurtinchu",
     "TRACKED_COUNT": "{{count}}/{{total}} track cheyabadinavi",
@@ -265,7 +277,8 @@
       "SUNNAH_GHAIR_MUAKKADAH": "Sunnat Ghair Muakkada",
       "SUNNAH": "Sunnat",
       "FARD": "Farz",
-      "NAFL": "Nafil"
+      "NAFL": "Nafil",
+      "WAJIB_WITR": "Wajib (Witr)"
     },
     "CONTENT": {
       "sahri": {
@@ -326,7 +339,7 @@
       },
       "isha": {
         "TIME_TEXT": "Sandhyaa kaanti purtigaa maayamaina tarvata ardharaatri varaku (leda Fajr ku mundu varaku).",
-        "NOTE": "Witr Isha tarvata 3 rakaat lu, saadhaaranamgaa 2 + 1 roopamlo chestaaru.",
+        "NOTE": "Witr wajib: 3 rakaat lu oke salam tho, moodava rakaat lo ruku ki mundu Dua-e-Qunoot.",
         "REMINDER_TITLE": "Isha reminder",
         "REMINDER_BODY": "Jamat tho Isha Namaz cheyadamlo apaara pratiphalam undi; idi rojunu ibaadat tho mugistundi."
       },
@@ -1748,5 +1761,15 @@
     "TITLE_WARNING": "Dayachesi tanikhee cheyandi",
     "TITLE_INFO": "Gamanika",
     "TITLE_QUESTION": "Meeru khachchitamga anukuntunnaaraa?"
+  },
+  "SHARE_APP": {
+    "DIALOG_TITLE": "SalahTime share cheyandi",
+    "CARD_TITLE": "Snehitulanu SalahTime ki aahvaaninchandi",
+    "CARD_TEXT": "Khachchitamaina namaz samayaalu, azan alarm mee kutumbam, snehitulatho share cheyandi.",
+    "SHARE": "Share cheyandi",
+    "NOT_NOW": "Ippudu kaadu",
+    "MESSAGE": "Assalamu Alaikum! Khachchitamaina namaz samayaalu, azan alarm, Qibla, Ramzan samayaala kosam nenu SalahTime vaadutunnaanu. Uchithamgaa try cheyandi:",
+    "COPIED": "Invite copy ayindi. Edaina chat lo paste cheyandi.",
+    "FAILED": "Ippudu share cheyadam kudaraledu."
   }
 }

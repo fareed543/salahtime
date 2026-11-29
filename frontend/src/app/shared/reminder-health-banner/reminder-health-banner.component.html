@@ -1,20 +1,12 @@
-<section *ngIf="visible" class="reminder-health-banner" role="status">
-  <span class="reminder-health-icon" aria-hidden="true"><i class="bi bi-alarm"></i></span>
-  <div class="reminder-health-copy">
-    <h2 class="reminder-health-title">{{ 'REMINDER_HEALTH.TITLE' | translate }}</h2>
-    <p class="reminder-health-body">
-      {{ (missing.length ? 'REMINDER_HEALTH.BODY_PERMISSIONS' : 'REMINDER_HEALTH.BODY_QUEUE') | translate }}
-    </p>
-    <p *ngIf="showAutostartHint" class="reminder-health-hint">{{ 'REMINDER_HEALTH.AUTOSTART' | translate }}</p>
-    <button type="button" class="reminder-health-fix" [disabled]="fixing" (click)="fix()">
-      {{ 'REMINDER_HEALTH.FIX' | translate }}
-    </button>
-  </div>
-  <button
-    type="button"
-    class="reminder-health-dismiss"
-    [attr.aria-label]="'REMINDER_HEALTH.DISMISS' | translate"
-    (click)="dismiss()">
-    <i class="bi bi-x-lg"></i>
+<!-- CR-032: prototype "hint" style — one line, Fix; × keeps today's 3-day snooze. Shown on the app Home only. -->
+<section *ngIf="visible" class="rh" role="status">
+  <i class="bi bi-exclamation-triangle-fill rh-icon" aria-hidden="true"></i>
+  <span class="rh-text" [title]="(missing.length ? 'REMINDER_HEALTH.BODY_PERMISSIONS' : 'REMINDER_HEALTH.BODY_QUEUE') | translate">
+    {{ 'REMINDER_HEALTH.TITLE' | translate }}
+    <small *ngIf="showAutostartHint">{{ 'REMINDER_HEALTH.AUTOSTART' | translate }}</small>
+  </span>
+  <button type="button" class="rh-fix" [disabled]="fixing" (click)="fix()">{{ 'REMINDER_HEALTH.FIX' | translate }}</button>
+  <button type="button" class="rh-x" [attr.aria-label]="'REMINDER_HEALTH.DISMISS' | translate" (click)="dismiss()">
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
   </button>
 </section>

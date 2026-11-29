@@ -117,6 +117,7 @@
     "CALENDAR": "Calendar"
   },
   "MENU": {
+    "SHARE_APP": "SalahTime share karein",
     "HOME": "Home",
     "LOGIN": "Login",
     "LOGOUT": "Logout",
@@ -158,6 +159,17 @@
     "NOTIFICATIONS": "Notifications"
   },
   "DASHBOARD": {
+    "HERO": {
+      "NOW": "Abhi",
+      "NEXT": "Agli",
+      "TODAYS_PRAYERS": "Aaj ki namazein",
+      "MARK_ALL": "Sab padh li",
+      "NOW_TILL": "Abhi · {{time}} tak",
+      "TO_NEXT": "{{name}} tak",
+      "AZAN_ON": "Azan on",
+      "AZAN_OFF": "Azan off",
+      "COUNT": "{{total}} mein se {{count}}"
+    },
     "PAGE_TITLE": "Aaj ke Namaz ke samay",
     "MARK_ALL_AS_PRAYED": "Sabhi ko padha hua chinhit karein",
     "TRACKED_COUNT": "{{count}}/{{total}} track kiya gaya",
@@ -265,7 +277,8 @@
       "SUNNAH_GHAIR_MUAKKADAH": "Sunnat Ghair Muakkadah",
       "SUNNAH": "Sunnat",
       "FARD": "Farz",
-      "NAFL": "Nafil"
+      "NAFL": "Nafil",
+      "WAJIB_WITR": "Wajib (Witr)"
     },
     "CONTENT": {
       "sahri": {
@@ -326,7 +339,7 @@
       },
       "isha": {
         "TIME_TEXT": "Shaam ki roshni mitne ke baad aadhi raat tak (ya Fajr se pehle tak).",
-        "NOTE": "Isha ke baad Witr: 3 rakat, aksar 2 + 1 ke roop mein beech mein salam ke saath padhi jati hai.",
+        "NOTE": "Witr wajib hai: 3 rakat ek salam ke saath, teesri rakat mein ruku se pehle Dua-e-Qunoot.",
         "REMINDER_TITLE": "Isha reminder",
         "REMINDER_BODY": "Jamat ke saath Isha padhne mein bada ajr hai aur yeh din ko ibadat mein samapt karti hai."
       },
@@ -1748,5 +1761,15 @@
     "TITLE_WARNING": "Kripya jaanchein",
     "TITLE_INFO": "Soochna",
     "TITLE_QUESTION": "Kya aap nishchit hain?"
+  },
+  "SHARE_APP": {
+    "DIALOG_TITLE": "SalahTime share karein",
+    "CARD_TITLE": "Doston ko SalahTime par bulayein",
+    "CARD_TEXT": "Sahi namaz ke waqt aur azan alarm apne ghar walon aur doston ke saath share karein.",
+    "SHARE": "Share karein",
+    "NOT_NOW": "Abhi nahin",
+    "MESSAGE": "Assalamu Alaikum! Main sahi namaz ke waqt, azan alarm, Qibla aur Ramzan ke waqt ke liye SalahTime use karta hoon. Muft mein try karein:",
+    "COPIED": "Invite copy ho gaya. Kisi bhi chat mein paste karein.",
+    "FAILED": "Abhi share nahin ho saka."
   }
 }

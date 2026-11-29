@@ -1,4 +1,19 @@
-.dashboard-current-time-row {
-  margin-left: 0;
-  margin-right: 0;
+// CR-032 Home hero — current prayer part. Values from the prototype (.ring / .h-now in SalahTime-Menu-Prototype.html).
+.dash-now { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.dash-ring {
+  --p: 0;
+  width: 92px; height: 92px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: conic-gradient(#8fe3cd calc(var(--p) * 1%), rgba(255, 255, 255, .14) 0);
 }
+.dash-ring-inner {
+  width: 76px; height: 76px; border-radius: 50%; background: #1b4f45;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.1;
+}
+.dash-ring-time { font-size: 17px; letter-spacing: .02em; font-variant-numeric: tabular-nums; color: #fff; }
+// !important: the theme's global `small` colour is grey and would win on the dark card.
+.dash-ring-inner small { display: block; font-size: 10px; color: rgba(255, 255, 255, .75) !important; }
+.dash-now-copy { min-width: 0; }
+.dash-now-kicker { color: #8fe3cd !important; font-weight: 700; letter-spacing: .08em; font-size: 10.5px; text-transform: uppercase; }
+.dash-now-name { margin: 2px 0 0; font-size: 26px; font-weight: 800; line-height: 1.1; color: #fff; }
+.dash-now-range { margin: 2px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, .85); }

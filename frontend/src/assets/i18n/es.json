@@ -117,6 +117,7 @@
     "CALENDAR": "Calendario"
   },
   "MENU": {
+    "SHARE_APP": "Compartir SalahTime",
     "HOME": "Inicio",
     "LOGIN": "Iniciar sesión",
     "LOGOUT": "Cerrar sesión",
@@ -158,6 +159,17 @@
     "NOTIFICATIONS": "Notificaciones"
   },
   "DASHBOARD": {
+    "HERO": {
+      "NOW": "Ahora",
+      "NEXT": "Siguiente",
+      "TODAYS_PRAYERS": "Oraciones de hoy",
+      "MARK_ALL": "Marcar todas",
+      "NOW_TILL": "Ahora · hasta {{time}}",
+      "TO_NEXT": "hasta {{name}}",
+      "AZAN_ON": "Azán activado",
+      "AZAN_OFF": "Azán desactivado",
+      "COUNT": "{{count}} de {{total}}"
+    },
     "PAGE_TITLE": "Horarios de oración de hoy",
     "MARK_ALL_AS_PRAYED": "Marcar todo como orado",
     "TRACKED_COUNT": "{{count}}/{{total}} rastreado",
@@ -265,7 +277,8 @@
       "SUNNAH_GHAIR_MUAKKADAH": "Sunnah no confirmada",
       "SUNNAH": "Sunna",
       "FARD": "Obligatoria",
-      "NAFL": "Voluntaria"
+      "NAFL": "Voluntaria",
+      "WAJIB_WITR": "Wajib (Witr)"
     },
     "CONTENT": {
       "sahri": {
@@ -326,7 +339,7 @@
       },
       "isha": {
         "TIME_TEXT": "Después del crepúsculo desaparece hasta la medianoche (o antes del Fajr).",
-        "NOTE": "Witr después de Isha: 3 rak'ah, comúnmente rezado como 2 + 1 con salam en el medio.",
+        "NOTE": "El Witr es wajib: 3 rak'ah con un solo salam, con Dua-e-Qunoot en la 3.ª rak'ah antes del ruku.",
         "REMINDER_TITLE": "Recordatorio de Isha",
         "REMINDER_BODY": "Orar a Isha en congregación conlleva una inmensa recompensa y cierra el día en adoración."
       },
@@ -1748,5 +1761,15 @@
     "TITLE_WARNING": "Revisa, por favor",
     "TITLE_INFO": "Nota",
     "TITLE_QUESTION": "¿Estás seguro?"
+  },
+  "SHARE_APP": {
+    "DIALOG_TITLE": "Compartir SalahTime",
+    "CARD_TITLE": "Invita a tus amigos a SalahTime",
+    "CARD_TEXT": "Comparte horarios de oración precisos y alarmas de azán con tu familia y amigos.",
+    "SHARE": "Compartir",
+    "NOT_NOW": "Ahora no",
+    "MESSAGE": "¡Assalamu Alaikum! Uso SalahTime para horarios de oración precisos, alarmas de azán, Qibla y horarios de Ramadán. Pruébala gratis:",
+    "COPIED": "Invitación copiada. Pégala en cualquier chat.",
+    "FAILED": "No se puede compartir ahora."
   }
 }

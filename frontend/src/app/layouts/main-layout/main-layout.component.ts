@@ -15,6 +15,7 @@ import { AuthApiService } from 'src/app/services/auth-api.service';
 import { MenuConfigApiService } from 'src/app/services/menu-config-api.service';
 import { DeviceInfoService } from 'src/app/services/device-info.service';
 import { playStoreLink } from 'src/app/utils/play-store-link';
+import { ShareAppService } from 'src/app/services/share-app.service';
 import { Capacitor } from '@capacitor/core';
 
 /** Side-menu routes the website does not list (the Android app still does). The pages stay reachable. */
@@ -81,7 +82,8 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
     private localStorageService: LocalStorageService,
     private menuConfigApiService: MenuConfigApiService,
     private deviceInfoService: DeviceInfoService,
-    private authApiService: AuthApiService
+    private authApiService: AuthApiService,
+    private shareAppService: ShareAppService
   ) {
     this.settingsService.init();
   }
@@ -164,6 +166,12 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
 
   openPlayStore(): void {
     this.document.defaultView?.open(playStoreLink('header', this.router.url), '_blank', 'noopener,noreferrer');
+  }
+
+  /** NF-031: side-menu "Share SalahTime". */
+  shareApp(): void {
+    this.closeMenu();
+    void this.shareAppService.share('menu');
   }
 
   dismissUpdate(): void {
