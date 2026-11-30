@@ -117,7 +117,6 @@
     "CALENDAR": "Takvim"
   },
   "MENU": {
-    "SHARE_APP": "SalahTime'ı paylaş",
     "HOME": "Ana Sayfa",
     "LOGIN": "Giriş Yap",
     "LOGOUT": "Çıkış Yap",
@@ -159,17 +158,6 @@
     "NOTIFICATIONS": "Bildirimler"
   },
   "DASHBOARD": {
-    "HERO": {
-      "NOW": "Şimdi",
-      "NEXT": "Sonraki",
-      "TODAYS_PRAYERS": "Bugünkü namazlar",
-      "MARK_ALL": "Tümünü işaretle",
-      "NOW_TILL": "Şimdi · {{time}} kadar",
-      "TO_NEXT": "{{name}} vaktine",
-      "AZAN_ON": "Ezan açık",
-      "AZAN_OFF": "Ezan kapalı",
-      "COUNT": "{{total}} içinden {{count}}"
-    },
     "PAGE_TITLE": "Bugünkü Namaz Vakitleri",
     "MARK_ALL_AS_PRAYED": "Tümünü dua edildiği gibi işaretle",
     "TRACKED_COUNT": "{{count}}/{{total}} takip edildi",
@@ -277,8 +265,7 @@
       "SUNNAH_GHAIR_MUAKKADAH": "Sünnet Gayri Mu'ekkede",
       "SUNNAH": "Sünnet",
       "FARD": "Farz",
-      "NAFL": "Nafile",
-      "WAJIB_WITR": "Vacip (Vitir)"
+      "NAFL": "Nafile"
     },
     "CONTENT": {
       "sahri": {
@@ -339,7 +326,7 @@
       },
       "isha": {
         "TIME_TEXT": "Alacakaranlık kaybolduktan sonra gece yarısına kadar (veya sabah namazından önce).",
-        "NOTE": "Vitir vaciptir: tek selamla 3 rekat, 3. rekatta rükûdan önce Kunut duası okunur.",
+        "NOTE": "Yatsıdan sonra Vitir: 3 rekat, genellikle 2 + 1 şeklinde dua edilir ve arada selam verilir.",
         "REMINDER_TITLE": "Yatsı Hatırlatma",
         "REMINDER_BODY": "Yatsı namazını cemaatle kılmak büyük sevap taşır ve günü ibadetle kapatır."
       },
@@ -1761,15 +1748,5 @@
     "TITLE_WARNING": "Lütfen kontrol edin",
     "TITLE_INFO": "Not",
     "TITLE_QUESTION": "Emin misiniz?"
-  },
-  "SHARE_APP": {
-    "DIALOG_TITLE": "SalahTime'ı paylaş",
-    "CARD_TITLE": "Arkadaşlarını SalahTime'a davet et",
-    "CARD_TEXT": "Doğru namaz vakitlerini ve ezan alarmını ailen ve arkadaşlarınla paylaş.",
-    "SHARE": "Paylaş",
-    "NOT_NOW": "Şimdi değil",
-    "MESSAGE": "Esselamü aleyküm! Doğru namaz vakitleri, ezan alarmı, kıble ve Ramazan vakitleri için SalahTime kullanıyorum. Ücretsiz dene:",
-    "COPIED": "Davet kopyalandı. Herhangi bir sohbete yapıştır.",
-    "FAILED": "Şu anda paylaşılamıyor."
   }
 }

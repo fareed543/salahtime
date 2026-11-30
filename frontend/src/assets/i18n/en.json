@@ -117,7 +117,6 @@
     "CALENDAR": "Calendar"
   },
   "MENU": {
-    "SHARE_APP": "Share SalahTime",
     "HOME": "Home",
     "LOGIN": "Login",
     "LOGOUT": "Logout",
@@ -159,17 +158,6 @@
     "NOTIFICATIONS": "Notifications"
   },
   "DASHBOARD": {
-    "HERO": {
-      "NOW": "Now",
-      "NEXT": "Next",
-      "TODAYS_PRAYERS": "Today's prayers",
-      "MARK_ALL": "Mark all",
-      "NOW_TILL": "Now · till {{time}}",
-      "TO_NEXT": "to {{name}}",
-      "AZAN_ON": "Azan on",
-      "AZAN_OFF": "Azan off",
-      "COUNT": "{{count}} of {{total}}"
-    },
     "PAGE_TITLE": "Prayer Times & Namaz Timing Today",
     "MARK_ALL_AS_PRAYED": "Mark all as prayed",
     "TRACKED_COUNT": "{{count}}/{{total}} tracked",
@@ -277,8 +265,7 @@
       "SUNNAH_GHAIR_MUAKKADAH": "Sunnah Ghair Mu'akkadah",
       "SUNNAH": "Sunnah",
       "FARD": "Fard",
-      "NAFL": "Nafl",
-      "WAJIB_WITR": "Wajib (Witr)"
+      "NAFL": "Nafl"
     },
     "CONTENT": {
       "sahri": {
@@ -339,7 +326,7 @@
       },
       "isha": {
         "TIME_TEXT": "After twilight disappears until midnight (or before Fajr).",
-        "NOTE": "Witr is Wajib: 3 rak'ah with one salam, with Dua-e-Qunoot in the 3rd rak'ah before ruku.",
+        "NOTE": "Witr after Isha: 3 rak'ah, commonly prayed as 2 + 1 with salam in between.",
         "REMINDER_TITLE": "Isha Reminder",
         "REMINDER_BODY": "Praying Isha in congregation carries immense reward and closes the day in worship."
       },
@@ -1761,15 +1748,5 @@
     "TITLE_WARNING": "Please check",
     "TITLE_INFO": "Note",
     "TITLE_QUESTION": "Are you sure?"
-  },
-  "SHARE_APP": {
-    "DIALOG_TITLE": "Share SalahTime",
-    "CARD_TITLE": "Invite friends to SalahTime",
-    "CARD_TEXT": "Share accurate prayer times and azan alarms with your family and friends.",
-    "SHARE": "Share",
-    "NOT_NOW": "Not now",
-    "MESSAGE": "Assalamu Alaikum! I use SalahTime for accurate prayer times, azan alarms, Qibla and Ramadan timings. Try it free:",
-    "COPIED": "Invite copied. Paste it in any chat.",
-    "FAILED": "Unable to share right now."
   }
 }

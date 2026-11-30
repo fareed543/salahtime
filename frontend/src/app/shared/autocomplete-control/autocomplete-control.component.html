@@ -1,27 +1,4 @@
-<div *ngIf="variant === 'chip'" class="loc-chip-row">
-  <button
-    type="button"
-    class="loc-chip"
-    [disabled]="isFetchingLocation"
-    [attr.aria-label]="'LOCATION_DIALOG.TITLE' | translate"
-    (click)="openLocationDialog()">
-    <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-    <span class="loc-chip-label">{{ selectedLocationLabel || ('LOCATION_DIALOG.TITLE' | translate) }}</span>
-    <i class="bi bi-chevron-down" aria-hidden="true"></i>
-  </button>
-  <ng-container *ngIf="showActions">
-    <button type="button" class="loc-chip-action" [title]="'LOCATION_DIALOG.OPEN_NOTIFICATION_SETTINGS' | translate"
-      [attr.aria-label]="'LOCATION_DIALOG.OPEN_NOTIFICATION_SETTINGS' | translate" (click)="openNotificationSettings()">
-      <i class="bi bi-bell" aria-hidden="true"></i>
-    </button>
-    <button type="button" class="loc-chip-action" [title]="'LOCATION_DIALOG.OPEN_SETTINGS' | translate"
-      [attr.aria-label]="'LOCATION_DIALOG.OPEN_SETTINGS' | translate" (click)="openSettings()">
-      <i class="bi bi-gear" aria-hidden="true"></i>
-    </button>
-  </ng-container>
-</div>
-
-<div *ngIf="variant === 'search'" class="adminuiux-search-full active">
+<div class="adminuiux-search-full active">
   <div class="row gx-2 align-items-center position-relative">
 
     <!-- City Search Input -->

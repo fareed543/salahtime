@@ -117,7 +117,6 @@
     "CALENDAR": "Calendrier"
   },
   "MENU": {
-    "SHARE_APP": "Partager SalahTime",
     "HOME": "Accueil",
     "LOGIN": "Connexion",
     "LOGOUT": "Déconnexion",
@@ -159,17 +158,6 @@
     "NOTIFICATIONS": "Notifications"
   },
   "DASHBOARD": {
-    "HERO": {
-      "NOW": "Maintenant",
-      "NEXT": "Suivante",
-      "TODAYS_PRAYERS": "Prières du jour",
-      "MARK_ALL": "Tout cocher",
-      "NOW_TILL": "Maintenant · jusqu'à {{time}}",
-      "TO_NEXT": "avant {{name}}",
-      "AZAN_ON": "Adhan activé",
-      "AZAN_OFF": "Adhan désactivé",
-      "COUNT": "{{count}} sur {{total}}"
-    },
     "PAGE_TITLE": "Heures de prière aujourd'hui",
     "MARK_ALL_AS_PRAYED": "Marquez tout comme prié",
     "TRACKED_COUNT": "{{count}}/{{total}} suivi",
@@ -277,8 +265,7 @@
       "SUNNAH_GHAIR_MUAKKADAH": "Sunnah non confirmée",
       "SUNNAH": "Sunna",
       "FARD": "Obligatoire",
-      "NAFL": "Surérogatoire",
-      "WAJIB_WITR": "Wajib (Witr)"
+      "NAFL": "Surérogatoire"
     },
     "CONTENT": {
       "sahri": {
@@ -339,7 +326,7 @@
       },
       "isha": {
         "TIME_TEXT": "Après la disparition du crépuscule jusqu'à minuit (ou avant Fajr).",
-        "NOTE": "Le Witr est wajib : 3 rak'ah avec un seul salam, avec le Dua-e-Qunoot à la 3e rak'ah avant le ruku.",
+        "NOTE": "Witr après Isha : 3 rak'ah, généralement priées comme 2 + 1 avec salam entre les deux.",
         "REMINDER_TITLE": "Rappel d'Isha",
         "REMINDER_BODY": "Prier Isha en congrégation apporte une immense récompense et clôt la journée par l'adoration."
       },
@@ -1761,15 +1748,5 @@
     "TITLE_WARNING": "Veuillez vérifier",
     "TITLE_INFO": "Remarque",
     "TITLE_QUESTION": "Êtes-vous sûr ?"
-  },
-  "SHARE_APP": {
-    "DIALOG_TITLE": "Partager SalahTime",
-    "CARD_TITLE": "Invitez vos amis sur SalahTime",
-    "CARD_TEXT": "Partagez des horaires de prière précis et des alarmes d'adhan avec votre famille et vos amis.",
-    "SHARE": "Partager",
-    "NOT_NOW": "Plus tard",
-    "MESSAGE": "Assalamu Alaikum ! J'utilise SalahTime pour des horaires de prière précis, des alarmes d'adhan, la Qibla et les horaires du Ramadan. Essayez-la gratuitement :",
-    "COPIED": "Invitation copiée. Collez-la dans n'importe quelle discussion.",
-    "FAILED": "Partage impossible pour le moment."
   }
 }

@@ -276,15 +276,13 @@ export const SALAH_DETAILS: Record<SalahKey, SalahDetailContent> = {
   isha: {
     name: 'Isha',
     rakats: [
-      { label: 'Sunnah Ghair Mu’akkadah', type: 'sunnat', count: 4 },
+      { label: 'Sunnah Mu’akkadah', type: 'sunnat-mokeda', count: 4 },
       { label: 'Fard', type: 'farz', count: 4 },
       { label: 'Sunnah Mu’akkadah', type: 'sunnat-mokeda', count: 2 },
-      { label: 'Nafl', type: 'nafil', count: 2 },
-      { label: 'Wajib (Witr)', type: 'wajib', count: 3 },
       { label: 'Nafl', type: 'nafil', count: 2 }
     ],
     timeText: 'After twilight disappears until midnight (or before Fajr).',
-    note: 'Witr is Wajib: 3 rak’ah with one salam, with Dua-e-Qunoot in the 3rd rak’ah before ruku.',
+    note: 'Witr after Isha: 3 rak’ah, commonly prayed as 2 + 1 with salam in between.',
     reminder: {
       title: 'Isha Reminder',
       body: 'Praying Isha in congregation carries immense reward and closes the day in worship.'

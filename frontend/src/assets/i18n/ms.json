@@ -117,7 +117,6 @@
     "CALENDAR": "Kalendar"
   },
   "MENU": {
-    "SHARE_APP": "Kongsi SalahTime",
     "HOME": "Laman Utama",
     "LOGIN": "Log Masuk",
     "LOGOUT": "Log Keluar",
@@ -159,17 +158,6 @@
     "NOTIFICATIONS": "Pemberitahuan"
   },
   "DASHBOARD": {
-    "HERO": {
-      "NOW": "Sekarang",
-      "NEXT": "Seterusnya",
-      "TODAYS_PRAYERS": "Solat hari ini",
-      "MARK_ALL": "Tandakan semua",
-      "NOW_TILL": "Sekarang · hingga {{time}}",
-      "TO_NEXT": "ke {{name}}",
-      "AZAN_ON": "Azan hidup",
-      "AZAN_OFF": "Azan mati",
-      "COUNT": "{{count}} daripada {{total}}"
-    },
     "PAGE_TITLE": "Waktu Solat Hari Ini",
     "MARK_ALL_AS_PRAYED": "Tandakan semua sebagai doa",
     "TRACKED_COUNT": "{{count}}/{{total}} dijejaki",
@@ -277,8 +265,7 @@
       "SUNNAH_GHAIR_MUAKKADAH": "Sunnah ghair muakkad",
       "SUNNAH": "Solat sunnah",
       "FARD": "Fardu",
-      "NAFL": "Sunat tambahan",
-      "WAJIB_WITR": "Wajib (Witir)"
+      "NAFL": "Sunat tambahan"
     },
     "CONTENT": {
       "sahri": {
@@ -339,7 +326,7 @@
       },
       "isha": {
         "TIME_TEXT": "Selepas senja hilang sehingga tengah malam (atau sebelum Subuh).",
-        "NOTE": "Witir adalah wajib (Hanafi): 3 rakaat dengan satu salam, dengan doa Qunut pada rakaat ke-3 sebelum rukuk.",
+        "NOTE": "Witir selepas Isya: 3 rakaat, lazimnya solat 2 + 1 dengan salam di antaranya.",
         "REMINDER_TITLE": "Peringatan Isya",
         "REMINDER_BODY": "Solat Isya berjemaah mendapat pahala yang besar dan menutup hari dalam ibadah."
       },
@@ -1761,15 +1748,5 @@
     "TITLE_WARNING": "Sila semak",
     "TITLE_INFO": "Nota",
     "TITLE_QUESTION": "Adakah anda pasti?"
-  },
-  "SHARE_APP": {
-    "DIALOG_TITLE": "Kongsi SalahTime",
-    "CARD_TITLE": "Jemput rakan ke SalahTime",
-    "CARD_TEXT": "Kongsi waktu solat yang tepat dan penggera azan dengan keluarga dan rakan.",
-    "SHARE": "Kongsi",
-    "NOT_NOW": "Bukan sekarang",
-    "MESSAGE": "Assalamualaikum! Saya guna SalahTime untuk waktu solat yang tepat, penggera azan, arah kiblat dan waktu Ramadan. Cuba percuma:",
-    "COPIED": "Jemputan disalin. Tampal dalam mana-mana sembang.",
-    "FAILED": "Tidak dapat berkongsi sekarang."
   }
 }

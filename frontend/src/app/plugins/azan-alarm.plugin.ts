@@ -1,4 +1,4 @@
-import { PluginListenerHandle, registerPlugin } from '@capacitor/core';
+import { registerPlugin } from '@capacitor/core';
 
 /** CR-017: one salah azan that rings as an Android alarm (full-screen when locked, heads-up with Stop). */
 export interface AzanAlarm {
@@ -30,10 +30,6 @@ export interface AzanAlarmPlugin {
   /** Android 14+: false when the full-screen alarm is not allowed for the app. */
   getFullScreenStatus(): Promise<{ allowed: boolean }>;
   openFullScreenSettings(): Promise<void>;
-  /** CR-032: plays an azan from res/raw for the picker preview (the APK ships no web copy of the mp3s). */
-  preview(options: { sound: string }): Promise<void>;
-  stopPreview(): Promise<void>;
-  addListener(eventName: 'previewEnded', listener: () => void): Promise<PluginListenerHandle>;
 }
 
 export const AzanAlarmNative = registerPlugin<AzanAlarmPlugin>('AzanAlarm');

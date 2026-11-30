@@ -1,88 +1,112 @@
 <div class="dashboard-page">
   <!-- The SEO heading and text below are for the website; the app keeps the heading for screen readers only. -->
   <h1 class="dashboard-page-title mb-3" [class.visually-hidden]="isNativeApp">{{ 'DASHBOARD.PAGE_TITLE' | translate }}</h1>
-  <!-- CR-032: one hero card — city chip (opens the location dialog) + bell + gear, date with day switch,
-       current prayer with ring and countdown, next farz. -->
-  <section class="dash-hero mb-3">
-    <div class="dash-top">
-      <app-autocomplete-control
-        class="dash-top-chip"
-        variant="chip"
-        [showActions]="false"></app-autocomplete-control>
-      <button type="button" class="dash-date" (click)="openRoute('/salah-calendar')" [attr.aria-label]="'COMMON.OPEN_CALENDAR' | translate">
-        {{ shortGregorianDate }}<br>{{ formattedHijriDate }}
-      </button>
-    </div>
-
-    <ng-container *ngIf="!!salahTimeList && !loading && !errorMessage">
-    <app-current-time #currentTime></app-current-time>
-
-    <!-- Bell of the old search bar = default azan sound for all reminders; shows whether the next azan is on. -->
-    <div class="dash-next" *ngIf="currentTime.nextFarz as next">
-      <span>{{ 'DASHBOARD.HERO.NEXT' | translate }} · <b>{{ next.key.toUpperCase() | translate }}</b> {{ next.time }}</span>
-      <button type="button" class="dash-azan" (click)="openReminderDefaultsDialog()" [attr.aria-label]="'LOCATION_DIALOG.OPEN_NOTIFICATION_SETTINGS' | translate">
-        <i class="bi" [ngClass]="isReminderEnabled(next.key) ? 'bi-bell-fill' : 'bi-bell-slash'" aria-hidden="true"></i>
-        {{ (isReminderEnabled(next.key) ? 'DASHBOARD.HERO.AZAN_ON' : 'DASHBOARD.HERO.AZAN_OFF') | translate }}
-      </button>
-    </div>
-    </ng-container>
-  </section>
+  <div class="row gx-3 align-items-center mb-3 dashboard-top-row">
+    <app-autocomplete-control
+      (notificationSettingsClick)="openReminderDefaultsDialog()"
+      (settingsClick)="openSettingsDialog()"></app-autocomplete-control>
+  </div>
 
   <app-reminder-health-banner></app-reminder-health-banner>
 
   <app-location-loader [active]="loading"></app-location-loader>
 
+  <app-current-time *ngIf="!!salahTimeList && !loading && !errorMessage"></app-current-time>
+
   <div class="dashboard-content" *ngIf="!loading && !errorMessage">
-  <!-- CR-032: one "Today's prayers" card — tick, icon, name, time, bell; current prayer highlighted;
-       count, progress bar and Mark all in its header (replaces the separate Mark-all card). -->
-  <section class="dash-prayers mb-3">
-    <div class="dash-prayers-head">
-      <h2 class="dash-prayers-title">{{ 'DASHBOARD.HERO.TODAYS_PRAYERS' | translate }}</h2>
-      <span class="dash-prayers-count">{{ 'DASHBOARD.HERO.COUNT' | translate:{ count: prayedCount, total: totalFarzCount } }}</span>
-      <button type="button" class="dash-mark-all" [disabled]="allTrackedPrayed" (click)="markTrackedAsPrayed()">
-        {{ 'DASHBOARD.HERO.MARK_ALL' | translate }}
+  <button type="button" class="dashboard-date-card mb-3" (click)="openRoute('/salah-calendar')">
+    <div>
+      <h2 class="dashboard-date-title mb-1">{{ formattedGregorianDate }}</h2>
+      <p class="dashboard-date-subtitle mb-0">{{ formattedHijriDate }}</p>
+    </div>
+    <div class="dashboard-date-nav">
+      <button type="button" class="dashboard-icon-btn" (click)="$event.stopPropagation(); shiftActiveDate(-1)" [attr.aria-label]="'COMMON.PREVIOUS_DAY' | translate">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <button type="button" class="dashboard-icon-btn" (click)="$event.stopPropagation(); shiftActiveDate(1)" [attr.aria-label]="'COMMON.NEXT_DAY' | translate">
+        <i class="bi bi-chevron-right"></i>
       </button>
     </div>
-    <div class="dash-prayers-bar" role="progressbar" [attr.aria-valuenow]="dayProgress" aria-valuemin="0" aria-valuemax="100">
-      <i [style.width.%]="dayProgress"></i>
+  </button>
+
+  <div class="card adminuiux-card bg-theme-1-subtle mb-3">
+    <div class="card-body overflow-y-auto height-dynamic">
+      <ng-container *ngFor="let key of salahTimeList | keyvalue: originalOrder">
+        <div
+          *ngIf="isFarzSalah(key.key)"
+          class="card adminuiux-card shadow-sm mb-3 prayer-list-card"
+          [ngClass]="{
+            'prayed-salah': isPrayed(key.key)
+          }"
+        >
+          <div class="card-body">
+            <button
+              type="button"
+              class="prayer-check"
+              [attr.aria-pressed]="isPrayed(key.key)"
+              [attr.aria-label]="'COMMON.TOGGLE_PRAYED_FOR' | translate:{ name: getSalahDisplayName(key.key) }"
+              [ngClass]="{ 'is-checked': isPrayed(key.key) }"
+              (click)="$event.stopPropagation(); togglePrayed(key.key)"
+            >
+              <i class="bi" [ngClass]="isPrayed(key.key) ? 'bi-check-lg' : 'bi-circle'"></i>
+            </button>
+
+            <button type="button" class="prayer-main" *ngIf="key.value" (click)="openSalahDetail(key.key)">
+              <div class="prayer-title-wrap">
+                <i
+                  [ngClass]="[
+                    'bi',
+                    key.value.icon,
+                    'prayer-icon',
+                    key.value.color
+                  ]"
+                ></i>
+                <h6 class="mb-0 prayer-title">{{ getSalahDisplayName(key.key) }}</h6>
+              </div>
+
+              <div class="prayer-time-wrap salah-timing-time-wrap">
+                <h6 class="mb-0 prayer-time salah-time-range">{{ formatPrayerTime(key.value.start) }}</h6>
+                <span class="salah-range">{{ formatPrayerTime(key.value.start) }} - {{ formatPrayerTime(key.value.end) }}</span>
+              </div>
+            </button>
+
+            <div class="prayer-actions" *ngIf="key.value">
+              <button
+                type="button"
+                class="prayer-action-btn"
+                [class.is-active]="isReminderEnabled(key.key)"
+                [attr.aria-label]="'DASHBOARD.REMINDER.NOTIFICATION_SETTINGS' | translate:{ name: getSalahDisplayName(key.key) }"
+                [title]="isReminderEnabled(key.key) ? ('DASHBOARD.REMINDER.STATUS_ON' | translate:{ sound: getReminderSoundLabel(key.key) }) : ('DASHBOARD.REMINDER.STATUS_OFF' | translate)"
+                (click)="$event.stopPropagation(); onReminderIconClick(key.key)"
+              >
+                <i class="bi" [ngClass]="isReminderEnabled(key.key) ? 'bi-bell-fill' : 'bi-bell'"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
     </div>
+  </div>
 
-    <ng-container *ngFor="let key of salahTimeList | keyvalue: originalOrder">
-      <div
-        *ngIf="isFarzSalah(key.key) && key.value"
-        class="dash-prow"
-        [class.is-done]="isPrayed(key.key)"
-        [class.is-now]="isNow(key.key)">
-        <button
-          type="button"
-          class="dash-tick"
-          [attr.aria-pressed]="isPrayed(key.key)"
-          [attr.aria-label]="'COMMON.TOGGLE_PRAYED_FOR' | translate:{ name: getSalahDisplayName(key.key) }"
-          (click)="togglePrayed(key.key)">
-          <i class="bi bi-check-lg" aria-hidden="true"></i>
-        </button>
-
-        <button type="button" class="dash-prow-main" (click)="openSalahDetail(key.key)">
-          <span class="dash-prow-icon" aria-hidden="true"><i class="bi" [ngClass]="key.value.icon"></i></span>
-          <span class="dash-prow-name">
-            {{ getSalahDisplayName(key.key) }}
-            <small *ngIf="isNow(key.key)">{{ 'DASHBOARD.HERO.NOW_TILL' | translate:{ time: formatPrayerTime(key.value.end) } }}</small>
-          </span>
-          <span class="dash-prow-time salah-time-range">{{ formatPrayerTime(key.value.start) }}</span>
-        </button>
-
-        <button
-          type="button"
-          class="dash-bell"
-          [class.is-active]="isReminderEnabled(key.key)"
-          [attr.aria-label]="'DASHBOARD.REMINDER.NOTIFICATION_SETTINGS' | translate:{ name: getSalahDisplayName(key.key) }"
-          [title]="isReminderEnabled(key.key) ? ('DASHBOARD.REMINDER.STATUS_ON' | translate:{ sound: getReminderSoundLabel(key.key) }) : ('DASHBOARD.REMINDER.STATUS_OFF' | translate)"
-          (click)="onReminderIconClick(key.key)">
-          <i class="bi" [ngClass]="isReminderEnabled(key.key) ? 'bi-bell-fill' : 'bi-bell'" aria-hidden="true"></i>
-        </button>
-      </div>
-    </ng-container>
-  </section>
+    <button type="button" class="dashboard-counter-card mb-3" (click)="markTrackedAsPrayed()">
+    <span
+      class="dashboard-counter-ring"
+      [style.--progress]="+progressRingValue + '%'"
+      [class.is-complete]="allTrackedPrayed"
+      aria-hidden="true">
+      <span class="dashboard-counter-ring-inner">
+        <i class="bi" [ngClass]="allTrackedPrayed ? 'bi-check-lg' : 'bi-arrow-clockwise'"></i>
+      </span>
+    </span>
+    <span class="dashboard-counter-copy">
+      <span class="dashboard-counter-title">{{ 'DASHBOARD.MARK_ALL_AS_PRAYED' | translate }}</span>
+      <span class="dashboard-counter-subtitle mb-0">{{ 'DASHBOARD.TRACKED_COUNT' | translate:{ count: trackedPrayedCount, total: (trackedCount || totalFarzCount) } }}</span>
+    </span>
+    <span class="dashboard-counter-check" [class.is-checked]="allTrackedPrayed">
+      <i class="bi" [ngClass]="allTrackedPrayed ? 'bi-check2' : 'bi-check-lg'"></i>
+    </span>
+  </button>
   
     <div class="dashboard-quick-card mb-3">
     <ng-container *ngFor="let action of quickActions">
@@ -103,7 +127,6 @@
 
   <app-push-prompt-card></app-push-prompt-card>
   <app-active-programs-card></app-active-programs-card>
-  <app-share-app-card></app-share-app-card>
 
   <div class="dashboard-section mb-2">
     <h2 class="dashboard-section-title mb-3">{{ 'DASHBOARD.YOUR_PROGRESS' | translate }}</h2>

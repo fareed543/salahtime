@@ -348,21 +348,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     return !!this.prayedSalahs[key];
   }
 
-  /** CR-032: the prayer whose window is open now (only when today is shown). */
-  isNow(key: SalahKey): boolean {
-    const salah = this.salahTimeList[key];
-    if (!salah || !this.isSameDay(this.activeDate, new Date())) {
-      return false;
-    }
-    const now = locationNow(this.settings?.location).getTime();
-    const start = new Date(salah.start).getTime();
-    let end = new Date(salah.end).getTime();
-    if (end <= start) {
-      end += 24 * 60 * 60 * 1000;
-    }
-    return now >= start && now < end;
-  }
-
   togglePrayed(key: SalahKey): void {
     if (!this.isFarzSalah(key)) {
       return;
@@ -536,16 +521,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       day: 'numeric',
       month: 'long'
     });
-  }
-
-  /** CR-032 hero: "Sun, 29 Nov". */
-  get shortGregorianDate(): string {
-    return this.i18n.formatDate(this.activeDate, { weekday: 'short', day: 'numeric', month: 'short' });
-  }
-
-  /** CR-032 "Today's prayers" bar: prayed of the day's farz (same numbers as "3 of 5"). */
-  get dayProgress(): number {
-    return this.totalFarzCount ? Math.round((this.prayedCount / this.totalFarzCount) * 100) : 0;
   }
 
   get formattedHijriDate(): string {

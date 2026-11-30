@@ -12,9 +12,7 @@ android {
         versionName APP_VERSION_NAME
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
-            // CR-032 size: the app plays azan / zikar audio from res/raw (AzanAlarmPlugin.preview), so the web copies
-            // of the mp3 files and the website-only share image stay out of the APK. The website keeps them.
-            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!*.mp3:!og-image.png'
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
 
@@ -53,13 +51,6 @@ dependencies {
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
-    // CR-032 size: the app only uses Google's code scanner (BarcodeScanner.scan()). The plugin also pulls the bundled
-    // ML Kit engine (libbarhopper, ~20 MB across ABIs); use the Play-services engine with the same API instead.
-    implementation "com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1"
-}
-
-configurations.all {
-    exclude group: 'com.google.mlkit', module: 'barcode-scanning'
 }
 
 apply from: 'capacitor.build.gradle'

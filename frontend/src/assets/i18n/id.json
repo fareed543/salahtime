@@ -117,7 +117,6 @@
     "CALENDAR": "Kalender"
   },
   "MENU": {
-    "SHARE_APP": "Bagikan SalahTime",
     "HOME": "Beranda",
     "LOGIN": "Masuk",
     "LOGOUT": "Keluar",
@@ -159,17 +158,6 @@
     "NOTIFICATIONS": "Notifikasi"
   },
   "DASHBOARD": {
-    "HERO": {
-      "NOW": "Sekarang",
-      "NEXT": "Berikutnya",
-      "TODAYS_PRAYERS": "Salat hari ini",
-      "MARK_ALL": "Tandai semua",
-      "NOW_TILL": "Sekarang · sampai {{time}}",
-      "TO_NEXT": "menuju {{name}}",
-      "AZAN_ON": "Azan aktif",
-      "AZAN_OFF": "Azan mati",
-      "COUNT": "{{count}} dari {{total}}"
-    },
     "PAGE_TITLE": "Jadwal Sholat Hari Ini",
     "MARK_ALL_AS_PRAYED": "Tandai semua sebagai doa",
     "TRACKED_COUNT": "{{count}}/{{total}} dilacak",
@@ -277,8 +265,7 @@
       "SUNNAH_GHAIR_MUAKKADAH": "Sunnah ghairu muakkad",
       "SUNNAH": "Salat sunnah",
       "FARD": "Wajib",
-      "NAFL": "Sunah tambahan",
-      "WAJIB_WITR": "Wajib (Witir)"
+      "NAFL": "Sunah tambahan"
     },
     "CONTENT": {
       "sahri": {
@@ -339,7 +326,7 @@
       },
       "isha": {
         "TIME_TEXT": "Setelah senja hilang hingga tengah malam (atau sebelum Subuh).",
-        "NOTE": "Witir hukumnya wajib (Hanafi): 3 rakaat dengan satu salam, dengan doa Qunut di rakaat ke-3 sebelum rukuk.",
+        "NOTE": "Witr setelah Isya: 3 rakaat, umumnya salat 2+1 dengan salam di antaranya.",
         "REMINDER_TITLE": "Pengingat Isya",
         "REMINDER_BODY": "Sholat Isya berjamaah membawa pahala yang sangat besar dan menutup hari dalam ibadah."
       },
@@ -1761,15 +1748,5 @@
     "TITLE_WARNING": "Mohon periksa",
     "TITLE_INFO": "Catatan",
     "TITLE_QUESTION": "Apakah Anda yakin?"
-  },
-  "SHARE_APP": {
-    "DIALOG_TITLE": "Bagikan SalahTime",
-    "CARD_TITLE": "Ajak teman ke SalahTime",
-    "CARD_TEXT": "Bagikan jadwal salat yang akurat dan alarm azan dengan keluarga dan teman.",
-    "SHARE": "Bagikan",
-    "NOT_NOW": "Nanti saja",
-    "MESSAGE": "Assalamu'alaikum! Saya pakai SalahTime untuk jadwal salat akurat, alarm azan, arah kiblat, dan jadwal Ramadan. Coba gratis:",
-    "COPIED": "Undangan disalin. Tempel di obrolan mana pun.",
-    "FAILED": "Tidak dapat membagikan sekarang."
   }
 }

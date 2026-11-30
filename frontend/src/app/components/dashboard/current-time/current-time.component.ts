@@ -45,12 +45,6 @@ export class CurrentTimeComponent implements OnInit, OnDestroy {
   currentSalah: SalahKey | null = null;
   currentSalahTime = '';
   countdown = '';
-  /** CR-032 Home hero: share of the current window already passed (0–100) and the next farz prayer. */
-  progress = 0;
-  nextFarz: { key: SalahKey; time: string } | null = null;
-  /** hh:mm:ss until the next farz starts (the hero ring: "01:12:30 to Isha"). */
-  nextCountdown = '';
-  private readonly farzOrder: SalahKey[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
   salahTimes: Record<SalahKey, SalahTime> = {} as any;
   settings!: SalahSettings;
@@ -158,18 +152,12 @@ export class CurrentTimeComponent implements OnInit, OnDestroy {
       return;
     }
 
-    const now = locationNow(this.settings?.location).getTime();
-    const diff = current.end.getTime() - now;
+    const diff = current.end.getTime() - locationNow(this.settings?.location).getTime();
 
     if (diff <= 0) {
       this.moveToNextSalah(current.index);
       return;
     }
-
-    const nextStart = this.updateNextFarz();
-    // Ring: share of the time from the current prayer's start to the next farz that has passed.
-    const span = current.start && nextStart ? nextStart - current.start.getTime() : 0;
-    this.progress = span > 0 ? Math.min(100, Math.max(0, Math.round(((now - current.start!.getTime()) / span) * 100))) : 0;
 
     const h = Math.floor(diff / 3600000);
     const m = Math.floor((diff % 3600000) / 60000);
@@ -223,30 +211,6 @@ export class CurrentTimeComponent implements OnInit, OnDestroy {
     }
 
     return { key: null, start: null, end: null, index: -1 };
-  }
-
-  /** Next farz prayer that starts after now (today), else tomorrow's Fajr. Returns its start (ms) or null. */
-  private updateNextFarz(): number | null {
-    const now = locationNow(this.settings?.location).getTime();
-    const todayNext = this.farzOrder.find((key) => {
-      const salah = this.salahTimes[key];
-      return !!salah && new Date(salah.start).getTime() > now;
-    });
-    const key = todayNext ?? 'fajr';
-    const salah = this.salahTimes[key];
-    if (!salah) {
-      this.nextFarz = null;
-      this.nextCountdown = '';
-      return null;
-    }
-    const start = new Date(salah.start);
-    if (!todayNext) {
-      start.setDate(start.getDate() + 1); // tomorrow's Fajr ≈ today's Fajr + 1 day
-    }
-    const diff = Math.max(0, start.getTime() - now);
-    this.nextFarz = { key, time: this.formatPrayerTime(start) };
-    this.nextCountdown = `${this.pad(Math.floor(diff / 3600000))}:${this.pad(Math.floor((diff % 3600000) / 60000))}:${this.pad(Math.floor((diff % 60000) / 1000))}`;
-    return start.getTime();
   }
 
   /* ---------------- HELPERS ---------------- */

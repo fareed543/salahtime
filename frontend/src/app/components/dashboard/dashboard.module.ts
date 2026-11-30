@@ -11,7 +11,6 @@ import { ActiveProgramsCardComponent } from './active-programs-card/active-progr
 import { GenderConfirmComponent } from 'src/app/shared/gender-confirm/gender-confirm.component';
 import { PushPromptCardComponent } from './push-prompt-card/push-prompt-card.component';
 import { FavoriteMasjidCardComponent } from './favorite-masjid-card/favorite-masjid-card.component';
-import { ShareAppCardComponent } from './share-app-card/share-app-card.component';
 
 const routes: Routes = [
   {
@@ -35,8 +34,7 @@ const routes: Routes = [
     SharedModule,
     SettingsDialogModule,
     GenderConfirmComponent,
-    PushPromptCardComponent,
-    ShareAppCardComponent
+    PushPromptCardComponent
   ]
 })
 export class DashboardModule { }

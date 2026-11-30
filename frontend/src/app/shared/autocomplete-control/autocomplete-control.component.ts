@@ -29,13 +29,6 @@ export class AutocompleteControlComponent implements OnInit, OnDestroy {
   locations: SalahLocationCity[] = [];
 
   @Input() placeholder = 'City';
-  /**
-   * CR-032: 'chip' shows the selected city as one tappable chip (opens the location dialog) next to the bell and
-   * gear — used by the app's Home only. Every other screen, and the whole website, keeps the default search box.
-   */
-  @Input() variant: 'search' | 'chip' = 'search';
-  /** Chip only: show the bell + gear next to it (Home moves them into the hero / settings list, so it hides them). */
-  @Input() showActions = true;
   @Input() selectedCity: any = null;
   @Output() settingsClick = new EventEmitter<void>();
   @Output() notificationSettingsClick = new EventEmitter<void>();
