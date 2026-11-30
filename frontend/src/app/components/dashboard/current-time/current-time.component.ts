@@ -222,16 +222,6 @@ export class CurrentTimeComponent implements OnInit, OnDestroy {
       }
     }
 
-    // After midnight and before any of today's windows (e.g. 00:19 before Sahri / Fajr) we are still in last
-    // night's Isha, which is not in today's list: run it from yesterday's Isha start until today's Fajr.
-    const isha = salahTimes['isha'];
-    const fajr = salahTimes['fajr'];
-    if (isha && fajr && now < new Date(fajr.start)) {
-      const start = new Date(isha.start);
-      start.setDate(start.getDate() - 1);
-      return { key: 'isha', start, end: new Date(fajr.start), index: SALAH_ORDER.indexOf('isha') };
-    }
-
     return { key: null, start: null, end: null, index: -1 };
   }
 
