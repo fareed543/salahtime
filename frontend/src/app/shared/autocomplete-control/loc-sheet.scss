@@ -1,0 +1,144 @@
+// CR-032 "Change city" bottom sheet (prototype s-times-loc), Android app only.
+.loc-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  background: rgba(10, 30, 27, 0.35);
+}
+
+.loc-sheet {
+  color: #17211e;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 16px 20px;
+  overflow-y: auto;
+  border-radius: 22px 22px 0 0;
+  background: #fff;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.loc-sheet-grab {
+  width: 44px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #d5dfdc;
+}
+
+.loc-sheet-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.loc-sheet-now {
+  margin: 0;
+  color: #5f7470;
+  font-size: 13px;
+}
+
+.loc-sheet-gps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.1);
+  color: inherit;
+  text-align: start;
+}
+
+.loc-sheet-gps-ic {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e3f4ef;
+  color: #0e7c6b;
+}
+
+.loc-sheet-gps-copy {
+  b {
+    display: block;
+    font-size: 14.5px;
+  }
+
+  small {
+    color: #5f7470;
+    font-size: 12px;
+  }
+}
+
+.loc-sheet-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #eef4f2;
+  color: #5f7470;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    outline: none;
+  }
+}
+
+.loc-sheet-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.loc-sheet-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  border-bottom: 1px solid #e2ebe8;
+
+  > i {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #e3f4ef;
+    color: #0e7c6b;
+  }
+}
+
+.loc-sheet-result-copy {
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 14.5px;
+  }
+
+  small {
+    color: #5f7470;
+    font-size: 12px;
+  }
+}

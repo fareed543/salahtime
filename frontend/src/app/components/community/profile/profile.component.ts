@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, ElementRef, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { AuthApiService } from 'src/app/services/auth-api.service';
@@ -40,9 +41,11 @@ const PINCODE_PATTERN = /^[1-9][0-9]{5}$/;
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss']
+  styleUrls: ['./profile.component.scss', '../community-native.scss']
 })
 export class ProfileComponent implements OnInit {
+  /** CR-032: the Android app uses the prototype community layout (cm-native). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   readonly limits = AUTH_LIMITS;
   readonly profileLimits = PROFILE_LIMITS;
   loading = false;

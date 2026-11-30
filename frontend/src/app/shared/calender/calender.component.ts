@@ -25,9 +25,12 @@ interface CalendarDate {
 @Component({
   selector: 'app-calender',
   templateUrl: './calender.component.html',
-  styleUrls: ['./calender.component.scss']
+  styleUrls: ['./calender.component.scss', './cal-native.scss']
 })
 export class CalenderComponent implements OnInit {
+  /** CR-032: the Android app shows the prototype calendar (s-calendar). Website keeps its toolbar. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
+  pickerOpen = false;
   @Input() showPageCopy = true;
 
   @Output() selectedDateChange = new EventEmitter<Date>();

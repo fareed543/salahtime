@@ -24,7 +24,8 @@
     </div>
   </div>
 
-  <div class="position-fixed bottom-0 end-0 m-3 z-index-5" id="fixedbuttons">
+  <!-- CR-032 app: the theme picker is not used in the app. -->
+  <div *ngIf="!isNativeApp" class="position-fixed bottom-0 end-0 m-3 z-index-5" id="fixedbuttons">
     <button class="btn btn-square btn-theme shadow rounded-circle" type="button" aria-label="Theme settings">
       <i class="bi bi-palette"></i>
     </button>

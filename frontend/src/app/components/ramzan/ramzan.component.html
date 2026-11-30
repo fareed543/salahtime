@@ -1,14 +1,52 @@
-<div class="row gx-3 mx-0">
+<div class="row gx-3 mx-0" [class.rz-native]="isNativeApp">
   <div class="col-12">
+    <!-- CR-032 app: title only (prototype s-sehri); the website keeps its subtitle. -->
     <app-screen-header
-      [title]="'RAMZAN.SUBTITLE' | translate"
-      [subtitle]="locationName || ('RAMZAN.STATUS.SELECTED_LOCATION' | translate)"
+      [title]="(isNativeApp ? 'RAMZAN.NATIVE.TITLE' : 'RAMZAN.SUBTITLE') | translate"
+      [subtitle]="isNativeApp ? '' : (locationName || ('RAMZAN.STATUS.SELECTED_LOCATION' | translate))"
       [showBack]="true"
       backFallback="/">
     </app-screen-header>
   </div>
 
-  <div class="col-12">
+  <!-- CR-032 app: location card, today's two times, compact month switch (prototype s-sehri). -->
+  <ng-container *ngIf="isNativeApp">
+    <div class="col-12">
+      <div class="rz-location">
+        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+        <b>{{ locationName || ('RAMZAN.STATUS.SELECTED_LOCATION' | translate) }}</b>
+        <a routerLink="/prayer-times" class="rz-change">{{ 'RAMZAN.NATIVE.CHANGE' | translate }}</a>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="rz-today">
+        <div class="rz-tile rz-tile-sehri">
+          <span>{{ 'RAMZAN.NATIVE.SEHRI_ENDS_TODAY' | translate }}</span>
+          <b>{{ todayRow?.sehri ? formatTime(todayRow!.sehri!) : '-' }}</b>
+        </div>
+        <div class="rz-tile rz-tile-iftar">
+          <span>{{ 'RAMZAN.NATIVE.IFTAR_TODAY' | translate }}</span>
+          <b>{{ todayRow?.iftar ? formatTime(todayRow!.iftar!) : '-' }}</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="rz-switch">
+        <button type="button" class="rz-switch-btn" (click)="shiftMonth(-1)" [attr.aria-label]="'COMMON.PREVIOUS_MONTH' | translate">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <span class="rz-switch-text"><b>{{ calendar?.headerMonthLabel }}</b><small>{{ calendar?.headerHijriMonthLabel }}</small></span>
+        <button type="button" class="rz-switch-btn" (click)="shiftMonth(1)" [attr.aria-label]="'COMMON.NEXT_MONTH' | translate">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- The calendar stays in the page (it drives the table) but is hidden in the app: the switch above replaces it. -->
+  <div class="col-12" [hidden]="isNativeApp">
     <app-calender
       [showPageCopy]="false"
       (selectedDateChange)="onSelectedDateChange($event)"
@@ -20,7 +58,7 @@
   <div class="col-12">
     <div class="card adminuiux-card shadow-sm border-0 mb-3 ramzan-table-card">
       <div class="card-body">
-        <div class="ramzan-table-header">
+        <div class="ramzan-table-header" [hidden]="isNativeApp">
           <h2 class="h6 mb-1">{{ 'RAMZAN.MONTHLY_TITLE' | translate }}</h2>
           <p class="text-muted small mb-0">{{ 'RAMZAN.MONTHLY_SUBTITLE' | translate:{ location: locationName || ('RAMZAN.STATUS.SELECTED_LOCATION' | translate) } }}</p>
         </div>

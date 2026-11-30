@@ -8,3 +8,9 @@
   padding: 1rem;
   background: #f6faf8;
 }
+
+/* CR-032 app: the sheet header already says "Settings" with its close button; hide the page's
+   own duplicate header (back arrow + title) inside the sheet. */
+:host-context(.native-app) .settings-dialog-body ::ng-deep app-screen-header {
+  display: none;
+}

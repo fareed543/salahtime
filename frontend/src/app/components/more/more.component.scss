@@ -1,0 +1,202 @@
+// CR-032 More screen, matching the prototype in Product/Change Requests/CR-032_menu-redesign/prototype.
+.more-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 0 12px;
+}
+
+.more-card {
+  background: var(--bs-body-bg, #fff);
+  border-radius: 18px;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+}
+
+.more-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+
+.more-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+}
+
+.more-profile-copy {
+  flex: 1;
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 16px;
+  }
+
+  small {
+    display: block;
+    color: #5f7470;
+    font-size: 12.5px;
+  }
+}
+
+.more-avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  background: #00a885;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.more-avatar-guest {
+  background: #e3f4ef;
+  color: #00a885;
+  font-size: 22px;
+}
+
+.more-login {
+  flex: none;
+}
+
+.more-chev {
+  color: #5f7470;
+}
+
+.more-section {
+  margin: 2px 2px -4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5f7470;
+}
+
+.more-tiles {
+  display: grid;
+  gap: 10px;
+}
+
+.more-tiles-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.more-tiles-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.more-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bs-body-bg, #fff);
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.more-tile-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.more-c1 { background: #e3f4ef; color: #0e7c6b; }
+.more-c2 { background: #efe6fa; color: #6b2fa0; }
+.more-c3 { background: #fdf1d8; color: #9a5b00; }
+.more-c4 { background: #e2ecfa; color: #1d4f91; }
+.more-c5 { background: #fde6e6; color: #b42318; }
+
+.more-lock {
+  color: #5f7470;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.more-rows {
+  overflow: hidden;
+}
+
+.more-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(15, 47, 41, 0.08);
+  background: transparent;
+  color: inherit;
+  font-size: 14.5px;
+  text-align: start;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.more-row-ic {
+  width: 22px;
+  color: #00a885;
+  font-size: 18px;
+  text-align: center;
+}
+
+.more-row-label {
+  flex: 1;
+}
+
+.more-row-out .more-row-ic,
+.more-row-out .more-row-label {
+  color: #b42318;
+}
+
+.more-links {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 6px;
+}
+
+.more-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.more-star {
+  color: #e5a215;
+}
+
+.more-foot {
+  margin: 4px 0 0;
+  text-align: center;
+  color: #5f7470;
+  font-size: 12px;
+}

@@ -3,7 +3,8 @@
     "FARZ_TITLE": "Bugünün farz namaz vakitleri",
     "FARZ_DESCRIPTION": "Sabah, öğle, ikindi, akşam ve yatsı namazı vakitleri",
     "OTHER_TITLE": "Diğer İslami vakitler",
-    "OTHER_DESCRIPTION": "Güneşin doğuşu, işrak, kuşluk, zeval, evvabin ve teheccüd vakitleri"
+    "OTHER_DESCRIPTION": "Güneşin doğuşu, işrak, kuşluk, zeval, evvabin ve teheccüd vakitleri",
+    "NATIVE_TITLE": "Prayer times"
   },
   "APP_TITLE": "Namaz Vakitleri",
   "CURRENT_SALAH": "Mevcut namaz",
@@ -108,13 +109,16 @@
     "TOGGLE_PRAYED_FOR": "Toggle {{name}} için dua etti",
     "DOWNLOAD": "İndir",
     "SHARE": "Paylaş",
-    "RELOAD": "Yeniden yükle"
+    "RELOAD": "Yeniden yükle",
+    "BACK": "Back"
   },
   "NAV": {
     "TAGLINE": "Namaz arkadaşınız",
     "SALAH": "Namaz Vakitleri",
     "QIBLA": "Kıble",
-    "CALENDAR": "Takvim"
+    "CALENDAR": "Takvim",
+    "TIMES": "Vakitler",
+    "MORE": "Daha Fazla"
   },
   "MENU": {
     "SHARE_APP": "SalahTime'ı paylaş",
@@ -233,7 +237,9 @@
       "HELP_TITLE": "Yardım",
       "HELP_SUBTITLE": "Uygulama kılavuzunu ve bilgilerini okuyun",
       "REPORT_ISSUE_TITLE": "Sorun Bildir",
-      "REPORT_ISSUE_SUBTITLE": "Bir sorunu veya öneriyi bize iletin"
+      "REPORT_ISSUE_SUBTITLE": "Bir sorunu veya öneriyi bize iletin",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "Namaz vakitleri hesaplanamadı.",
@@ -355,6 +361,11 @@
         "REMINDER_TITLE": "Jumu'ah Hatırlatma",
         "REMINDER_BODY": "Hutbe ve cemaat namazı için erken hazırlanın ve Cuma gününün bereketini onurlandırın."
       }
+    },
+    "STARTS": "Starts",
+    "ENDS": "Ends",
+    "NATIVE": {
+      "SUMMARY": "{{total}} in total · {{fard}} Fard"
     }
   },
   "HIJRI_MONTHS": {
@@ -457,7 +468,23 @@
     "TEST_NOTIFICATION": "Bildirimi test et",
     "NOTIFICATIONS_OFF": "Bildirimleri kapat",
     "PAUSE_DURING_SLEEP": "Uykuda duraklat (Yatsı'dan İmsak'a)",
-    "PAUSE_DURING_SLEEP_HELP": "Konumunuzun namaz vakitlerine göre Yatsı'dan İmsak'a kadar hatırlatma gönderilmez."
+    "PAUSE_DURING_SLEEP_HELP": "Konumunuzun namaz vakitlerine göre Yatsı'dan İmsak'a kadar hatırlatma gönderilmez.",
+    "NATIVE": {
+      "OF_TARGET": "of {{target}}",
+      "ROUND": "Round {{count}}",
+      "TARGET": "Target {{target}}",
+      "UNDO": "Undo",
+      "TAP_TO_COUNT": "Tap to count",
+      "SHEET_TITLE": "Zikar reminders",
+      "SHEET_SUBTITLE": "A gentle reminder to do zikr through the day.",
+      "EVERY": "Every",
+      "ZIKR_SET": "Zikr set",
+      "NO_NIGHT": "No reminders at night",
+      "TEST": "Test",
+      "TURN_OFF": "Turn off",
+      "DECREASE": "Decrease interval",
+      "INCREASE": "Increase interval"
+    }
   },
   "TASBIH": {
     "TITLE": "Tesbih",
@@ -590,7 +617,13 @@
     "PAGE_TITLE": "Ramazan Takvimi",
     "PAGE_SUBTITLE": "{{location}} için günlük Sehri ve İftar zamanlamaları.",
     "MONTHLY_TITLE": "Aylık Sehri ve İftar",
-    "MONTHLY_SUBTITLE": "{{location}} için zamanlar gösterilmektedir."
+    "MONTHLY_SUBTITLE": "{{location}} için zamanlar gösterilmektedir.",
+    "NATIVE": {
+      "TITLE": "Sehri & Iftar",
+      "CHANGE": "Change in Times",
+      "SEHRI_ENDS_TODAY": "Sehri ends today",
+      "IFTAR_TODAY": "Iftar today"
+    }
   },
   "NOTIFICATION_CHANNEL": {
     "NAME": "Salah Bildirimleri",
@@ -655,7 +688,26 @@
     "TEST_NOTIFICATION_PERMISSION": "Testi çalıştırmak için bildirim izni gereklidir.",
     "TEST_NOTIFICATION_ERROR": "Test bildirimi planlanamıyor.",
     "TEST_IN_10S": "10 sn sonra test",
-    "TEST_IN_10S_SET": "Ezan 10 saniye sonra çalacak. Telefonu şimdi kilitleyin (ekran kapalı)."
+    "TEST_IN_10S_SET": "Ezan 10 saniye sonra çalacak. Telefonu şimdi kilitleyin (ekran kapalı).",
+    "NATIVE": {
+      "GROUP_PRAYER": "Prayer times",
+      "GROUP_AZAN": "Azan & reminders",
+      "GROUP_APP": "App",
+      "ADJUST_TIMES": "Adjust times",
+      "PRAYER_REMINDERS": "Prayer reminders",
+      "LOCK_SCREEN_ALARM": "Alarm on lock screen",
+      "ALLOWED": "Allowed",
+      "ALLOW": "Allow",
+      "TEST_NOW": "Test now",
+      "LANGUAGE": "Language",
+      "SCHEDULED_REMINDERS": "Scheduled reminders",
+      "RESET_TO_DEFAULTS": "Reset to defaults",
+      "METHOD_SHEET_TITLE": "Calculation method",
+      "ANGLES": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "ANGLES_MINUTES": "Fajr {{fajr}}° · Isha {{minutes}} min",
+      "HOUR_12": "12 h",
+      "HOUR_24": "24 h"
+    }
   },
   "CALENDAR_PAGE": {
     "TITLE": "Takvim",
@@ -693,7 +745,8 @@
       "THU": "Per",
       "FRI": "Cum",
       "SAT": "Cmt"
-    }
+    },
+    "SELECTED": "Selected"
   },
   "AREA_PAGE": {
     "TITLE": "Alan",
@@ -852,6 +905,10 @@
       "BOTH": "Kardeşler ve bacılar",
       "M": "Yalnızca kardeşler",
       "F": "Yalnızca bacılar"
+    },
+    "NATIVE": {
+      "ACTIVE": "Active",
+      "MINE": "My programs"
     }
   },
   "MASJID_PAGE": {
@@ -1033,6 +1090,10 @@
       "CARD": "Tablolar",
       "ACCENT": "Vurgu",
       "RESET": "Varsayılan renkleri kullan"
+    },
+    "NATIVE": {
+      "NEAR_ME": "Near me",
+      "FAVOURITES": "Favourites"
     }
   },
   "LOCATION_DIALOG": {
@@ -1052,7 +1113,11 @@
     "OR": "Veya",
     "SEARCH_MANUALLY": "Manuel Arama",
     "FIND_CITY_OR_ADDRESS": "Herhangi bir şehri veya adresi bulun",
-    "SEARCH_LOCATION": "Konum Ara"
+    "SEARCH_LOCATION": "Konum Ara",
+    "CHANGE_CITY": "Change city",
+    "NOW": "Now",
+    "USE_CURRENT_LOCATION_GPS": "Use current location (GPS)",
+    "SEARCH_CITY_OR_ADDRESS": "Search city or address"
   },
   "DUA_PAGE": {
     "TITLE": "Dua",
@@ -1111,7 +1176,10 @@
       "tahajjud": "Teheccüd",
       "exams": "Sınavlar",
       "ramadan": "Ramazan"
-    }
+    },
+    "ACTION_COMPLETED": "Completed",
+    "ACTION_FAVOURITE": "Favourite",
+    "CHAPTER_ONE": "1 Chapter"
   },
   "ONBOARDING": {
     "LANGUAGE_TITLE": "Dilinizi seçin",
@@ -1138,7 +1206,30 @@
     "PERM_ALLOW": "İzin ver",
     "PERM_ALLOWED": "İzin verildi",
     "ALLOW_ALL": "Tümüne izin ver",
-    "CONTINUE": "Devam et"
+    "CONTINUE": "Devam et",
+    "STEP_OF": "Step {{step}} of {{total}}",
+    "GREETING": "Assalamu Alaikum",
+    "YOUR_LANGUAGE": "Your language",
+    "TAKEN_FROM_PHONE": "Taken from your phone",
+    "CONTINUE_IN": "Continue in {{language}}",
+    "CHOOSE_ANOTHER_LANGUAGE": "Choose another language",
+    "BACK_TO_LANGUAGE": "Back to your language",
+    "WHERE_ARE_YOU": "Where are you?",
+    "PRAYER_TIMES_DEPEND": "Prayer times depend on your city.",
+    "LOCATION_OFF_HINT": "Location is off. Allow it, or search your city.",
+    "ASR_MADHAB": "Asr (madhab)",
+    "TIMES_RIGHT": "These times are right",
+    "CHANGE_CITY": "Change city",
+    "CHANGE": "Change",
+    "GET_AZAN_REMINDERS": "Get azan reminders?",
+    "REMIND_BODY": "We'll remind you at each prayer time. Your phone will ask once — tap Allow.",
+    "YES_REMIND_ME": "Yes, remind me",
+    "EXACT_TITLE": "Azan exactly on time",
+    "EXACT_BODY": "Your phone needs one switch. On the next screen, turn on SalahTime, then press Back.",
+    "OPEN_SWITCH": "Open the switch",
+    "SKIP_EXACT": "Skip (azan may be late)",
+    "SEARCH_TITLE": "Search location",
+    "SEARCH_NO_RESULTS": "No more results · try another spelling"
   },
   "SHORTS": {
     "TITLE": "Shorts",
@@ -1442,6 +1533,14 @@
         "RESTORED": "Önceki sürüm geri yüklendi",
         "MILESTONE": "Görüntülenme hedefine ulaşıldı"
       }
+    },
+    "NATIVE": {
+      "PUBLISHED": "Published",
+      "TOTAL_VIEWS": "Total views",
+      "YOUR_AUTHOR_PAGE": "Your author page",
+      "ARTICLES": "Articles",
+      "VIEWS": "Views",
+      "ARTICLE": "Article"
     }
   },
   "GENDER": {
@@ -1609,7 +1708,10 @@
     "EMPTY": "Henüz duyuru yok.",
     "LOAD_ERROR": "Duyurular yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "OFF_PROMPT": "Bildirimler kapalı. Yeni duyuruları hemen almak için açın.",
-    "OFF_DENIED": "SalahTime bildirimleri engellendi. Ayarlar > Uygulamalar > SalahTime > Bildirimler bölümünden izin verin."
+    "OFF_DENIED": "SalahTime bildirimleri engellendi. Ayarlar > Uygulamalar > SalahTime > Bildirimler bölümünden izin verin.",
+    "TODAY": "Today",
+    "THIS_WEEK": "This week",
+    "EARLIER": "Earlier"
   },
   "APP_BANNER": {
     "LABEL": "SalahTime uygulamasını indirin",
@@ -1771,5 +1873,14 @@
     "MESSAGE": "Esselamü aleyküm! Doğru namaz vakitleri, ezan alarmı, kıble ve Ramazan vakitleri için SalahTime kullanıyorum. Ücretsiz dene:",
     "COPIED": "Davet kopyalandı. Herhangi bir sohbete yapıştır.",
     "FAILED": "Şu anda paylaşılamıyor."
+  },
+  "MORE": {
+    "GUEST_TITLE": "Assalamu Alaikum",
+    "GUEST_SUB": "Camiinize ve programlara katılmak için giriş yapın",
+    "WORSHIP": "İbadet",
+    "COMMUNITY": "Topluluk",
+    "SETTINGS_REMINDERS": "Ayarlar ve hatırlatıcılar",
+    "RATE": "Puan ver",
+    "VERSION": "Sürüm {{version}} · © {{year}} SalahTime"
   }
 }

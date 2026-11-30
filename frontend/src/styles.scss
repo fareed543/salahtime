@@ -477,3 +477,96 @@ body.rtl .salah-time-range {
 .st-swal .swal2-timer-progress-bar{
   background:rgba(17,116,99,.45);
 }
+
+/* CR-032: Zikar reminders as a bottom sheet on the Android app (prototype s-zikar-sheets). */
+.zikar-sheet-panel .mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 22px 22px 0 0;
+}
+
+/* CR-032: the bottom bar is behind the Change city sheet (Android app). */
+body.loc-sheet-open .adminuiux-mobile-footer {
+  visibility: hidden;
+}
+
+/* CR-032 app: bottom sheets slide up from the bottom edge (prototype sheets). Native-only panels. */
+@keyframes salah-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.zikar-sheet-panel .mdc-dialog__surface,
+.dua-detail-dialog-panel.zikar-sheet-panel .mdc-dialog__surface {
+  animation: salah-sheet-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+}
+
+/* CR-032 app: every Material dialog is a bottom sheet (prototype sheets): anchored to the bottom edge, slides up. */
+.native-app .cdk-overlay-pane.azan-reminder-dialog-panel,
+.native-app .cdk-overlay-pane.settings-dialog-panel {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 92dvh;
+  margin: 0 !important;
+}
+
+.native-app .azan-reminder-dialog-panel .mdc-dialog__surface,
+.native-app .settings-dialog-panel .mdc-dialog__surface {
+  border-radius: 22px 22px 0 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  animation: salah-sheet-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+}
+
+/* CR-032 app: the settings sheet spans the full width (its card had side margins). */
+.native-app .settings-dialog-panel .settings-dialog {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 22px 22px 0 0 !important;
+}
+
+/* CR-032 app: the Dua sheet spans the full width and sits on the bottom edge. */
+.native-app .dua-detail-dialog-panel.zikar-sheet-panel .mdc-dialog__surface,
+.native-app .dua-detail-dialog-panel.zikar-sheet-panel .app-dialog,
+.native-app .dua-detail-dialog-panel.zikar-sheet-panel .dua-detail-dialog {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 22px 22px 0 0 !important;
+}
+
+/* CR-032 app: bottom sheets are full width (Material container padding removed on native). */
+.native-app .zikar-sheet-panel .mat-mdc-dialog-container {
+  padding: 0 !important;
+}
+
+.native-app .zikar-sheet-panel .mdc-dialog__surface {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* CR-032 app: bottom sheet panels sit flush with both screen edges. */
+.native-app .cdk-overlay-pane.zikar-sheet-panel,
+.native-app .cdk-overlay-pane.dua-detail-dialog-panel.zikar-sheet-panel {
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* CR-032 app: the overlay wrapper adds 16px either side; bottom sheets need the full screen width. */
+.native-app .cdk-global-overlay-wrapper:has(.zikar-sheet-panel),
+.native-app .cdk-global-overlay-wrapper:has(.azan-reminder-dialog-panel),
+.native-app .cdk-global-overlay-wrapper:has(.settings-dialog-panel) {
+  padding: 0 !important;
+}
+
+/* CR-032 app: the page starts closer to the header (16px gap -> 4px). */
+.native-app .adminuiux-content > .container.mt-3 {
+  margin-top: 4px !important;
+}

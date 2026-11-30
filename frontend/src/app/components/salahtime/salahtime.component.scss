@@ -233,3 +233,28 @@
     font-size: 0.58rem;
     text-align: center;
   }
+
+/* CR-032 Times (Android app): month timetable row (prototype s-times) */
+.times-month-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  color: inherit;
+  text-decoration: none;
+
+  i:first-child {
+    color: #00a885;
+    font-size: 18px;
+  }
+
+  span {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    color: #5f7470;
+  }
+}

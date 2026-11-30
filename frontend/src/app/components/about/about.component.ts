@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component } from '@angular/core';
 import { SettingsData } from 'src/app/models/salah.model';
 import { SettingsService } from 'src/app/services/settings.service';
@@ -16,6 +17,8 @@ interface MethodRow {
   styleUrls: ['./about.component.scss']
 })
 export class AboutComponent {
+  /** CR-032: the Android app shows the condensed About (prototype s-about). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   /** Built from the same table WaqtService calculates with, so the page cannot drift from the app. */
   readonly methods: MethodRow[] = SettingsData
     .filter((method) => method.enabled && method.angles)

@@ -6,9 +6,11 @@ import { Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
 
 import {
+  SalahMethodConfig,
   SalahSettings,
   SettingsData
 } from 'src/app/models/salah.model';
+import { Capacitor } from '@capacitor/core';
 import { NotificationService } from 'src/app/services/notification.service';
 import { NotifyService } from 'src/app/services/notify.service';
 import { SettingsService } from 'src/app/services/settings.service';
@@ -21,7 +23,7 @@ import {
 @Component({
   selector: 'app-settings',
   templateUrl: './settings.component.html',
-  styleUrls: ['./settings.component.scss']
+  styleUrls: ['./settings.component.scss', './settings-native.component.scss']
 })
 export class SettingsComponent implements OnInit, OnDestroy {
   readonly farzOffsets = [
@@ -42,6 +44,12 @@ export class SettingsComponent implements OnInit, OnDestroy {
   testingNotification = false;
   /** Android 14+: the full-screen azan alarm is switched off for the app (CR-017). */
   fullScreenAlarmBlocked = false;
+  /** CR-032: the Android app uses the grouped settings layout (prototype s-set); the website keeps its page. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
+  showAdjust = false;
+  showScheduled = false;
+  showLanguages = false;
+  methodSheetOpen = false;
 
   private readonly destroy$ = new Subject<void>();
   private formInitialized = false;
@@ -108,6 +116,32 @@ export class SettingsComponent implements OnInit, OnDestroy {
     const ctrl = this.salahSettingsForm.get(control);
     if (!ctrl) return;
     ctrl.setValue((Number(ctrl.value) || 0) - 1);
+  }
+
+  /** Native Settings: pick a language from the inline list (same change as the header language sheet). */
+  chooseLanguage(code: string): void {
+    this.i18n.use(code);
+    this.showLanguages = false;
+  }
+
+  setControl(name: string, value: string): void {
+    this.salahSettingsForm.get(name)?.setValue(value);
+  }
+
+  /** The method picked in the calculation sheet; the sheet closes at once. */
+  chooseMethod(id: string): void {
+    this.setControl('calculationMethod', id);
+    this.methodSheetOpen = false;
+  }
+
+  get selectedMethod(): SalahMethodConfig | undefined {
+    const id = this.salahSettingsForm?.get('calculationMethod')?.value;
+    return this.calculationMethods.find(method => method.id === id);
+  }
+
+  get currentLanguageName(): string {
+    const code = this.i18n.current();
+    return this.i18n.availableWithNames().find(lang => lang.code === code)?.name ?? '';
   }
 
   private initOrUpdateForm(settings: SalahSettings): void {

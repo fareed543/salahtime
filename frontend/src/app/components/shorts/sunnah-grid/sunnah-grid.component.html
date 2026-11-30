@@ -1,6 +1,6 @@
 <section class="ss-grid-page" [attr.aria-label]="'SHORTS.TITLE' | translate">
   <app-screen-header [title]="'SHORTS.TITLE' | translate"
-                     [subtitle]="'SHORTS.SUBTITLE' | translate:{ count: total }"
+                     [subtitle]="isNativeApp ? '' : ('SHORTS.SUBTITLE' | translate:{ count: total })"
                      [showBack]="true" backFallback="/"></app-screen-header>
 
   <!-- Website only (SEO-12): what this page is. The app shows the cards straight away. -->
@@ -29,9 +29,16 @@
            [attr.aria-label]="shorts.plain(shorts.text(card.headline, language)) + ' — ' + shorts.referenceLabel(card)"
            (click)="rememberScroll()">
           <app-sunnah-card [card]="card" [language]="language" mode="tile"></app-sunnah-card>
+          <!-- CR-032 app: text badges "Saved" / "Done today" (prototype s-shorts); the website keeps the icons. -->
           <span class="ss-badges" *ngIf="shorts.isDone(card) || shorts.isSaved(card)">
-            <span *ngIf="shorts.isSaved(card)" class="ss-badge ss-badge-saved" [attr.title]="'SHORTS.SAVED' | translate"><i class="bi bi-bookmark-fill" aria-hidden="true"></i></span>
-            <span *ngIf="shorts.isDone(card)" class="ss-badge" [attr.title]="'SHORTS.DONE_TODAY' | translate"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+            <ng-container *ngIf="isNativeApp; else iconBadges">
+              <span *ngIf="shorts.isSaved(card)" class="ss-badge ss-badge-text ss-badge-saved">{{ 'SHORTS.SAVED' | translate }}</span>
+              <span *ngIf="shorts.isDone(card)" class="ss-badge ss-badge-text">{{ 'SHORTS.DONE_TODAY' | translate }}</span>
+            </ng-container>
+            <ng-template #iconBadges>
+              <span *ngIf="shorts.isSaved(card)" class="ss-badge ss-badge-saved" [attr.title]="'SHORTS.SAVED' | translate"><i class="bi bi-bookmark-fill" aria-hidden="true"></i></span>
+              <span *ngIf="shorts.isDone(card)" class="ss-badge" [attr.title]="'SHORTS.DONE_TODAY' | translate"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+            </ng-template>
           </span>
         </a>
       </div>

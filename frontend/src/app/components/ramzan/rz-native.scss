@@ -1,0 +1,103 @@
+// CR-032 native Sehri & Iftar (prototype s-sehri). Website keeps ramzan.component.scss only.
+.rz-native {
+  row-gap: 8px;
+}
+
+.rz-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+
+  i {
+    color: #00a885;
+  }
+
+  b {
+    flex: 1;
+    min-width: 0;
+    font-size: 14.5px;
+  }
+}
+
+.rz-change {
+  color: #0e7c6b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rz-today {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.rz-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+  font-size: 12.5px;
+
+  b {
+    font-size: 19px;
+    font-weight: 800;
+  }
+}
+
+.rz-tile-sehri {
+  background: #0f4f43;
+  color: #cfeee6;
+
+  b {
+    color: #fff;
+  }
+}
+
+.rz-tile-iftar {
+  background: #9a5b00;
+  color: #fde8c4;
+
+  b {
+    color: #fff;
+  }
+}
+
+.rz-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+
+  b {
+    font-size: 14.5px;
+  }
+}
+
+.rz-switch-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef4f2;
+  color: #0e7c6b;
+}
+
+.rz-switch-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  small {
+    color: #5f7470;
+    font-size: 12.5px;
+  }
+}

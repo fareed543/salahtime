@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, HostListener, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -83,7 +84,7 @@ interface MasjidLocalDetails {
 @Component({
   selector: 'app-masjid',
   template: `
-<div class="row gx-3">
+<div class="row gx-3" [class.cm-native]="isNativeApp">
   <div class="col-12">
     <app-screen-header
       [title]="headerTitle"
@@ -127,8 +128,8 @@ interface MasjidLocalDetails {
   <ng-container *ngIf="!detailMode">
     <div class="col-12 mb-3" *ngIf="isLoggedIn">
       <div class="masjid-tabs" role="tablist" [attr.aria-label]="'MASJID_PAGE.LISTS' | translate">
-        <button type="button" role="tab" class="masjid-tab" [class.active]="activeTab === 'all'" [attr.aria-selected]="activeTab === 'all'" aria-controls="masjid-list-panel" (click)="setActiveTab('all')">{{ 'MASJID_PAGE.TITLE' | translate }}</button>
-        <button type="button" role="tab" class="masjid-tab" [class.active]="activeTab === 'favorites'" [attr.aria-selected]="activeTab === 'favorites'" aria-controls="masjid-list-panel" (click)="setActiveTab('favorites')">{{ 'MASJID_PAGE.FAVORITES' | translate }}</button>
+        <button type="button" role="tab" class="masjid-tab" [class.active]="activeTab === 'all'" [attr.aria-selected]="activeTab === 'all'" aria-controls="masjid-list-panel" (click)="setActiveTab('all')">{{ (isNativeApp ? 'MASJID_PAGE.NATIVE.NEAR_ME' : 'MASJID_PAGE.TITLE') | translate }}</button>
+        <button type="button" role="tab" class="masjid-tab" [class.active]="activeTab === 'favorites'" [attr.aria-selected]="activeTab === 'favorites'" aria-controls="masjid-list-panel" (click)="setActiveTab('favorites')">{{ (isNativeApp ? 'MASJID_PAGE.NATIVE.FAVOURITES' : 'MASJID_PAGE.FAVORITES') | translate }}</button>
       </div>
     </div>
 
@@ -842,9 +843,11 @@ interface MasjidLocalDetails {
   (restored)="onTimingsRestored($event)"
   (closed)="showTimingHistory = false"></app-masjid-timing-history>
   `,
-  styleUrls: ['./masjid.component.scss']
+  styleUrls: ['./masjid.component.scss', '../community-native.scss']
 })
 export class MasjidComponent implements OnInit, OnDestroy {
+  /** CR-032: the Android app uses the prototype community layout (cm-native). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   masjids: any[] = [];
   loading = false;
   detailMode = false;

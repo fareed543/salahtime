@@ -1,4 +1,4 @@
-<section class="card adminuiux-card shadow-sm border-0 mb-3 program-console" *ngIf="viewerRole">
+<section class="card adminuiux-card shadow-sm border-0 mb-3 program-console" *ngIf="viewerRole" [class.cm-native]="isNativeApp">
   <div class="console-tabs" role="tablist" [attr.aria-label]="'PROGRAM_CONSOLE.TITLE' | translate">
     <button type="button" role="tab" class="console-tab" [class.active]="tab === 'members'" [attr.aria-selected]="tab === 'members'" (click)="setTab('members')">
       <i class="bi bi-people" aria-hidden="true"></i>{{ 'PROGRAM_CONSOLE.TAB_MEMBERS' | translate }}

@@ -3,7 +3,8 @@
     "FARZ_TITLE": "இன்றைய ஃபர்ஸ் தொழுகை நேரங்கள்",
     "FARZ_DESCRIPTION": "ஃபஜ்ர், துஹ்ர், அஸ்ர், மக்ரிப் மற்றும் இஷா நமாஸ் நேரங்கள்",
     "OTHER_TITLE": "மற்ற இஸ்லாமிய நேரங்கள்",
-    "OTHER_DESCRIPTION": "சூரிய உதயம், இஷ்ராக், சாஷ்ட், ஜவால், அவ்வாபீன் மற்றும் தஹஜ்ஜுத் நேரங்கள்"
+    "OTHER_DESCRIPTION": "சூரிய உதயம், இஷ்ராக், சாஷ்ட், ஜவால், அவ்வாபீன் மற்றும் தஹஜ்ஜுத் நேரங்கள்",
+    "NATIVE_TITLE": "Prayer times"
   },
   "APP_TITLE": "ஸலாஹ் நேரங்கள்",
   "CURRENT_SALAH": "தற்போதைய ஸலாஹ்",
@@ -108,13 +109,16 @@
     "TOGGLE_PRAYED_FOR": "{{name}} தொழுததாக மாற்று",
     "DOWNLOAD": "பதிவிறக்கு",
     "SHARE": "பகிர்",
-    "RELOAD": "மீண்டும் ஏற்று"
+    "RELOAD": "மீண்டும் ஏற்று",
+    "BACK": "Back"
   },
   "NAV": {
     "TAGLINE": "உங்கள் ஸலாஹ் துணை",
     "SALAH": "தொழுகை நேரங்கள்",
     "QIBLA": "கிப்லா",
-    "CALENDAR": "நாட்காட்டி"
+    "CALENDAR": "நாட்காட்டி",
+    "TIMES": "நேரங்கள்",
+    "MORE": "மேலும்"
   },
   "MENU": {
     "SHARE_APP": "SalahTime பகிரவும்",
@@ -233,7 +237,9 @@
       "HELP_TITLE": "உதவி",
       "HELP_SUBTITLE": "பயன்பாட்டு வழிகாட்டி மற்றும் தகவலைப் படிக்க",
       "REPORT_ISSUE_TITLE": "சிக்கலைப் புகாரளி",
-      "REPORT_ISSUE_SUBTITLE": "சிக்கல் அல்லது யோசனையை எங்களிடம் சொல்லுங்கள்"
+      "REPORT_ISSUE_SUBTITLE": "சிக்கல் அல்லது யோசனையை எங்களிடம் சொல்லுங்கள்",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "தொழுகை நேரங்களை கணக்கிட முடியவில்லை.",
@@ -355,6 +361,11 @@
         "REMINDER_TITLE": "ஜும்ஆ நினைவூட்டல்",
         "REMINDER_BODY": "குத்பாவுக்கும் ஜமாஅத் தொழுகைக்கும் முன்கூட்டியே தயாராகி, வெள்ளிக்கிழமையின் அருளை மதிக்கவும்."
       }
+    },
+    "STARTS": "Starts",
+    "ENDS": "Ends",
+    "NATIVE": {
+      "SUMMARY": "{{total}} in total · {{fard}} Fard"
     }
   },
   "HIJRI_MONTHS": {
@@ -457,7 +468,23 @@
     "TEST_NOTIFICATION": "சோதனை அறிவிப்பு",
     "NOTIFICATIONS_OFF": "அறிவிப்புகளை அணை",
     "PAUSE_DURING_SLEEP": "தூக்கத்தின்போது இடைநிறுத்து (இஷா முதல் ஃபஜ்ர் வரை)",
-    "PAUSE_DURING_SLEEP_HELP": "உங்கள் இருப்பிடத்தின் தொழுகை நேரங்களைப் பயன்படுத்தி, இஷா முதல் ஃபஜ்ர் வரை நினைவூட்டல்கள் இல்லை."
+    "PAUSE_DURING_SLEEP_HELP": "உங்கள் இருப்பிடத்தின் தொழுகை நேரங்களைப் பயன்படுத்தி, இஷா முதல் ஃபஜ்ர் வரை நினைவூட்டல்கள் இல்லை.",
+    "NATIVE": {
+      "OF_TARGET": "of {{target}}",
+      "ROUND": "Round {{count}}",
+      "TARGET": "Target {{target}}",
+      "UNDO": "Undo",
+      "TAP_TO_COUNT": "Tap to count",
+      "SHEET_TITLE": "Zikar reminders",
+      "SHEET_SUBTITLE": "A gentle reminder to do zikr through the day.",
+      "EVERY": "Every",
+      "ZIKR_SET": "Zikr set",
+      "NO_NIGHT": "No reminders at night",
+      "TEST": "Test",
+      "TURN_OFF": "Turn off",
+      "DECREASE": "Decrease interval",
+      "INCREASE": "Increase interval"
+    }
   },
   "TASBIH": {
     "TITLE": "தஸ்பீஹ்",
@@ -590,7 +617,13 @@
     "PAGE_TITLE": "ரமழான் நாட்காட்டி",
     "PAGE_SUBTITLE": "{{location}} க்கான தினசரி சஹ்ரி மற்றும் இஃப்தார் நேரங்கள்.",
     "MONTHLY_TITLE": "மாதாந்திர சஹ்ரி மற்றும் இஃப்தார்",
-    "MONTHLY_SUBTITLE": "{{location}} க்கான நேரங்கள் காட்டப்படுகின்றன."
+    "MONTHLY_SUBTITLE": "{{location}} க்கான நேரங்கள் காட்டப்படுகின்றன.",
+    "NATIVE": {
+      "TITLE": "Sehri & Iftar",
+      "CHANGE": "Change in Times",
+      "SEHRI_ENDS_TODAY": "Sehri ends today",
+      "IFTAR_TODAY": "Iftar today"
+    }
   },
   "NOTIFICATION_CHANNEL": {
     "NAME": "ஸலாஹ் அறிவிப்புகள்",
@@ -655,7 +688,26 @@
     "TEST_NOTIFICATION_PERMISSION": "சோதனையை இயக்க அறிவிப்பு அனுமதி தேவை.",
     "TEST_NOTIFICATION_ERROR": "சோதனை அறிவிப்பை திட்டமிட முடியவில்லை.",
     "TEST_IN_10S": "10 வினாடியில் சோதனை",
-    "TEST_IN_10S_SET": "10 வினாடியில் பாங்கு ஒலிக்கும். இப்போது போனை பூட்டுங்கள் (திரை அணைப்பு)."
+    "TEST_IN_10S_SET": "10 வினாடியில் பாங்கு ஒலிக்கும். இப்போது போனை பூட்டுங்கள் (திரை அணைப்பு).",
+    "NATIVE": {
+      "GROUP_PRAYER": "Prayer times",
+      "GROUP_AZAN": "Azan & reminders",
+      "GROUP_APP": "App",
+      "ADJUST_TIMES": "Adjust times",
+      "PRAYER_REMINDERS": "Prayer reminders",
+      "LOCK_SCREEN_ALARM": "Alarm on lock screen",
+      "ALLOWED": "Allowed",
+      "ALLOW": "Allow",
+      "TEST_NOW": "Test now",
+      "LANGUAGE": "Language",
+      "SCHEDULED_REMINDERS": "Scheduled reminders",
+      "RESET_TO_DEFAULTS": "Reset to defaults",
+      "METHOD_SHEET_TITLE": "Calculation method",
+      "ANGLES": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "ANGLES_MINUTES": "Fajr {{fajr}}° · Isha {{minutes}} min",
+      "HOUR_12": "12 h",
+      "HOUR_24": "24 h"
+    }
   },
   "CALENDAR_PAGE": {
     "TITLE": "நாட்காட்டி",
@@ -693,7 +745,8 @@
       "THU": "வி",
       "FRI": "வெ",
       "SAT": "ச"
-    }
+    },
+    "SELECTED": "Selected"
   },
   "AREA_PAGE": {
     "TITLE": "பகுதி",
@@ -852,6 +905,10 @@
       "BOTH": "சகோதரர்கள் மற்றும் சகோதரிகள்",
       "M": "சகோதரர்கள் மட்டும்",
       "F": "சகோதரிகள் மட்டும்"
+    },
+    "NATIVE": {
+      "ACTIVE": "Active",
+      "MINE": "My programs"
     }
   },
   "MASJID_PAGE": {
@@ -1033,6 +1090,10 @@
       "CARD": "அட்டவணைகள்",
       "ACCENT": "சிறப்பு வண்ணம்",
       "RESET": "இயல்பு வண்ணங்களைப் பயன்படுத்து"
+    },
+    "NATIVE": {
+      "NEAR_ME": "Near me",
+      "FAVOURITES": "Favourites"
     }
   },
   "LOCATION_DIALOG": {
@@ -1052,7 +1113,11 @@
     "OR": "அல்லது",
     "SEARCH_MANUALLY": "கையேடாக தேடு",
     "FIND_CITY_OR_ADDRESS": "எந்த நகரம் அல்லது முகவரியையும் கண்டுபிடி",
-    "SEARCH_LOCATION": "இடத்தைத் தேடு"
+    "SEARCH_LOCATION": "இடத்தைத் தேடு",
+    "CHANGE_CITY": "Change city",
+    "NOW": "Now",
+    "USE_CURRENT_LOCATION_GPS": "Use current location (GPS)",
+    "SEARCH_CITY_OR_ADDRESS": "Search city or address"
   },
   "DUA_PAGE": {
     "TITLE": "துஆக்கள்",
@@ -1111,7 +1176,10 @@
       "tahajjud": "தஹஜ்ஜுத்",
       "exams": "தேர்வுகள்",
       "ramadan": "ரமழான்"
-    }
+    },
+    "ACTION_COMPLETED": "Completed",
+    "ACTION_FAVOURITE": "Favourite",
+    "CHAPTER_ONE": "1 Chapter"
   },
   "ONBOARDING": {
     "LANGUAGE_TITLE": "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
@@ -1138,7 +1206,30 @@
     "PERM_ALLOW": "அனுமதி",
     "PERM_ALLOWED": "அனுமதிக்கப்பட்டது",
     "ALLOW_ALL": "அனைத்தையும் அனுமதி",
-    "CONTINUE": "தொடரவும்"
+    "CONTINUE": "தொடரவும்",
+    "STEP_OF": "Step {{step}} of {{total}}",
+    "GREETING": "Assalamu Alaikum",
+    "YOUR_LANGUAGE": "Your language",
+    "TAKEN_FROM_PHONE": "Taken from your phone",
+    "CONTINUE_IN": "Continue in {{language}}",
+    "CHOOSE_ANOTHER_LANGUAGE": "Choose another language",
+    "BACK_TO_LANGUAGE": "Back to your language",
+    "WHERE_ARE_YOU": "Where are you?",
+    "PRAYER_TIMES_DEPEND": "Prayer times depend on your city.",
+    "LOCATION_OFF_HINT": "Location is off. Allow it, or search your city.",
+    "ASR_MADHAB": "Asr (madhab)",
+    "TIMES_RIGHT": "These times are right",
+    "CHANGE_CITY": "Change city",
+    "CHANGE": "Change",
+    "GET_AZAN_REMINDERS": "Get azan reminders?",
+    "REMIND_BODY": "We'll remind you at each prayer time. Your phone will ask once — tap Allow.",
+    "YES_REMIND_ME": "Yes, remind me",
+    "EXACT_TITLE": "Azan exactly on time",
+    "EXACT_BODY": "Your phone needs one switch. On the next screen, turn on SalahTime, then press Back.",
+    "OPEN_SWITCH": "Open the switch",
+    "SKIP_EXACT": "Skip (azan may be late)",
+    "SEARCH_TITLE": "Search location",
+    "SEARCH_NO_RESULTS": "No more results · try another spelling"
   },
   "SHORTS": {
     "TITLE": "ஷார்ட்ஸ்",
@@ -1442,6 +1533,14 @@
         "RESTORED": "முந்தைய பதிப்பு மீட்டெடுக்கப்பட்டது",
         "MILESTONE": "பார்வை இலக்கு எட்டப்பட்டது"
       }
+    },
+    "NATIVE": {
+      "PUBLISHED": "Published",
+      "TOTAL_VIEWS": "Total views",
+      "YOUR_AUTHOR_PAGE": "Your author page",
+      "ARTICLES": "Articles",
+      "VIEWS": "Views",
+      "ARTICLE": "Article"
     }
   },
   "GENDER": {
@@ -1609,7 +1708,10 @@
     "EMPTY": "இன்னும் அறிவிப்புகள் இல்லை.",
     "LOAD_ERROR": "அறிவிப்புகளை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "OFF_PROMPT": "அறிவிப்புகள் அணைக்கப்பட்டுள்ளன. புதிய அறிவிப்புகளை உடனே பெற அவற்றை இயக்குங்கள்.",
-    "OFF_DENIED": "SalahTime அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. அமைப்புகள் > ஆப்ஸ் > SalahTime > அறிவிப்புகளில் அனுமதியுங்கள்."
+    "OFF_DENIED": "SalahTime அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. அமைப்புகள் > ஆப்ஸ் > SalahTime > அறிவிப்புகளில் அனுமதியுங்கள்.",
+    "TODAY": "Today",
+    "THIS_WEEK": "This week",
+    "EARLIER": "Earlier"
   },
   "APP_BANNER": {
     "LABEL": "SalahTime செயலியைப் பெறுங்கள்",
@@ -1771,5 +1873,14 @@
     "MESSAGE": "அஸ்ஸலாமு அலைக்கும்! துல்லியமான தொழுகை நேரங்கள், அதான் அலாரம், கிப்லா, ரமலான் நேரங்களுக்கு நான் SalahTime பயன்படுத்துகிறேன். இலவசமாக முயற்சிக்கவும்:",
     "COPIED": "அழைப்பு நகலெடுக்கப்பட்டது. எந்த அரட்டையிலும் ஒட்டவும்.",
     "FAILED": "இப்போது பகிர முடியவில்லை."
+  },
+  "MORE": {
+    "GUEST_TITLE": "அஸ்ஸலாமு அலைக்கும்",
+    "GUEST_SUB": "உங்கள் பள்ளிவாசல் மற்றும் நிகழ்ச்சிகளில் சேர உள்நுழையவும்",
+    "WORSHIP": "வழிபாடு",
+    "COMMUNITY": "சமூகம்",
+    "SETTINGS_REMINDERS": "அமைப்புகள் & நினைவூட்டல்கள்",
+    "RATE": "மதிப்பிடு",
+    "VERSION": "பதிப்பு {{version}} · © {{year}} SalahTime"
   }
 }

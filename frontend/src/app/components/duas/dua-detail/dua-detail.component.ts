@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
+import { Capacitor } from '@capacitor/core';
 import { DuaCategory, DuaEntry, DuaLanguage, DuaLocalizedContent } from '../models/dua.model';
 import { DuaDataService } from '../services/dua-data.service';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
@@ -18,9 +19,11 @@ interface DuaDetailState {
 @Component({
   selector: 'app-dua-detail',
   templateUrl: './dua-detail.component.html',
-  styleUrls: ['./dua-detail.component.scss']
+  styleUrls: ['./dua-detail.component.scss', '../duas-native.scss']
 })
 export class DuaDetailComponent implements OnInit, OnDestroy {
+  /** CR-032: the Android app uses the new dua detail (prototype s-dua). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   @Input() category?: DuaCategory;
   @Input() dua?: DuaEntry;
   @Input() dialogMode = false;

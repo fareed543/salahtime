@@ -1,0 +1,253 @@
+// CR-032 native Blog (prototype s-blog, s-blog-author, s-blog-mine, s-blog-article, s-blog-editor, s-blog-status).
+// Scoped to .blog-native; the website keeps the global blog styles.
+.blog-native .blog-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+.blog-native .blog-search-icon {
+  color: #5f7470;
+}
+
+.blog-native .blog-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  padding-bottom: 2px;
+
+  a {
+    flex: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff;
+    color: #5f7470;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(15, 47, 41, 0.06);
+  }
+
+  a.active {
+    background: #00a885;
+    color: #fff;
+  }
+}
+
+.blog-native .blog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+  font-size: 13px;
+
+  a {
+    border: 0;
+    background: transparent;
+    color: #0e7c6b;
+    font-weight: 700;
+  }
+}
+
+.blog-mine-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+  color: #17211e;
+  font-weight: 600;
+  text-decoration: none;
+
+  i:first-child {
+    color: #00a885;
+  }
+
+  i:last-child {
+    margin-inline-start: auto;
+    color: #5f7470;
+  }
+}
+
+.blog-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 86px;
+  z-index: 1030;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #00a885;
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 8px 20px rgba(0, 168, 133, 0.35);
+  text-decoration: none;
+}
+
+/* Stats tiles (My articles, author page) */
+.blog-native .blog-mine-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.blog-native .blog-mine-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+
+  span {
+    color: #5f7470;
+    font-size: 12.5px;
+  }
+
+  b {
+    font-size: 20px;
+    font-weight: 800;
+  }
+}
+
+/* Author profile card */
+.blog-native .blog-author-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+}
+
+.blog-native .blog-author-avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #00a885;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.blog-native .blog-author-copy {
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 16px;
+  }
+
+  small {
+    color: #5f7470;
+    font-size: 12.5px;
+  }
+}
+
+.blog-native .blog-author-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border: 1.5px solid #00a885;
+  border-radius: 14px;
+  background: #fff;
+  color: #0e7c6b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Article (prototype s-blog-article) */
+.blog-native .blog-native-badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e3f4ef;
+  color: #0e7c6b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.blog-native .blog-native-title {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.blog-native .blog-share {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  .btn-outline-secondary {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Article status: actions stacked (prototype s-blog-status) */
+.blog-native .blog-status-card .blog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Editor (prototype s-blog-editor): two action buttons side by side, labels bold */
+.blog-native .blog-editor-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  .alert {
+    grid-column: 1 / -1;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+.blog-native .blog-editor .form-label {
+  font-weight: 700;
+}
+
+.blog-native .blog-editor .form-control {
+  border-radius: 14px;
+}

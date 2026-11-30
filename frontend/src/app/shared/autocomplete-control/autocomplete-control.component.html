@@ -71,8 +71,47 @@
 
 </div>
 
-<div *ngIf="showLocationDialog" class="location-dialog-backdrop" (click)="closeLocationDialog()"></div>
-<div *ngIf="showLocationDialog" class="location-dialog-wrap" role="dialog" aria-modal="true" aria-labelledby="location-dialog-title">
+<!-- CR-032 app: "Change city" bottom sheet (prototype s-times-loc). Website keeps the dialog below. -->
+<div *ngIf="showLocationDialog && isNativeApp" class="loc-sheet-backdrop" (click)="closeLocationDialog()"></div>
+<section *ngIf="showLocationDialog && isNativeApp" class="loc-sheet" role="dialog" aria-modal="true" aria-labelledby="loc-sheet-title" (click)="$event.stopPropagation()">
+  <div class="loc-sheet-grab" aria-hidden="true"></div>
+  <h2 id="loc-sheet-title" class="loc-sheet-title">{{ 'LOCATION_DIALOG.CHANGE_CITY' | translate }}</h2>
+  <p *ngIf="selectedLocationLabel" class="loc-sheet-now">{{ 'LOCATION_DIALOG.NOW' | translate }}: {{ selectedLocationLabel }}</p>
+
+  <button type="button" class="loc-sheet-gps" (click)="useCurrentLocationFromDialog()" [disabled]="isFetchingLocation">
+    <span class="loc-sheet-gps-ic" aria-hidden="true"><i class="bi bi-crosshair"></i></span>
+    <span class="loc-sheet-gps-copy">
+      <b>{{ 'LOCATION_DIALOG.USE_CURRENT_LOCATION_GPS' | translate }}</b>
+      <small *ngIf="isFetchingLocation">{{ 'LOCATION_DIALOG.DETECTING' | translate }}</small>
+    </span>
+  </button>
+
+  <div class="loc-sheet-search">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <input
+      type="search"
+      [ngModel]="dialogSearchQuery"
+      (ngModelChange)="onDialogSearchChange($event)"
+      [placeholder]="'LOCATION_DIALOG.SEARCH_CITY_OR_ADDRESS' | translate">
+  </div>
+
+  <div class="loc-sheet-results">
+    <button
+      *ngFor="let location of dialogFilteredLocations"
+      type="button"
+      class="loc-sheet-result"
+      (click)="selectCityFromDialog(location)">
+      <i class="bi bi-geo-alt" aria-hidden="true"></i>
+      <span class="loc-sheet-result-copy">
+        <b>{{ location.city }}</b>
+        <small>{{ location.country }}</small>
+      </span>
+    </button>
+  </div>
+</section>
+
+<div *ngIf="showLocationDialog && !isNativeApp" class="location-dialog-backdrop" (click)="closeLocationDialog()"></div>
+<div *ngIf="showLocationDialog && !isNativeApp" class="location-dialog-wrap" role="dialog" aria-modal="true" aria-labelledby="location-dialog-title">
   <section class="location-dialog-card" (click)="$event.stopPropagation()">
     <button type="button" class="btn-close location-dialog-close" [attr.aria-label]="'LOCATION_DIALOG.CLOSE' | translate" (click)="closeLocationDialog()"></button>
 

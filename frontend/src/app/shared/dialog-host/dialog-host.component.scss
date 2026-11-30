@@ -21,3 +21,15 @@
   width: min(100%, 32rem);
   margin: auto 0;
 }
+
+/* CR-032 app: bottom sheet — anchored to the bottom edge, slides up (prototype s-rakat and other sheets). */
+.app-dialog-wrap.app-dialog-native {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.app-dialog-native .app-dialog-shell {
+  width: 100%;
+  margin: 0;
+  animation: salah-sheet-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}

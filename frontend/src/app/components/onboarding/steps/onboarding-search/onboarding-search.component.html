@@ -1,18 +1,18 @@
 <div class="onboarding-screen onboarding-search">
   <div class="search-header">
-    <button type="button" class="back-btn" (click)="back.emit()">
+    <button type="button" class="back-btn" (click)="back.emit()" [attr.aria-label]="'COMMON.BACK' | translate">
       <i class="bi bi-arrow-left"></i>
     </button>
-    <h1 class="search-title">Search Location</h1>
+    <h1 class="search-title">{{ 'ONBOARDING.SEARCH_TITLE' | translate }}</h1>
   </div>
 
   <div class="search-box">
-    <i class="bi bi-search"></i>
+    <i class="bi bi-search" aria-hidden="true"></i>
     <input
       type="search"
       [ngModel]="searchQuery"
       (ngModelChange)="searchQueryChange.emit($event)"
-      placeholder="Find any city or address">
+      [placeholder]="'LOCATION_DIALOG.FIND_CITY_OR_ADDRESS' | translate">
   </div>
 
   <div class="search-results">
@@ -21,7 +21,15 @@
       type="button"
       class="search-result"
       (click)="selectLocation.emit(location)">
-      <span>{{ location.city }}, {{ location.country }}</span>
+      <span class="search-result-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+      <span class="search-result-copy">
+        <b>{{ location.city }}</b>
+        <small>{{ location.region ? location.region + ', ' : '' }}{{ location.country }}</small>
+      </span>
     </button>
   </div>
+
+  <p class="search-empty" *ngIf="searchQuery.trim().length >= 2 && !filteredLocations.length">
+    {{ 'ONBOARDING.SEARCH_NO_RESULTS' | translate }}
+  </p>
 </div>

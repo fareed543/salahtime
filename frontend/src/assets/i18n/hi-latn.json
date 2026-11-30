@@ -3,7 +3,8 @@
     "FARZ_TITLE": "Aaj ki Farz Namaz ke samay",
     "FARZ_DESCRIPTION": "Fajr, Zuhr, Asr, Maghrib aur Isha Namaz ke samay",
     "OTHER_TITLE": "Anya Islami samay",
-    "OTHER_DESCRIPTION": "Suryoday, Ishraq, Chasht, Zawal, Awwabeen aur Tahajjud ke samay"
+    "OTHER_DESCRIPTION": "Suryoday, Ishraq, Chasht, Zawal, Awwabeen aur Tahajjud ke samay",
+    "NATIVE_TITLE": "Prayer times"
   },
   "APP_TITLE": "Salah Times",
   "CURRENT_SALAH": "Vartaman Salah",
@@ -108,13 +109,16 @@
     "TOGGLE_PRAYED_FOR": "{{name}} ke liye padhi gayi sthiti badlein",
     "DOWNLOAD": "Download karein",
     "SHARE": "Share karein",
-    "RELOAD": "Reload karein"
+    "RELOAD": "Reload karein",
+    "BACK": "Back"
   },
   "NAV": {
     "TAGLINE": "Aapka Salah saathi",
     "SALAH": "Namaz ke samay",
     "QIBLA": "Qibla",
-    "CALENDAR": "Calendar"
+    "CALENDAR": "Calendar",
+    "TIMES": "Samay",
+    "MORE": "Aur"
   },
   "MENU": {
     "SHARE_APP": "SalahTime share karein",
@@ -233,7 +237,9 @@
       "HELP_TITLE": "Madad",
       "HELP_SUBTITLE": "App margdarshan aur jaankari padhein",
       "REPORT_ISSUE_TITLE": "Samasya batayein",
-      "REPORT_ISSUE_SUBTITLE": "Koi samasya ya sujhav hamein batayein"
+      "REPORT_ISSUE_SUBTITLE": "Koi samasya ya sujhav hamein batayein",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "Namaz ke samay ki ganana vifal rahi.",
@@ -355,6 +361,11 @@
         "REMINDER_TITLE": "Jumma reminder",
         "REMINDER_BODY": "Khutbe aur Jamat ki Namaz ke liye jaldi taiyari karein aur Jumma ki barkaton ki qadr karein."
       }
+    },
+    "STARTS": "Starts",
+    "ENDS": "Ends",
+    "NATIVE": {
+      "SUMMARY": "{{total}} in total · {{fard}} Fard"
     }
   },
   "HIJRI_MONTHS": {
@@ -457,7 +468,23 @@
     "TEST_NOTIFICATION": "Test notification",
     "NOTIFICATIONS_OFF": "Notifications band karein",
     "PAUSE_DURING_SLEEP": "Sote samay rokein (Isha se Fajr tak)",
-    "PAUSE_DURING_SLEEP_HELP": "Aapke sthaan ke Namaz samay ke anusaar Isha se Fajr tak koi reminder nahi."
+    "PAUSE_DURING_SLEEP_HELP": "Aapke sthaan ke Namaz samay ke anusaar Isha se Fajr tak koi reminder nahi.",
+    "NATIVE": {
+      "OF_TARGET": "of {{target}}",
+      "ROUND": "Round {{count}}",
+      "TARGET": "Target {{target}}",
+      "UNDO": "Undo",
+      "TAP_TO_COUNT": "Tap to count",
+      "SHEET_TITLE": "Zikar reminders",
+      "SHEET_SUBTITLE": "A gentle reminder to do zikr through the day.",
+      "EVERY": "Every",
+      "ZIKR_SET": "Zikr set",
+      "NO_NIGHT": "No reminders at night",
+      "TEST": "Test",
+      "TURN_OFF": "Turn off",
+      "DECREASE": "Decrease interval",
+      "INCREASE": "Increase interval"
+    }
   },
   "TASBIH": {
     "TITLE": "Tasbih",
@@ -590,7 +617,13 @@
     "PAGE_TITLE": "Ramzan calendar",
     "PAGE_SUBTITLE": "{{location}} ke liye dainik Sehri aur Iftar samay.",
     "MONTHLY_TITLE": "Maasik Sehri aur Iftar",
-    "MONTHLY_SUBTITLE": "{{location}} ke liye samay dikhaye gaye hain."
+    "MONTHLY_SUBTITLE": "{{location}} ke liye samay dikhaye gaye hain.",
+    "NATIVE": {
+      "TITLE": "Sehri & Iftar",
+      "CHANGE": "Change in Times",
+      "SEHRI_ENDS_TODAY": "Sehri ends today",
+      "IFTAR_TODAY": "Iftar today"
+    }
   },
   "NOTIFICATION_CHANNEL": {
     "NAME": "Salah notifications",
@@ -655,7 +688,26 @@
     "TEST_NOTIFICATION_PERMISSION": "Test chalane ke liye notification anumati aavashyak hai.",
     "TEST_NOTIFICATION_ERROR": "Test notification schedule nahi ki ja saki.",
     "TEST_IN_10S": "10 second mein test",
-    "TEST_IN_10S_SET": "Azan 10 second mein bajegi. Abhi phone lock karein (screen band)."
+    "TEST_IN_10S_SET": "Azan 10 second mein bajegi. Abhi phone lock karein (screen band).",
+    "NATIVE": {
+      "GROUP_PRAYER": "Prayer times",
+      "GROUP_AZAN": "Azan & reminders",
+      "GROUP_APP": "App",
+      "ADJUST_TIMES": "Adjust times",
+      "PRAYER_REMINDERS": "Prayer reminders",
+      "LOCK_SCREEN_ALARM": "Alarm on lock screen",
+      "ALLOWED": "Allowed",
+      "ALLOW": "Allow",
+      "TEST_NOW": "Test now",
+      "LANGUAGE": "Language",
+      "SCHEDULED_REMINDERS": "Scheduled reminders",
+      "RESET_TO_DEFAULTS": "Reset to defaults",
+      "METHOD_SHEET_TITLE": "Calculation method",
+      "ANGLES": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "ANGLES_MINUTES": "Fajr {{fajr}}° · Isha {{minutes}} min",
+      "HOUR_12": "12 h",
+      "HOUR_24": "24 h"
+    }
   },
   "CALENDAR_PAGE": {
     "TITLE": "Calendar",
@@ -693,7 +745,8 @@
       "THU": "Gu",
       "FRI": "Shu",
       "SAT": "Sha"
-    }
+    },
+    "SELECTED": "Selected"
   },
   "AREA_PAGE": {
     "TITLE": "Kshetra",
@@ -852,6 +905,10 @@
       "BOTH": "Bhai aur behnein",
       "M": "Sirf bhai",
       "F": "Sirf behnein"
+    },
+    "NATIVE": {
+      "ACTIVE": "Active",
+      "MINE": "My programs"
     }
   },
   "MASJID_PAGE": {
@@ -1033,6 +1090,10 @@
       "CARD": "Tables",
       "ACCENT": "Highlight",
       "RESET": "Default rang istemal karein"
+    },
+    "NATIVE": {
+      "NEAR_ME": "Near me",
+      "FAVOURITES": "Favourites"
     }
   },
   "LOCATION_DIALOG": {
@@ -1052,7 +1113,11 @@
     "OR": "Ya",
     "SEARCH_MANUALLY": "Manual khojein",
     "FIND_CITY_OR_ADDRESS": "Koi shehar ya pata khojein",
-    "SEARCH_LOCATION": "Sthan khojein"
+    "SEARCH_LOCATION": "Sthan khojein",
+    "CHANGE_CITY": "Change city",
+    "NOW": "Now",
+    "USE_CURRENT_LOCATION_GPS": "Use current location (GPS)",
+    "SEARCH_CITY_OR_ADDRESS": "Search city or address"
   },
   "DUA_PAGE": {
     "TITLE": "Duayein",
@@ -1111,7 +1176,10 @@
       "tahajjud": "Tahajjud",
       "exams": "Imtihan",
       "ramadan": "Ramzan"
-    }
+    },
+    "ACTION_COMPLETED": "Completed",
+    "ACTION_FAVOURITE": "Favourite",
+    "CHAPTER_ONE": "1 Chapter"
   },
   "ONBOARDING": {
     "LANGUAGE_TITLE": "Apni bhasha chunein",
@@ -1138,7 +1206,30 @@
     "PERM_ALLOW": "Allow karein",
     "PERM_ALLOWED": "Allowed",
     "ALLOW_ALL": "Sab allow karein",
-    "CONTINUE": "Aage badhein"
+    "CONTINUE": "Aage badhein",
+    "STEP_OF": "Step {{step}} of {{total}}",
+    "GREETING": "Assalamu Alaikum",
+    "YOUR_LANGUAGE": "Your language",
+    "TAKEN_FROM_PHONE": "Taken from your phone",
+    "CONTINUE_IN": "Continue in {{language}}",
+    "CHOOSE_ANOTHER_LANGUAGE": "Choose another language",
+    "BACK_TO_LANGUAGE": "Back to your language",
+    "WHERE_ARE_YOU": "Where are you?",
+    "PRAYER_TIMES_DEPEND": "Prayer times depend on your city.",
+    "LOCATION_OFF_HINT": "Location is off. Allow it, or search your city.",
+    "ASR_MADHAB": "Asr (madhab)",
+    "TIMES_RIGHT": "These times are right",
+    "CHANGE_CITY": "Change city",
+    "CHANGE": "Change",
+    "GET_AZAN_REMINDERS": "Get azan reminders?",
+    "REMIND_BODY": "We'll remind you at each prayer time. Your phone will ask once — tap Allow.",
+    "YES_REMIND_ME": "Yes, remind me",
+    "EXACT_TITLE": "Azan exactly on time",
+    "EXACT_BODY": "Your phone needs one switch. On the next screen, turn on SalahTime, then press Back.",
+    "OPEN_SWITCH": "Open the switch",
+    "SKIP_EXACT": "Skip (azan may be late)",
+    "SEARCH_TITLE": "Search location",
+    "SEARCH_NO_RESULTS": "No more results · try another spelling"
   },
   "SHORTS": {
     "TITLE": "Shorts",
@@ -1442,6 +1533,14 @@
         "RESTORED": "Pichhla version bahal kiya gaya",
         "MILESTONE": "Views ka padaav poora hua"
       }
+    },
+    "NATIVE": {
+      "PUBLISHED": "Published",
+      "TOTAL_VIEWS": "Total views",
+      "YOUR_AUTHOR_PAGE": "Your author page",
+      "ARTICLES": "Articles",
+      "VIEWS": "Views",
+      "ARTICLE": "Article"
     }
   },
   "GENDER": {
@@ -1609,7 +1708,10 @@
     "EMPTY": "Abhi koi announcement nahi hai.",
     "LOAD_ERROR": "Announcements load nahi ho sakin. Connection check karke dobara koshish karein.",
     "OFF_PROMPT": "Notifications band hain. Nayi announcements turant paane ke liye inhein chalu karein.",
-    "OFF_DENIED": "SalahTime ki notifications block hain. Phone ki Settings > Apps > SalahTime > Notifications mein allow karein."
+    "OFF_DENIED": "SalahTime ki notifications block hain. Phone ki Settings > Apps > SalahTime > Notifications mein allow karein.",
+    "TODAY": "Today",
+    "THIS_WEEK": "This week",
+    "EARLIER": "Earlier"
   },
   "APP_BANNER": {
     "LABEL": "SalahTime app paayein",
@@ -1771,5 +1873,14 @@
     "MESSAGE": "Assalamu Alaikum! Main sahi namaz ke waqt, azan alarm, Qibla aur Ramzan ke waqt ke liye SalahTime use karta hoon. Muft mein try karein:",
     "COPIED": "Invite copy ho gaya. Kisi bhi chat mein paste karein.",
     "FAILED": "Abhi share nahin ho saka."
+  },
+  "MORE": {
+    "GUEST_TITLE": "Assalamu Alaikum",
+    "GUEST_SUB": "Apni masjid aur programs se judne ke liye login karein",
+    "WORSHIP": "Ibaadat",
+    "COMMUNITY": "Community",
+    "SETTINGS_REMINDERS": "Settings aur reminders",
+    "RATE": "Rate karein",
+    "VERSION": "Version {{version}} · © {{year}} SalahTime"
   }
 }

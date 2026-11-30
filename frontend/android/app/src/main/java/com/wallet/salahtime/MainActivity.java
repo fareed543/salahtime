@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.splashscreen.SplashScreen;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -15,8 +16,16 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     private AlertDialog exitConfirmationDialog;
 
+    /** CR-032: set by the web app once its first screen is ready; the launch splash stays until then. */
+    static volatile boolean appReady = false;
+    private static final long SPLASH_MAX_MS = 8000;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // One splash only: the launch splash stays on screen until the web app is ready (or 8 s at most).
+        final long splashStart = System.currentTimeMillis();
+        SplashScreen.installSplashScreen(this).setKeepOnScreenCondition(
+                () -> !appReady && System.currentTimeMillis() - splashStart < SPLASH_MAX_MS);
         setTheme(R.style.AppTheme_NoActionBar);
         registerPlugin(UpdateInstallerPlugin.class);
         registerPlugin(ReminderPermissionsPlugin.class);

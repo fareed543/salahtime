@@ -1,7 +1,15 @@
 <app-city-prayer-seo part="header"></app-city-prayer-seo>
-<div class="row gx-3 align-items-center mb-3">
+<!-- CR-032 app: title + bell + settings, then the city chip (prototype s-times). -->
+<div class="times-native-head" *ngIf="isNativeApp">
+  <h1 class="times-native-title">{{ 'ALL_PRAYER_TIMES.NATIVE_TITLE' | translate }}</h1>
+  <button type="button" class="times-native-icon" (click)="openReminderDefaultsDialog()" [attr.aria-label]="'DASHBOARD.REMINDER.NOTIFICATION_SETTINGS' | translate:{ name: '' }"><i class="bi bi-bell"></i></button>
+  <button type="button" class="times-native-icon" (click)="openSettingsDialog()" [attr.aria-label]="'DASHBOARD.SETTINGS_TITLE' | translate"><i class="bi bi-gear"></i></button>
+</div>
+<div class="row gx-3 align-items-center mb-3" [class.times-native-chip]="isNativeApp">
   <div class="col-12">
     <app-autocomplete-control
+      [variant]="isNativeApp ? 'chip' : 'search'"
+      [showActions]="!isNativeApp"
       (notificationSettingsClick)="openReminderDefaultsDialog()"
       (settingsClick)="openSettingsDialog()"></app-autocomplete-control>
   </div>

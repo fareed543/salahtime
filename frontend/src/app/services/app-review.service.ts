@@ -66,6 +66,24 @@ export class AppReviewService {
     InAppReview.requestReview().catch(error => console.warn('In-app review unavailable', error));
   }
 
+  /**
+   * CR-032 "Rate" in More: the person asked for it, so no due-check. Resolves false when the sheet
+   * cannot be opened (web, or Google refuses the request), so the caller can open the Play page.
+   */
+  async requestRatingNow(): Promise<boolean> {
+    if (!this.deviceInfo.isNativeApp()) {
+      return false;
+    }
+
+    try {
+      await InAppReview.requestReview();
+      return true;
+    } catch (error) {
+      console.warn('In-app review unavailable', error);
+      return false;
+    }
+  }
+
   private askIfDue(): void {
     if (!this.isAndroidApp || !this.isDue()) {
       return;

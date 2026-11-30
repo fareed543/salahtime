@@ -22,3 +22,270 @@
 .zikar-dialog-actions { display:flex; flex-direction:column; gap:.65rem; }
 .zikar-dialog-action { width:100%; min-height:2.65rem; border:1px solid #87959a; border-radius:1.5rem; background:#fff; color:#687479; font-weight:500; }
 .zikar-dialog-action-off { color:#a33d3d; border-color:#b98282; }
+
+/* CR-032 app: Zikar reminder bottom sheet (prototype s-zikar-sheets). */
+.zk-sheet {
+  background: #fff;
+  color: #17211e;
+  padding: 10px 20px 22px;
+  border-radius: 22px 22px 0 0;
+  font-family: Roboto, system-ui, sans-serif;
+}
+
+.zk-sheet-grab {
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 4px;
+  background: #cfd9d6;
+}
+
+.zk-sheet-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.zk-sheet-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #5f7470;
+}
+
+.zk-sheet-group {
+  border-radius: 16px;
+  background: #f4f8f6;
+  overflow: hidden;
+}
+
+.zk-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-top: 1px solid #e2ebe8;
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+
+.zk-sheet-wrap {
+  flex-wrap: wrap;
+}
+
+.zk-sheet-label {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+
+  small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #5f7470;
+  }
+}
+
+.zk-sheet-unit {
+  font-size: 13px;
+  color: #5f7470;
+}
+
+.zk-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #0e7c6b;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  b {
+    min-width: 28px;
+    text-align: center;
+    font-size: 16px;
+  }
+}
+
+.zk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.zk-chip {
+  padding: 6px 12px;
+  border: 1px solid #c9d8d3;
+  border-radius: 999px;
+  background: #fff;
+  color: #17211e;
+  font-size: 13px;
+
+  &.on {
+    background: #0e7c6b;
+    border-color: #0e7c6b;
+    color: #fff;
+  }
+}
+
+.zk-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex: none;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .zk-switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #cfd9d6;
+    transition: background 0.2s;
+  }
+
+  .zk-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+  }
+
+  input:checked + .zk-switch-track {
+    background: #00a885;
+  }
+
+  input:checked + .zk-switch-track::after {
+    transform: translateX(20px);
+  }
+}
+
+.zk-sheet-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.zk-btn {
+  flex: 1;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1.5px solid transparent;
+}
+
+.zk-btn-ghost {
+  background: #fff;
+  border-color: #00a885;
+  color: #0e7c6b;
+}
+
+.zk-btn-danger {
+  background: #fff;
+  border-color: #d64545;
+  color: #d64545;
+}
+
+.zk-btn-primary {
+  background: #00a885;
+  color: #fff;
+}
+
+/* CR-032 pixel pass (prototype 5.2): white group with borders, inline "Zikr set" chips, bordered stepper, prototype button fills. */
+.zk-sheet-group {
+  background: #fff;
+  border: 1px solid #e3ece9;
+}
+
+.zk-sheet-row {
+  border-top: 1px solid #e3ece9;
+}
+
+.zk-sheet-wrap {
+  flex-wrap: nowrap;
+  align-items: center;
+
+  .zk-sheet-label {
+    flex: 0 0 auto;
+    width: 52px;
+    line-height: 1.2;
+  }
+}
+
+.zk-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: auto;
+}
+
+.zk-chip {
+  padding: 6px 10px;
+  border-color: #d7e3df;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.zk-stepper {
+  gap: 0;
+  height: 34px;
+  padding: 0 4px;
+  border: 1px solid #d7e3df;
+  border-radius: 10px;
+
+  button {
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    color: #0a7a64;
+    font-size: 16px;
+  }
+
+  b {
+    min-width: 26px;
+    font-size: 15px;
+  }
+}
+
+.zk-btn {
+  border-radius: 12px;
+  height: 46px;
+}
+
+.zk-btn-ghost {
+  background: #fff;
+  border: 1px solid #d7e3df;
+  color: #17211e;
+}
+
+.zk-btn-danger {
+  background: #fde6e6;
+  border: 0;
+  color: #b42318;
+}
+
+.zk-btn-primary {
+  border: 0;
+  background: #00a885;
+}

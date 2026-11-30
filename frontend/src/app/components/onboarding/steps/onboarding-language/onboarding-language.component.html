@@ -1,27 +1,43 @@
 <div class="onboarding-screen onboarding-screen--footer">
   <div class="onboarding-body">
-    <div class="hero hero-language hero-compact">
-      <img src="assets/images/logo.png" alt="Salah Time" class="hero-logo">
+    <div class="step-head step-head--center">
+      <img src="assets/images/logo.png" alt="SalahTime" class="hero-logo hero-logo--small">
+      <h1 class="title">{{ 'ONBOARDING.GREETING' | translate }}</h1>
+      <span class="step-count">{{ 'ONBOARDING.STEP_OF' | translate:{ step: 1, total: 4 } }}</span>
     </div>
 
-    <h1 class="title">{{ 'ONBOARDING.LANGUAGE_TITLE' | translate }}</h1>
+    <ng-container *ngIf="!showAllLanguages; else allLanguages">
+      <section class="card language-current">
+        <span class="language-current-label">{{ 'ONBOARDING.YOUR_LANGUAGE' | translate }}</span>
+        <span class="language-current-name" [attr.lang]="currentLanguage?.code">{{ currentLanguage?.name }}</span>
+        <span class="language-current-note">{{ 'ONBOARDING.TAKEN_FROM_PHONE' | translate }}</span>
+      </section>
+    </ng-container>
 
-    <div class="language-grid" role="radiogroup" [attr.aria-label]="'ONBOARDING.LANGUAGE_TITLE' | translate">
-      <button
-        *ngFor="let lang of languages; trackBy: trackByCode"
-        type="button"
-        role="radio"
-        class="language-chip"
-        [class.active]="i18n.current() === lang.code"
-        [attr.aria-checked]="i18n.current() === lang.code"
-        (click)="i18n.use(lang.code)">
-        <span class="language-native" [attr.lang]="lang.code">{{ lang.name }}</span>
-        <span *ngIf="lang.englishName && lang.englishName !== lang.name" class="language-english">{{ lang.englishName }}</span>
-      </button>
-    </div>
+    <ng-template #allLanguages>
+      <div class="language-grid" role="radiogroup" [attr.aria-label]="'ONBOARDING.LANGUAGE_TITLE' | translate">
+        <button
+          *ngFor="let lang of languages; trackBy: trackByCode"
+          type="button"
+          role="radio"
+          class="language-chip"
+          [class.active]="i18n.current() === lang.code"
+          [attr.aria-checked]="i18n.current() === lang.code"
+          (click)="i18n.use(lang.code)">
+          <span class="language-native" [attr.lang]="lang.code">{{ lang.name }}</span>
+          <span *ngIf="lang.englishName && lang.englishName !== lang.name" class="language-english">{{ lang.englishName }}</span>
+        </button>
+      </div>
+    </ng-template>
   </div>
 
   <div class="onboarding-footer">
-    <button type="button" class="primary-btn" (click)="next.emit()">{{ 'ONBOARDING.NEXT' | translate }}</button>
+    <button type="button" class="primary-btn" (click)="next.emit()">
+      <ng-container *ngIf="!showAllLanguages; else nextLabel">{{ 'ONBOARDING.CONTINUE_IN' | translate:{ language: currentLanguage?.name } }}</ng-container>
+      <ng-template #nextLabel>{{ 'ONBOARDING.NEXT' | translate }}</ng-template>
+    </button>
+    <button type="button" class="ghost-btn" (click)="showAllLanguages = !showAllLanguages">
+      {{ (showAllLanguages ? 'ONBOARDING.BACK_TO_LANGUAGE' : 'ONBOARDING.CHOOSE_ANOTHER_LANGUAGE') | translate }}
+    </button>
   </div>
 </div>

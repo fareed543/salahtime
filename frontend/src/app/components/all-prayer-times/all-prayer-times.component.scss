@@ -51,3 +51,75 @@
     gap: 0;
   }
 }
+
+/* CR-032 Times (prototype s-times): title row, plain icons, Farz prayers as one grouped list. */
+.times-native-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 10px;
+}
+
+.times-native-title {
+  flex: 1;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #17211e;
+}
+
+.times-native-icon {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: #0f4f43;
+  font-size: 19px;
+  display: grid;
+  place-items: center;
+}
+
+.salah-card-group {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+  margin-bottom: 12px;
+}
+
+.salah-card-group .salah-timing-card {
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0 !important;
+  border-top: 1px solid #e3ece9;
+  background: transparent;
+}
+
+.salah-card-group .salah-timing-card:first-child {
+  border-top: 0;
+}
+
+/* CR-032 Times: city chip as a rounded white pill, no focus box (prototype s-times). */
+.times-native-chip ::ng-deep .loc-chip {
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+  color: #17211e;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 14px;
+  max-width: 100%;
+  outline: none;
+}
+
+.times-native-chip ::ng-deep .loc-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #0a7a64;
+}
+
+.times-native-chip ::ng-deep .loc-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

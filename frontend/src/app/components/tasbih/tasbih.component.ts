@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { AppTranslateService } from 'src/app/services/translate.service';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
@@ -30,7 +31,7 @@ type ZikarCategory = typeof ZIKAR_CATEGORIES[number];
 @Component({
   selector: 'app-tasbih',
   templateUrl: './tasbih.component.html',
-  styleUrls: ['./tasbih.component.scss']
+  styleUrls: ['./tasbih.component.scss', './tasbih-native.component.scss']
 })
 export class TasbihComponent implements OnInit {
   readonly zikarCategories = ZIKAR_CATEGORIES;
@@ -69,6 +70,8 @@ export class TasbihComponent implements OnInit {
         break;
     }
   }
+  /** CR-032: the Android app uses the new Zikar layout (prototype s-zikar) and a bottom-sheet reminder. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   readonly storageKey = 'tasbih-state-v3';
   readonly roundOptions = [33, 99, 1000];
   readonly duas: TasbihDuaStep[] = [
@@ -168,7 +171,10 @@ export class TasbihComponent implements OnInit {
 
   toggleZikarNotifications(): void {
     const ref = this.matDialog.open(ZikarNotificationDialogComponent, {
-      width: 'min(92vw, 430px)',
+      // CR-032 app: a bottom sheet (prototype "Zikar reminders"); the website keeps the centred dialog.
+      ...(this.isNativeApp
+        ? { width: '100vw', maxWidth: '100vw', position: { bottom: '0' }, panelClass: 'zikar-sheet-panel' }
+        : { width: 'min(92vw, 430px)' }),
       data: {
         categories: this.zikarCategories,
         enabled: this.zikarNotificationsEnabled,

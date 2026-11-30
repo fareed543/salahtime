@@ -3,7 +3,8 @@
     "FARZ_TITLE": "مواقيت الصلوات المفروضة اليوم",
     "FARZ_DESCRIPTION": "مواقيت صلاة الفجر والظهر والعصر والمغرب والعشاء",
     "OTHER_TITLE": "مواقيت إسلامية أخرى",
-    "OTHER_DESCRIPTION": "أوقات الشروق والإشراق والضحى والزوال والأوابين والتهجد"
+    "OTHER_DESCRIPTION": "أوقات الشروق والإشراق والضحى والزوال والأوابين والتهجد",
+    "NATIVE_TITLE": "Prayer times"
   },
   "APP_TITLE": "مواقيت الصلاة",
   "CURRENT_SALAH": "الصلاة الحالية",
@@ -108,13 +109,16 @@
     "TOGGLE_PRAYED_FOR": "تبديل حالة أداء {{name}}",
     "DOWNLOAD": "تنزيل",
     "SHARE": "مشاركة",
-    "RELOAD": "إعادة تحميل"
+    "RELOAD": "إعادة تحميل",
+    "BACK": "Back"
   },
   "NAV": {
     "TAGLINE": "رفيقك في الصلاة",
     "SALAH": "أوقات الصلاة",
     "QIBLA": "القبلة",
-    "CALENDAR": "التقويم"
+    "CALENDAR": "التقويم",
+    "TIMES": "الأوقات",
+    "MORE": "المزيد"
   },
   "MENU": {
     "SHARE_APP": "شارك SalahTime",
@@ -233,7 +237,9 @@
       "HELP_TITLE": "مساعدة",
       "HELP_SUBTITLE": "اقرأ إرشادات ومعلومات التطبيق",
       "REPORT_ISSUE_TITLE": "الإبلاغ عن مشكلة",
-      "REPORT_ISSUE_SUBTITLE": "أخبرنا عن مشكلة أو اقتراح"
+      "REPORT_ISSUE_SUBTITLE": "أخبرنا عن مشكلة أو اقتراح",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "فشل في حساب أوقات الصلاة.",
@@ -355,6 +361,11 @@
         "REMINDER_TITLE": "تذكير جمعة",
         "REMINDER_BODY": "استعدوا مبكراً للخطبة والجماعة، وعظموا بركة يوم الجمعة."
       }
+    },
+    "STARTS": "Starts",
+    "ENDS": "Ends",
+    "NATIVE": {
+      "SUMMARY": "{{total}} in total · {{fard}} Fard"
     }
   },
   "HIJRI_MONTHS": {
@@ -457,7 +468,23 @@
     "TEST_NOTIFICATION": "إشعار تجريبي",
     "NOTIFICATIONS_OFF": "إيقاف الإشعارات",
     "PAUSE_DURING_SLEEP": "إيقاف مؤقت أثناء النوم (من العشاء إلى الفجر)",
-    "PAUSE_DURING_SLEEP_HELP": "لا تذكيرات من العشاء حتى الفجر، وفق أوقات الصلاة في موقعك."
+    "PAUSE_DURING_SLEEP_HELP": "لا تذكيرات من العشاء حتى الفجر، وفق أوقات الصلاة في موقعك.",
+    "NATIVE": {
+      "OF_TARGET": "of {{target}}",
+      "ROUND": "Round {{count}}",
+      "TARGET": "Target {{target}}",
+      "UNDO": "Undo",
+      "TAP_TO_COUNT": "Tap to count",
+      "SHEET_TITLE": "Zikar reminders",
+      "SHEET_SUBTITLE": "A gentle reminder to do zikr through the day.",
+      "EVERY": "Every",
+      "ZIKR_SET": "Zikr set",
+      "NO_NIGHT": "No reminders at night",
+      "TEST": "Test",
+      "TURN_OFF": "Turn off",
+      "DECREASE": "Decrease interval",
+      "INCREASE": "Increase interval"
+    }
   },
   "TASBIH": {
     "TITLE": "التسبيح",
@@ -590,7 +617,13 @@
     "PAGE_TITLE": "تقويم رمضان",
     "PAGE_SUBTITLE": "أوقات السحور والإفطار اليومية لـ {{location}}.",
     "MONTHLY_TITLE": "السحور والإفطار الشهري",
-    "MONTHLY_SUBTITLE": "تظهر الأوقات لـ {{location}}."
+    "MONTHLY_SUBTITLE": "تظهر الأوقات لـ {{location}}.",
+    "NATIVE": {
+      "TITLE": "Sehri & Iftar",
+      "CHANGE": "Change in Times",
+      "SEHRI_ENDS_TODAY": "Sehri ends today",
+      "IFTAR_TODAY": "Iftar today"
+    }
   },
   "NOTIFICATION_CHANNEL": {
     "NAME": "إشعارات صلاح",
@@ -655,7 +688,26 @@
     "TEST_NOTIFICATION_PERMISSION": "مطلوب إذن الإخطار لتشغيل الاختبار.",
     "TEST_NOTIFICATION_ERROR": "غير قادر على جدولة إشعار الاختبار.",
     "TEST_IN_10S": "اختبار بعد 10 ثوانٍ",
-    "TEST_IN_10S_SET": "سيرن الأذان بعد 10 ثوانٍ. اقفل الهاتف الآن (أطفئ الشاشة)."
+    "TEST_IN_10S_SET": "سيرن الأذان بعد 10 ثوانٍ. اقفل الهاتف الآن (أطفئ الشاشة).",
+    "NATIVE": {
+      "GROUP_PRAYER": "Prayer times",
+      "GROUP_AZAN": "Azan & reminders",
+      "GROUP_APP": "App",
+      "ADJUST_TIMES": "Adjust times",
+      "PRAYER_REMINDERS": "Prayer reminders",
+      "LOCK_SCREEN_ALARM": "Alarm on lock screen",
+      "ALLOWED": "Allowed",
+      "ALLOW": "Allow",
+      "TEST_NOW": "Test now",
+      "LANGUAGE": "Language",
+      "SCHEDULED_REMINDERS": "Scheduled reminders",
+      "RESET_TO_DEFAULTS": "Reset to defaults",
+      "METHOD_SHEET_TITLE": "Calculation method",
+      "ANGLES": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "ANGLES_MINUTES": "Fajr {{fajr}}° · Isha {{minutes}} min",
+      "HOUR_12": "12 h",
+      "HOUR_24": "24 h"
+    }
   },
   "CALENDAR_PAGE": {
     "TITLE": "تقويم",
@@ -693,7 +745,8 @@
       "THU": "ت",
       "FRI": "ف",
       "SAT": "س"
-    }
+    },
+    "SELECTED": "Selected"
   },
   "AREA_PAGE": {
     "TITLE": "المنطقة",
@@ -852,6 +905,10 @@
       "BOTH": "الإخوة والأخوات",
       "M": "الإخوة فقط",
       "F": "الأخوات فقط"
+    },
+    "NATIVE": {
+      "ACTIVE": "Active",
+      "MINE": "My programs"
     }
   },
   "MASJID_PAGE": {
@@ -1033,6 +1090,10 @@
       "CARD": "الجداول",
       "ACCENT": "التمييز",
       "RESET": "استخدام الألوان الافتراضية"
+    },
+    "NATIVE": {
+      "NEAR_ME": "Near me",
+      "FAVOURITES": "Favourites"
     }
   },
   "LOCATION_DIALOG": {
@@ -1052,7 +1113,11 @@
     "OR": "أو",
     "SEARCH_MANUALLY": "البحث يدويا",
     "FIND_CITY_OR_ADDRESS": "البحث عن أي مدينة أو عنوان",
-    "SEARCH_LOCATION": "موقع البحث"
+    "SEARCH_LOCATION": "موقع البحث",
+    "CHANGE_CITY": "Change city",
+    "NOW": "Now",
+    "USE_CURRENT_LOCATION_GPS": "Use current location (GPS)",
+    "SEARCH_CITY_OR_ADDRESS": "Search city or address"
   },
   "DUA_PAGE": {
     "TITLE": "ادعية",
@@ -1111,7 +1176,10 @@
       "tahajjud": "التهجد",
       "exams": "الامتحانات",
       "ramadan": "رمضان"
-    }
+    },
+    "ACTION_COMPLETED": "Completed",
+    "ACTION_FAVOURITE": "Favourite",
+    "CHAPTER_ONE": "1 Chapter"
   },
   "ONBOARDING": {
     "LANGUAGE_TITLE": "اختر لغتك",
@@ -1138,7 +1206,30 @@
     "PERM_ALLOW": "سماح",
     "PERM_ALLOWED": "مسموح",
     "ALLOW_ALL": "السماح بالكل",
-    "CONTINUE": "متابعة"
+    "CONTINUE": "متابعة",
+    "STEP_OF": "Step {{step}} of {{total}}",
+    "GREETING": "Assalamu Alaikum",
+    "YOUR_LANGUAGE": "Your language",
+    "TAKEN_FROM_PHONE": "Taken from your phone",
+    "CONTINUE_IN": "Continue in {{language}}",
+    "CHOOSE_ANOTHER_LANGUAGE": "Choose another language",
+    "BACK_TO_LANGUAGE": "Back to your language",
+    "WHERE_ARE_YOU": "Where are you?",
+    "PRAYER_TIMES_DEPEND": "Prayer times depend on your city.",
+    "LOCATION_OFF_HINT": "Location is off. Allow it, or search your city.",
+    "ASR_MADHAB": "Asr (madhab)",
+    "TIMES_RIGHT": "These times are right",
+    "CHANGE_CITY": "Change city",
+    "CHANGE": "Change",
+    "GET_AZAN_REMINDERS": "Get azan reminders?",
+    "REMIND_BODY": "We'll remind you at each prayer time. Your phone will ask once — tap Allow.",
+    "YES_REMIND_ME": "Yes, remind me",
+    "EXACT_TITLE": "Azan exactly on time",
+    "EXACT_BODY": "Your phone needs one switch. On the next screen, turn on SalahTime, then press Back.",
+    "OPEN_SWITCH": "Open the switch",
+    "SKIP_EXACT": "Skip (azan may be late)",
+    "SEARCH_TITLE": "Search location",
+    "SEARCH_NO_RESULTS": "No more results · try another spelling"
   },
   "SHORTS": {
     "TITLE": "شورتس",
@@ -1442,6 +1533,14 @@
         "RESTORED": "تمت استعادة إصدار سابق",
         "MILESTONE": "تم بلوغ إنجاز في المشاهدات"
       }
+    },
+    "NATIVE": {
+      "PUBLISHED": "Published",
+      "TOTAL_VIEWS": "Total views",
+      "YOUR_AUTHOR_PAGE": "Your author page",
+      "ARTICLES": "Articles",
+      "VIEWS": "Views",
+      "ARTICLE": "Article"
     }
   },
   "GENDER": {
@@ -1609,7 +1708,10 @@
     "EMPTY": "لا توجد إعلانات بعد.",
     "LOAD_ERROR": "تعذّر تحميل الإعلانات. تحقق من الاتصال وحاول مرة أخرى.",
     "OFF_PROMPT": "الإشعارات متوقفة. شغّلها لتصلك الإعلانات الجديدة فور نشرها.",
-    "OFF_DENIED": "الإشعارات محظورة لتطبيق SalahTime. اسمح بها من إعدادات الهاتف > التطبيقات > SalahTime > الإشعارات."
+    "OFF_DENIED": "الإشعارات محظورة لتطبيق SalahTime. اسمح بها من إعدادات الهاتف > التطبيقات > SalahTime > الإشعارات.",
+    "TODAY": "Today",
+    "THIS_WEEK": "This week",
+    "EARLIER": "Earlier"
   },
   "APP_BANNER": {
     "LABEL": "احصل على تطبيق SalahTime",
@@ -1771,5 +1873,14 @@
     "MESSAGE": "السلام عليكم! أستخدم SalahTime لمعرفة أوقات الصلاة الدقيقة ومنبّه الأذان والقبلة ومواعيد رمضان. جرّبه مجانًا:",
     "COPIED": "تم نسخ الدعوة. الصقها في أي محادثة.",
     "FAILED": "تعذّرت المشاركة الآن."
+  },
+  "MORE": {
+    "GUEST_TITLE": "السلام عليكم",
+    "GUEST_SUB": "سجّل الدخول للانضمام إلى مسجدك والبرامج",
+    "WORSHIP": "العبادة",
+    "COMMUNITY": "المجتمع",
+    "SETTINGS_REMINDERS": "الإعدادات والتذكيرات",
+    "RATE": "قيّم",
+    "VERSION": "الإصدار {{version}} · © {{year}} SalahTime"
   }
 }

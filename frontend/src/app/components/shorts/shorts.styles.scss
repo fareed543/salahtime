@@ -172,6 +172,8 @@ $sc-dunes: sc-svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 282 90' 
 }
 .ss-badges { position: absolute; top: 6px; right: 6px; z-index: 3; display: flex; gap: 4px; }
 .ss-badge { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #16a34a; color: #fff; font-size: .75rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); &.ss-badge-saved { background: #111; } }
+/* CR-032 app: text pill badge (prototype s-shorts): white, dark text. */
+.ss-badge.ss-badge-text { width: auto; height: auto; padding: 3px 8px; border-radius: 999px; background: #fff; color: #0e7c6b; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .ss-state { text-align: center; padding: 2rem 1rem; color: var(--st-color-muted); }
 .ss-about { margin-top: 1.5rem; font-size: .9rem; color: var(--st-color-muted); h2 { font-size: 1rem; color: var(--st-color-text); } }
 
@@ -230,7 +232,7 @@ $sc-dunes: sc-svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 282 90' 
   h2 { font-size: 1.05rem; font-weight: 800; margin: 0 0 .75rem; }
   h3 { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #e2231a; margin: 1rem 0 .3rem; }
   p { margin: 0; line-height: 1.55; }
-  .ss-sheet-ar { font-family: "Amiri", "Noto Naskh Arabic", serif; font-size: 1.6rem; line-height: 1.7; }
+  .ss-sheet-ar { font-family: "Noto Naskh Arabic", serif; font-weight: 400; font-size: 1.6rem; line-height: 1.7; }
   .ss-sheet-close { float: right; }
 }
 .ss-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }

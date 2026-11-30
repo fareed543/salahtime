@@ -1,13 +1,38 @@
-<div class="onboarding-screen">
-  <div class="hero">
-    <img src="assets/images/location.png" [attr.alt]="'LOCATION_DIALOG.SELECTED_LOCATION_ALT' | translate" class="hero-art">
+<div class="onboarding-screen onboarding-screen--footer">
+  <div class="onboarding-body">
+    <div class="step-head">
+      <span class="step-count">{{ 'ONBOARDING.STEP_OF' | translate:{ step: 2, total: 4 } }}</span>
+      <h1 class="title">{{ selectedLocation?.city?.city }}<span *ngIf="selectedLocation?.city?.country">, {{ selectedLocation?.city?.country }}</span></h1>
+    </div>
+
+    <section class="card confirm-times">
+      <div class="confirm-time" *ngFor="let t of todayTimes">
+        <span>{{ t.labelKey | translate }}</span>
+        <b>{{ t.time }}</b>
+      </div>
+    </section>
+
+    <section class="confirm-settings">
+      <div class="confirm-setting">
+        <i class="bi bi-sun" aria-hidden="true"></i>
+        <span class="confirm-setting-label">{{ 'ONBOARDING.ASR_MADHAB' | translate }}</span>
+        <span class="confirm-setting-value">{{ selectedMadhab === 'Hanafi' ? ('MADHAB_HANAFI' | translate) : ('ONBOARDING.MADHAB_STANDARD' | translate) }}</span>
+        <button type="button" class="link-btn" (click)="showMadhabOptions = !showMadhabOptions">{{ 'ONBOARDING.CHANGE' | translate }}</button>
+      </div>
+
+      <div class="madhab-options" *ngIf="showMadhabOptions">
+        <button type="button" class="option-card" [class.active]="selectedMadhab === 'Hanafi'" (click)="chooseMadhab('Hanafi')">
+          {{ 'MADHAB_HANAFI' | translate }}
+        </button>
+        <button type="button" class="option-card" [class.active]="selectedMadhab === 'Shafii'" (click)="chooseMadhab('Shafii')">
+          {{ 'ONBOARDING.MADHAB_STANDARD' | translate }}
+        </button>
+      </div>
+    </section>
   </div>
 
-  <h1 class="title">{{ 'ONBOARDING.CONFIRM_TITLE' | translate }}</h1>
-  <p class="selected-location" *ngIf="selectedLocation?.city as city">
-    {{ city.city }}<span *ngIf="city.country">, {{ city.country }}</span>
-  </p>
-
-  <button type="button" class="primary-btn" (click)="next.emit()">{{ 'ONBOARDING.NEXT' | translate }}</button>
-  <button type="button" class="ghost-btn" (click)="changeLocation.emit()">{{ 'ONBOARDING.CHANGE_LOCATION' | translate }}</button>
+  <div class="onboarding-footer">
+    <button type="button" class="primary-btn" (click)="next.emit()">{{ 'ONBOARDING.TIMES_RIGHT' | translate }}</button>
+    <button type="button" class="ghost-btn" (click)="changeLocation.emit()">{{ 'ONBOARDING.CHANGE_CITY' | translate }}</button>
+  </div>
 </div>

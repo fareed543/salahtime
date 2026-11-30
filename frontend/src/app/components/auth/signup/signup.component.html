@@ -1,13 +1,20 @@
 <div class="auth-screen auth-screen-signup row gx-3 align-items-center justify-content-center py-4 mt-auto">
   <div class="col-11 col-sm-8 col-md-11 col-xl-11 col-xxl-10 login-box">
-    <div class="mb-4">
-      <h2 class="mb-0">Welcome to SalahTime</h2>
-      <h1 class="fw-bold text-theme-1 auth-title">Sign up now!</h1>
+    <!-- CR-032 app: "Create account" heading (prototype s-signup). Website keeps its heading. -->
+    <div class="mb-4" *ngIf="isNativeApp; else webSignupHeading">
+      <h2 class="mb-0 auth-native-title">Create account</h2>
     </div>
+    <ng-template #webSignupHeading>
+      <div class="mb-4">
+        <h2 class="mb-0">Welcome to SalahTime</h2>
+        <h1 class="fw-bold text-theme-1 auth-title">Sign up now!</h1>
+      </div>
+    </ng-template>
 
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="alert alert-info py-2" *ngIf="registrationCode">
-        Program code: <strong>{{ registrationCode }}</strong>
+        <ng-container *ngIf="isNativeApp; else webProgramCode">Joining with program code <strong>{{ registrationCode }}</strong></ng-container>
+        <ng-template #webProgramCode>Program code: <strong>{{ registrationCode }}</strong></ng-template>
       </div>
 
       <div class="row gx-3">
@@ -91,7 +98,7 @@
       </div>
 
       <button class="btn btn-lg btn-theme w-100 mb-4" type="submit" [disabled]="submitting">
-        {{ submitting ? 'Creating account...' : 'Sign up' }}
+        {{ submitting ? 'Creating account...' : (isNativeApp ? 'Create account' : 'Sign up') }}
       </button>
     </form>
   </div>

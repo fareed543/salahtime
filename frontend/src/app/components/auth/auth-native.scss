@@ -1,0 +1,18 @@
+// CR-032 native auth screens (prototype s-login, s-signup, s-forgot, s-otp, s-reset). Shared by the auth components.
+.auth-native-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: block;
+}
+
+.auth-native-title {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.auth-native-google {
+  height: 46px;
+  border-radius: 14px;
+  font-weight: 600;
+}

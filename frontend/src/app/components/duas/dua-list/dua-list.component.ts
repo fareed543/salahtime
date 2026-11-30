@@ -5,6 +5,8 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject, distinctUntilChanged, filter, map, merge, of, switchMap, takeUntil } from 'rxjs';
 import { duaCategoryMeta, duaCategoryPath, duaCategorySchema } from 'src/app/seo/seo-content';
 import { SeoService } from 'src/app/services/seo.service';
+import { LocalStorageService } from 'src/app/services/local-storage.service';
+import { Capacitor } from '@capacitor/core';
 import { AppTranslateService } from 'src/app/services/translate.service';
 import {
   DUA_DETAIL_DIALOG_CONFIG,
@@ -24,7 +26,7 @@ interface DuaRouteState {
 @Component({
   selector: 'app-dua-list',
   templateUrl: './dua-list.component.html',
-  styleUrls: ['./dua-list.component.scss']
+  styleUrls: ['./dua-list.component.scss', '../duas-native.scss']
 })
 export class DuaListComponent implements OnInit, OnDestroy {
   category?: DuaCategory;
@@ -45,8 +47,23 @@ export class DuaListComponent implements OnInit, OnDestroy {
     private duaDataService: DuaDataService,
     private i18n: AppTranslateService,
     private matDialog: MatDialog,
-    private seo: SeoService
+    private seo: SeoService,
+    private localStorageService: LocalStorageService
   ) {}
+
+  /** CR-032: the Android app shows the new list (prototype s-dua-list) with completed / favourite marks. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
+
+  /** Completed and favourite marks, read from the same stored state as the dua detail page. */
+  markState(dua: DuaEntry): { completed: boolean; favorite: boolean } {
+    if (!this.category) {
+      return { completed: false, favorite: false };
+    }
+    const stored = this.localStorageService.getItem<{ completed?: boolean; favorite?: boolean }>(
+      `dua-detail-${this.category.slug}-${dua.id}`
+    );
+    return { completed: !!stored?.completed, favorite: !!stored?.favorite };
+  }
 
   ngOnInit(): void {
     this.currentLanguage = this.i18n.current();
@@ -147,6 +164,10 @@ export class DuaListComponent implements OnInit, OnDestroy {
     this.dialogRef?.close();
     const dialogRef = this.matDialog.open(DuaDetailDialogComponent, {
       ...DUA_DETAIL_DIALOG_CONFIG,
+      // CR-032 app: bottom sheet (prototype s-dua); the website keeps the centred dialog.
+      ...(this.isNativeApp
+        ? { width: '100vw', maxWidth: '100vw', maxHeight: '90dvh', position: { bottom: '0' }, panelClass: ['dua-detail-dialog-panel', 'zikar-sheet-panel'] }
+        : {}),
       ariaLabel: this.getDisplayDuaTitle(dua),
       data: { category, dua }
     });

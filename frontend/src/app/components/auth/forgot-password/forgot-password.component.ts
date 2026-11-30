@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -8,9 +9,11 @@ import { emailValidators } from '../auth-validators';
 @Component({
   selector: 'app-forgot-password',
   templateUrl: './forgot-password.component.html',
-  styleUrls: ['./forgot-password.component.scss']
+  styleUrls: ['./forgot-password.component.scss', '../auth-native.scss']
 })
 export class ForgotPasswordComponent implements OnInit {
+  /** CR-032: the Android app shows the prototype wording on the auth screens. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   submitting = false;
   successMessage = '';
   methods: Array<'email' | 'mobile'> = ['email'];

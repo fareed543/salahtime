@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
@@ -15,9 +16,11 @@ interface PendingDeleteRecord {
 @Component({
   selector: 'app-halqa',
   templateUrl: './halqa.component.html',
-  styleUrls: ['./halqa.component.scss']
+  styleUrls: ['./halqa.component.scss', '../community-native.scss']
 })
 export class HalqaComponent implements OnInit {
+  /** CR-032: the Android app uses the prototype community layout (cm-native). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   halqas: any[] = [];
   viewMode: 'grid' | 'list' = 'grid';
   loading = false;

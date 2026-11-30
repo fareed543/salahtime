@@ -1,0 +1,28 @@
+<div class="onboarding-screen onboarding-screen--footer">
+  <div class="onboarding-body exact-body">
+    <div class="step-head step-head--center">
+      <span class="step-count">{{ 'ONBOARDING.STEP_OF' | translate:{ step: 4, total: 4 } }}</span>
+      <h1 class="title">{{ 'ONBOARDING.EXACT_TITLE' | translate }}</h1>
+      <p class="subtitle">{{ 'ONBOARDING.EXACT_BODY' | translate }}</p>
+    </div>
+
+    <section class="exact-mock" aria-hidden="true">
+      <div class="exact-mock-bar"><i class="bi bi-arrow-left"></i> Alarms &amp; reminders</div>
+      <div class="exact-mock-row">
+        <img src="assets/images/logo.png" alt="" class="exact-mock-logo">
+        <span class="exact-mock-copy">
+          <b>SalahTime</b>
+          <small>Allow setting alarms and reminders</small>
+        </span>
+        <span class="exact-mock-switch"></span>
+      </div>
+    </section>
+
+    <div class="exact-pointer" aria-hidden="true"><i class="bi bi-hand-index-thumb"></i></div>
+  </div>
+
+  <div class="onboarding-footer">
+    <button type="button" class="primary-btn" [disabled]="busy" (click)="openSwitch()">{{ 'ONBOARDING.OPEN_SWITCH' | translate }}</button>
+    <button type="button" class="ghost-btn" [disabled]="busy" (click)="skip()">{{ 'ONBOARDING.SKIP_EXACT' | translate }}</button>
+  </div>
+</div>

@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -9,9 +10,12 @@ import { SeoService } from 'src/app/services/seo.service';
 @Component({
   selector: 'app-blog-author',
   templateUrl: './blog-author.component.html',
+  styleUrls: ['../blog-native.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlogAuthorComponent implements OnInit, OnDestroy {
+  /** CR-032: the Android app shows the prototype layout for this page. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   author: BlogAuthorPage | null = null;
   loading = true;
   failed = false;

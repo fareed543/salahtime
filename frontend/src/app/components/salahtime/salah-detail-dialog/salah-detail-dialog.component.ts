@@ -8,12 +8,13 @@ import {
   SalahTime
 } from 'src/app/models/salah.model';
 import { SettingsService } from 'src/app/services/settings.service';
+import { Capacitor } from '@capacitor/core';
 import { AppTranslateService } from 'src/app/services/translate.service';
 
 @Component({
   selector: 'app-salah-detail-dialog',
   templateUrl: './salah-detail-dialog.component.html',
-  styleUrls: ['./salah-detail-dialog.component.scss']
+  styleUrls: ['./salah-detail-dialog.component.scss', './rk-native.scss']
 })
 export class SalahDetailDialogComponent implements OnInit, OnChanges, OnDestroy {
   @Input() salahKey: SalahKey | null = null;
@@ -110,6 +111,22 @@ export class SalahDetailDialogComponent implements OnInit, OnChanges, OnDestroy 
     }
 
     return this.translateDetailValue('REMINDER_BODY', this.detail.reminder.body);
+  }
+
+  /** CR-032 app: the sheet shows the prototype layout. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
+
+  get rakatTotal(): number {
+    return (this.detail?.rakats ?? []).reduce((sum, rakat) => sum + rakat.count, 0);
+  }
+
+  get fardCount(): number {
+    return (this.detail?.rakats ?? []).filter(rakat => rakat.type === 'farz').reduce((sum, rakat) => sum + rakat.count, 0);
+  }
+
+  /** One dot per rakat, as in the prototype's row. */
+  dotsFor(count: number): number[] {
+    return Array.from({ length: Math.min(count, 6) }, (_, i) => i);
   }
 
   getRakatLabel(rakat: SalahRakatDetail): string {

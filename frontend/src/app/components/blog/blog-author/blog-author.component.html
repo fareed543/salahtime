@@ -1,11 +1,11 @@
 <app-screen-header
   [title]="author ? ('BLOG.AUTHOR_TITLE' | translate:{ name: author.name }) : ('BLOG.LIST_TITLE' | translate)"
-  [subtitle]="author ? ('BLOG.WRITING_SINCE' | translate:{ date: (author.writingSince | blogDate) }) : ''"
+  [subtitle]="isNativeApp ? '' : (author ? ('BLOG.WRITING_SINCE' | translate:{ date: (author.writingSince | blogDate) }) : '')"
   [showBack]="true"
   backFallback="/blog">
 </app-screen-header>
 
-<section class="blog-page">
+<section class="blog-page" [class.blog-native]="isNativeApp">
   <app-loading-spinner *ngIf="loading" [label]="'BLOG.LOADING' | translate"></app-loading-spinner>
 
   <div *ngIf="failed" class="blog-state" role="alert">
@@ -19,10 +19,27 @@
   </div>
 
   <ng-container *ngIf="!loading && author">
-    <div class="blog-author-stats">
-      <i class="bi bi-person-circle" aria-hidden="true"></i>
-      <span>{{ 'BLOG.AUTHOR_STATS' | translate:{ articles: author.articleCount, views: author.totalViews } }}</span>
-    </div>
+    <!-- App: profile card and two stat tiles (prototype s-blog-author). Website: the stats line. -->
+    <ng-container *ngIf="isNativeApp; else webStats">
+      <div class="blog-author-card">
+        <span class="blog-author-avatar" aria-hidden="true">{{ author.name.charAt(0) }}</span>
+        <span class="blog-author-copy">
+          <b>{{ author.name }}</b>
+          <small>{{ 'BLOG.WRITING_SINCE' | translate:{ date: (author.writingSince | blogDate) } }}</small>
+        </span>
+      </div>
+      <div class="blog-mine-stats">
+        <div class="blog-mine-stat"><span>{{ 'BLOG.NATIVE.ARTICLES' | translate }}</span><b>{{ author.articleCount }}</b></div>
+        <div class="blog-mine-stat"><span>{{ 'BLOG.NATIVE.VIEWS' | translate }}</span><b>{{ author.totalViews }}</b></div>
+      </div>
+    </ng-container>
+    <ng-template #webStats>
+      <div class="blog-author-stats">
+        <i class="bi bi-person-circle" aria-hidden="true"></i>
+        <span>{{ 'BLOG.AUTHOR_STATS' | translate:{ articles: author.articleCount, views: author.totalViews } }}</span>
+      </div>
+    </ng-template>
+
     <div class="blog-grid">
       <app-blog-card *ngFor="let article of author.items; trackBy: trackById" [article]="article" [showAuthor]="false"></app-blog-card>
     </div>

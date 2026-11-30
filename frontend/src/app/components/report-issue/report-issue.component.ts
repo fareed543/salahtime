@@ -40,6 +40,8 @@ interface IssueAttachment {
   styleUrls: ['./report-issue.component.scss']
 })
 export class ReportIssueComponent implements OnDestroy {
+  /** CR-032: the Android app hides the subtitle under the title (prototype s-report). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   readonly categories = CATEGORIES;
   readonly messageMaxLength = 3000;
   readonly maxAttachments = MAX_ATTACHMENTS;

@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -13,9 +14,12 @@ const BLOG_SCHEMA_ID = 'blog-schema';
 @Component({
   selector: 'app-blog-article',
   templateUrl: './blog-article.component.html',
+  styleUrls: ['../blog-native.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlogArticleComponent implements OnInit, OnDestroy {
+  /** CR-032: the Android app shows the prototype article layout. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   article: BlogArticleDetail | null = null;
   loading = true;
   failed = false;

@@ -1,4 +1,158 @@
 <form *ngIf="salahSettingsForm" [formGroup]="salahSettingsForm">
+  <!-- CR-032: the Android app gets the grouped settings (prototype s-set); the website keeps the page below. -->
+  <ng-container *ngIf="isNativeApp; else webSettings">
+  <div class="st-native">
+    <app-screen-header
+      [title]="'MENU.SETTINGS' | translate"
+      [showBack]="true"
+      backFallback="/more">
+    </app-screen-header>
+
+    <span class="st-group">{{ 'SETTINGS_PAGE.NATIVE.GROUP_PRAYER' | translate }}</span>
+    <div class="st-card">
+      <button type="button" class="st-row" (click)="methodSheetOpen = true">
+        <i class="bi bi-calculator st-ic" aria-hidden="true"></i>
+        <span class="st-label">
+          {{ 'CALCULATION_METHOD' | translate }}
+          <small *ngIf="selectedMethod as m">
+            <ng-container *ngIf="m.fixedIshaMinutes; else angles">{{ 'SETTINGS_PAGE.NATIVE.ANGLES_MINUTES' | translate:{ fajr: m.angles.fajr, minutes: m.fixedIshaMinutes } }}</ng-container>
+            <ng-template #angles>{{ 'SETTINGS_PAGE.NATIVE.ANGLES' | translate:{ fajr: m.angles.fajr, isha: m.angles.isha } }}</ng-template>
+          </small>
+        </span>
+        <span class="st-val" *ngIf="selectedMethod as current">{{ current.translationKey | translate }}</span>
+        <i class="bi bi-chevron-right st-chev" aria-hidden="true"></i>
+      </button>
+
+      <div class="st-row">
+        <i class="bi bi-sun st-ic" aria-hidden="true"></i>
+        <span class="st-label">{{ 'ONBOARDING.ASR_MADHAB' | translate }}</span>
+        <span class="st-seg">
+          <button type="button" [class.on]="salahSettingsForm.get('madhab')?.value === 'Hanafi'" (click)="setControl('madhab', 'Hanafi')">{{ 'MADHAB_HANAFI' | translate }}</button>
+          <button type="button" [class.on]="salahSettingsForm.get('madhab')?.value === 'Shafii'" (click)="setControl('madhab', 'Shafii')">{{ 'MADHAB_SHAFII' | translate }}</button>
+        </span>
+      </div>
+
+      <button type="button" class="st-row" (click)="showAdjust = !showAdjust" [attr.aria-expanded]="showAdjust">
+        <i class="bi bi-sliders st-ic" aria-hidden="true"></i>
+        <span class="st-label">{{ 'SETTINGS_PAGE.NATIVE.ADJUST_TIMES' | translate }}</span>
+        <i class="bi st-chev" [ngClass]="showAdjust ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true"></i>
+      </button>
+      <div class="st-adjust" *ngIf="showAdjust">
+        <div class="st-step-row" *ngFor="let item of farzOffsets">
+          <span>{{ item.label | translate }}</span>
+          <span class="st-step">
+            <button type="button" (click)="decrement(item.key)" aria-label="−">−</button>
+            <b>{{ salahSettingsForm.get(item.key)?.value }}</b>
+            <button type="button" (click)="increment(item.key)" aria-label="+">+</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="st-row">
+        <i class="bi bi-moon st-ic" aria-hidden="true"></i>
+        <span class="st-label">{{ 'SETTINGS_PAGE.HIJRI_OFFSET' | translate }}</span>
+        <span class="st-step">
+          <button type="button" [disabled]="salahSettingsForm.get('hijriOffset')?.value <= -hijriOffsetLimit" (click)="decrement('hijriOffset')" aria-label="−">−</button>
+          <b>{{ salahSettingsForm.get('hijriOffset')?.value }}</b>
+          <button type="button" [disabled]="salahSettingsForm.get('hijriOffset')?.value >= hijriOffsetLimit" (click)="increment('hijriOffset')" aria-label="+">+</button>
+        </span>
+      </div>
+    </div>
+
+    <span class="st-group">{{ 'SETTINGS_PAGE.NATIVE.GROUP_AZAN' | translate }}</span>
+    <div class="st-card">
+      <div class="st-row">
+        <i class="bi bi-bell st-ic" aria-hidden="true"></i>
+        <span class="st-label">{{ 'SETTINGS_PAGE.NATIVE.PRAYER_REMINDERS' | translate }}</span>
+        <span class="form-check form-switch st-switch">
+          <input class="form-check-input" type="checkbox" formControlName="enableNotifications" [attr.aria-label]="'SETTINGS_PAGE.NATIVE.PRAYER_REMINDERS' | translate">
+        </span>
+      </div>
+
+      <div class="st-row" *ngIf="salahSettingsForm.get('enableNotifications')?.value">
+        <i class="bi bi-phone-vibrate st-ic" aria-hidden="true"></i>
+        <span class="st-label">{{ 'SETTINGS_PAGE.NATIVE.LOCK_SCREEN_ALARM' | translate }}</span>
+        <span *ngIf="!fullScreenAlarmBlocked; else allowAlarm" class="st-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ 'SETTINGS_PAGE.NATIVE.ALLOWED' | translate }}</span>
+        <ng-template #allowAlarm>
+          <button type="button" class="st-allow" (click)="allowFullScreenAlarm()">{{ 'SETTINGS_PAGE.NATIVE.ALLOW' | translate }}</button>
+        </ng-template>
+      </div>
+
+      <div class="st-tests" *ngIf="salahSettingsForm.get('enableNotifications')?.value">
+        <button type="button" [disabled]="testingNotification" (click)="openTestNotificationDialog()">
+          <i class="bi bi-bell" aria-hidden="true"></i>{{ 'SETTINGS_PAGE.NATIVE.TEST_NOW' | translate }}
+        </button>
+        <button *ngIf="canTestDelayed" type="button" [disabled]="testingNotification" (click)="openTestNotificationDialog(10000)">
+          <i class="bi bi-stopwatch" aria-hidden="true"></i>{{ 'SETTINGS_PAGE.TEST_IN_10S' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <span class="st-group">{{ 'SETTINGS_PAGE.NATIVE.GROUP_APP' | translate }}</span>
+    <div class="st-card">
+      <div class="st-row">
+        <i class="bi bi-clock st-ic" aria-hidden="true"></i>
+        <span class="st-label">{{ 'SETTINGS_PAGE.TIME_FORMAT' | translate }}</span>
+        <span class="st-seg">
+          <button type="button" [class.on]="salahSettingsForm.get('timeFormat')?.value !== '24h'" (click)="setControl('timeFormat', '12h')">{{ 'SETTINGS_PAGE.NATIVE.HOUR_12' | translate }}</button>
+          <button type="button" [class.on]="salahSettingsForm.get('timeFormat')?.value === '24h'" (click)="setControl('timeFormat', '24h')">{{ 'SETTINGS_PAGE.NATIVE.HOUR_24' | translate }}</button>
+        </span>
+      </div>
+
+      <!-- CR-032 app: the row opens an inline language list (same choices as the header language sheet). -->
+      <button type="button" class="st-row" (click)="showLanguages = !showLanguages" [attr.aria-expanded]="showLanguages">
+        <i class="bi bi-translate st-ic" aria-hidden="true"></i>
+        <span class="st-label">{{ 'SETTINGS_PAGE.NATIVE.LANGUAGE' | translate }}</span>
+        <span class="st-val">{{ currentLanguageName }}</span>
+      </button>
+      <div class="st-lang-list" *ngIf="showLanguages">
+        <button type="button" class="st-opt" *ngFor="let lang of i18n.availableWithNames()" [class.on]="i18n.current() === lang.code" (click)="chooseLanguage(lang.code)">
+          <span class="st-radio" aria-hidden="true"></span>
+          <span class="st-opt-copy"><b>{{ lang.name }}</b></span>
+        </button>
+      </div>
+
+      <button type="button" class="st-row" (click)="showScheduled = !showScheduled" [attr.aria-expanded]="showScheduled">
+        <i class="bi bi-list-check st-ic" aria-hidden="true"></i>
+        <span class="st-label">
+          {{ 'SETTINGS_PAGE.NATIVE.SCHEDULED_REMINDERS' | translate }}
+          <small>{{ scheduledNotifications.length }}</small>
+        </span>
+        <i class="bi st-chev" [ngClass]="showScheduled ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true"></i>
+      </button>
+      <ul class="st-scheduled" *ngIf="showScheduled">
+        <li *ngFor="let notif of scheduledNotifications">
+          <span>{{ notif.title }}</span>
+          <small>{{ notif.schedule?.at | date:'shortTime' }}</small>
+        </li>
+        <li *ngIf="scheduledNotifications.length === 0" class="st-empty">{{ 'NO_NOTIFICATIONS' | translate }}</li>
+      </ul>
+    </div>
+
+    <div class="st-card">
+      <button type="button" class="st-row st-danger" (click)="onReset()">{{ 'SETTINGS_PAGE.NATIVE.RESET_TO_DEFAULTS' | translate }}</button>
+    </div>
+  </div>
+
+  <!-- Calculation method sheet (prototype s-set-method) -->
+  <div class="st-sheet-backdrop" *ngIf="methodSheetOpen" (click)="methodSheetOpen = false"></div>
+  <section class="st-sheet" *ngIf="methodSheetOpen" role="dialog" aria-modal="true" [attr.aria-label]="'SETTINGS_PAGE.NATIVE.METHOD_SHEET_TITLE' | translate">
+    <div class="st-grab" aria-hidden="true"></div>
+    <h2 class="st-sheet-title">{{ 'SETTINGS_PAGE.NATIVE.METHOD_SHEET_TITLE' | translate }}</h2>
+    <div class="st-opts">
+      <button type="button" class="st-opt" *ngFor="let method of calculationMethods" [class.on]="salahSettingsForm.get('calculationMethod')?.value === method.id" (click)="chooseMethod(method.id)">
+        <span class="st-radio" aria-hidden="true"></span>
+        <span class="st-opt-copy">
+          <b>{{ method.translationKey | translate }}</b>
+          <small *ngIf="method.fixedIshaMinutes; else sheetAngles">{{ 'SETTINGS_PAGE.NATIVE.ANGLES_MINUTES' | translate:{ fajr: method.angles.fajr, minutes: method.fixedIshaMinutes } }}</small>
+          <ng-template #sheetAngles><small>{{ 'SETTINGS_PAGE.NATIVE.ANGLES' | translate:{ fajr: method.angles.fajr, isha: method.angles.isha } }}</small></ng-template>
+        </span>
+      </button>
+    </div>
+  </section>
+  </ng-container>
+
+  <ng-template #webSettings>
   <!-- No container/mt-3 here: the main layout already provides page spacing. -->
   <div id="settings-content">
 
@@ -228,4 +382,5 @@
     </div>
 
   </div>
+  </ng-template>
 </form>

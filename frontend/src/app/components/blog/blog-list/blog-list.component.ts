@@ -10,6 +10,7 @@ import { BlogApiService, BlogCard, BlogOption } from 'src/app/services/blog-api.
 @Component({
   selector: 'app-blog-list',
   templateUrl: './blog-list.component.html',
+  styleUrls: ['../blog-native.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlogListComponent implements OnInit, OnDestroy {

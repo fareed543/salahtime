@@ -179,4 +179,11 @@ public class AzanAlarmPlugin extends Plugin {
     private boolean canUseFullScreenIntent() {
         return AzanAlarmService.canUseFullScreenIntent(getContext());
     }
+
+    /** CR-032: the web app calls this when its first screen is ready; lets the launch splash go. */
+    @PluginMethod
+    public void appReady(PluginCall call) {
+        MainActivity.appReady = true;
+        call.resolve();
+    }
 }

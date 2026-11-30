@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { SalahKey } from 'src/app/models/salah.model';
 import { SeoCityPageService } from 'src/app/seo/seo-city-page.service';
 import { HOME_POPULAR_CITIES, RAMADAN, citySlug, ramadanCityPath } from 'src/app/seo/seo-content';
+import { CalenderComponent } from 'src/app/shared/calender/calender.component';
 import { HijriCalendarService } from 'src/app/services/hijri-calendar.service';
 import { SettingsService } from 'src/app/services/settings.service';
 import { WaqtService } from 'src/app/services/waqt.service';
@@ -24,13 +25,15 @@ interface RamzanMonthRow {
 @Component({
   selector: 'app-ramzan',
   templateUrl: './ramzan.component.html',
-  styleUrls: ['./ramzan.component.scss']
+  styleUrls: ['./ramzan.component.scss', './rz-native.scss']
 })
 export class RamzanComponent implements OnInit {
   selectedYear = new Date().getFullYear();
   selectedMonth = new Date().getMonth() + 1;
   selectedDate = new Date();
   readonly isNativeApp = Capacitor.isNativePlatform();
+  /** CR-032 app: the compact month switch drives the calendar (which is hidden on the app). */
+  @ViewChild(CalenderComponent) calendar?: CalenderComponent;
   readonly ramadanYear = RAMADAN.gregorianYear;
   ramadanPopular: Array<{ name: string; link: string }> = [];
   ramadanCities: Array<{ name: string; link: string }> = [];
@@ -98,6 +101,24 @@ export class RamzanComponent implements OnInit {
 
   onSelectedDateChange(date: Date): void {
     this.selectedDate = new Date(date);
+  }
+
+  /** The Sehri table of today (CR-032 app tiles). */
+  get todayRow(): RamzanMonthRow | undefined {
+    return this.ramzanMonthRows.find(row => this.isToday(row.date));
+  }
+
+  get monthTitle(): string {
+    const calendar = this.calendar;
+    return calendar ? `${calendar.headerMonthLabel} ${calendar.headerHijriMonthLabel}` : '';
+  }
+
+  shiftMonth(delta: number): void {
+    if (delta < 0) {
+      this.calendar?.previousMonth();
+    } else {
+      this.calendar?.nextMonth();
+    }
   }
 
   onSelectedMonthChange(month: number): void {

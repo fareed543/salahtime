@@ -1,14 +1,20 @@
 <app-screen-header
   [title]="'BLOG.MY_ARTICLES' | translate"
-  [subtitle]="data ? ('BLOG.MINE.STATS' | translate:{ published: data.summary.published, views: data.summary.totalViews }) : ('BLOG.MINE.SUBTITLE' | translate)"
+  [subtitle]="isNativeApp ? '' : (data ? ('BLOG.MINE.STATS' | translate:{ published: data.summary.published, views: data.summary.totalViews }) : ('BLOG.MINE.SUBTITLE' | translate))"
   [showBack]="true"
   backFallback="/blog">
 </app-screen-header>
 
-<section class="blog-page">
-  <div class="blog-actions">
+<section class="blog-page" [class.blog-native]="isNativeApp">
+  <!-- Website: Write and author page buttons. App: stat tiles, floating Write, author page button (prototype s-blog-mine). -->
+  <div class="blog-actions" *ngIf="!isNativeApp">
     <a class="btn btn-success" routerLink="/blog/write"><i class="bi bi-pencil-square" aria-hidden="true"></i> {{ 'BLOG.WRITE' | translate }}</a>
     <a class="btn btn-outline-success" *ngIf="data?.author?.path && data!.summary.published" [routerLink]="data!.author.path">{{ 'BLOG.AUTHOR_TITLE' | translate:{ name: data!.author.name } }}</a>
+  </div>
+
+  <div class="blog-mine-stats" *ngIf="isNativeApp && data">
+    <div class="blog-mine-stat"><span>{{ 'BLOG.NATIVE.PUBLISHED' | translate }}</span><b>{{ data.summary.published }}</b></div>
+    <div class="blog-mine-stat"><span>{{ 'BLOG.NATIVE.TOTAL_VIEWS' | translate }}</span><b>{{ data.summary.totalViews }}</b></div>
   </div>
 
   <app-loading-spinner *ngIf="loading" [label]="'BLOG.LOADING' | translate"></app-loading-spinner>
@@ -38,5 +44,13 @@
         </a>
       </li>
     </ul>
+
+    <a *ngIf="isNativeApp && data?.author?.path && data!.summary.published" class="btn blog-author-btn" [routerLink]="data!.author.path">
+      <i class="bi bi-person" aria-hidden="true"></i>{{ 'BLOG.NATIVE.YOUR_AUTHOR_PAGE' | translate }}
+    </a>
   </ng-container>
 </section>
+
+<a *ngIf="isNativeApp" class="blog-fab" routerLink="/blog/write" [attr.aria-label]="'BLOG.WRITE' | translate">
+  <i class="bi bi-pencil" aria-hidden="true"></i>
+</a>

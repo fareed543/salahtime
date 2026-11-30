@@ -1,8 +1,8 @@
-<section class="dua-detail-page" *ngIf="dua && category">
+<section class="dua-detail-page" *ngIf="dua && category" [class.dua-native]="isNativeApp">
   <app-screen-header
     *ngIf="!dialogMode; else duaDialogHeader"
     [title]="displayDuaTitle"
-    [subtitle]="displayCategoryTitle"
+    [subtitle]="isNativeApp ? (displayCategoryTitle + ' · ' + displayReference) : displayCategoryTitle"
     [showBack]="true"
     (back)="goBack()">
   </app-screen-header>
@@ -25,29 +25,53 @@
     <p class="dua-arabic" dir="rtl" lang="ar">{{ displayArabicText }}</p>
     <p class="dua-transliteration">{{ displayTransliteration }}</p>
     <p class="dua-translation">{{ displayTranslation }}</p>
-    <p class="dua-reference">{{ displayReference }}</p>
+    <p *ngIf="!isNativeApp" class="dua-reference">{{ displayReference }}</p>
     <p *ngIf="detailState.note" class="dua-note">
       {{ noteLabel }}: {{ detailState.note }}
     </p>
   </article>
 
-  <div class="dua-detail-actions" aria-label="Dua actions">
+  <!-- CR-032 app: labelled buttons "Completed" and "Favourite" (prototype s-dua). Website keeps the icons. -->
+  <div *ngIf="isNativeApp; else webActions" class="dua-native-actions">
     <button
       type="button"
-      class="dua-action-btn"
+      class="dua-native-btn dua-native-btn-primary"
       [class.is-active]="detailState.completed"
-      [attr.aria-label]="detailState.completed ? 'Remove completed' : 'Mark completed'"
+      [attr.aria-pressed]="detailState.completed"
       (click)="toggleCompleted()">
-      <i class="bi" [ngClass]="detailState.completed ? 'bi-check2-circle' : 'bi-check2'"></i>
+      <i class="bi" [ngClass]="detailState.completed ? 'bi-check2-circle' : 'bi-check2'" aria-hidden="true"></i>
+      {{ 'DUA_PAGE.ACTION_COMPLETED' | translate }}
     </button>
     <button
       type="button"
-      class="dua-action-btn"
+      class="dua-native-btn"
       [class.is-active]="detailState.favorite"
-      [attr.aria-label]="detailState.favorite ? 'Remove favorite' : 'Add favorite'"
+      [attr.aria-pressed]="detailState.favorite"
       (click)="toggleFavorite()">
-      <i class="bi" [ngClass]="detailState.favorite ? 'bi-heart-fill' : 'bi-heart'"></i>
+      <i class="bi" [ngClass]="detailState.favorite ? 'bi-heart-fill' : 'bi-heart'" aria-hidden="true"></i>
+      {{ 'DUA_PAGE.ACTION_FAVOURITE' | translate }}
     </button>
   </div>
+
+  <ng-template #webActions>
+    <div class="dua-detail-actions" aria-label="Dua actions">
+      <button
+        type="button"
+        class="dua-action-btn"
+        [class.is-active]="detailState.completed"
+        [attr.aria-label]="detailState.completed ? 'Remove completed' : 'Mark completed'"
+        (click)="toggleCompleted()">
+        <i class="bi" [ngClass]="detailState.completed ? 'bi-check2-circle' : 'bi-check2'"></i>
+      </button>
+      <button
+        type="button"
+        class="dua-action-btn"
+        [class.is-active]="detailState.favorite"
+        [attr.aria-label]="detailState.favorite ? 'Remove favorite' : 'Add favorite'"
+        (click)="toggleFavorite()">
+        <i class="bi" [ngClass]="detailState.favorite ? 'bi-heart-fill' : 'bi-heart'"></i>
+      </button>
+    </div>
+  </ng-template>
 
 </section>

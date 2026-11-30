@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
@@ -26,9 +27,11 @@ interface MyDuaSection {
 @Component({
   selector: 'app-dua-categories',
   templateUrl: './dua-categories.component.html',
-  styleUrls: ['./dua-categories.component.scss']
+  styleUrls: ['./dua-categories.component.scss', '../duas-native.scss']
 })
 export class DuaCategoriesComponent implements OnInit, OnDestroy {
+  /** CR-032: the Android app uses the new Duas layout (prototype s-duas). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   categories: DuaCategory[] = [];
   filteredCategories: DuaCategory[] = [];
   activeTab: 'categories' | 'my-duas' = 'categories';

@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ZakatApiService } from 'src/app/services/zakat-api.service';
@@ -5,9 +6,11 @@ import { ZakatApiService } from 'src/app/services/zakat-api.service';
 @Component({
   selector: 'app-zakat-calculator',
   templateUrl: './zakat-calculator.component.html',
-  styleUrls: ['./zakat-calculator.component.scss']
+  styleUrls: ['./zakat-calculator.component.scss', '../community-native.scss']
 })
 export class ZakatCalculatorComponent implements OnInit {
+  /** CR-032: the Android app uses the prototype community layout (cm-native). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   cities: any[] = [];
   categories: any[] = [];
   prices: any = null;

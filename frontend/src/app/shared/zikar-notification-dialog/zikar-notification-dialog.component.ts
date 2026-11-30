@@ -1,4 +1,5 @@
 import { Component, Inject } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 export interface ZikarNotificationDialogData {
@@ -22,6 +23,8 @@ export interface ZikarNotificationDialogResult {
   styleUrls: ['./zikar-notification-dialog.component.scss']
 })
 export class ZikarNotificationDialogComponent {
+  /** CR-032: the Android app shows the bottom sheet with the prototype title and subtitle. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   intervalMinutes: number;
   selectedCategory: string;
   pauseDuringSleep: boolean;

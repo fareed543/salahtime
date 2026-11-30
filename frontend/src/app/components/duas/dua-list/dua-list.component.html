@@ -1,21 +1,26 @@
-<section class="dua-list-page" *ngIf="category">
+<section class="dua-list-page" *ngIf="category" [class.dua-native]="isNativeApp">
   <app-screen-header
     [title]="displayCategoryTitle"
-    [subtitle]="displayCollectionTitle"
+    [subtitle]="isNativeApp ? '' : displayCollectionTitle"
     [showBack]="true"
     backFallback="/duas">
   </app-screen-header>
 
   <div class="dua-list-card">
     <button
-      *ngFor="let dua of category.duas"
+      *ngFor="let dua of category.duas; let i = index"
       type="button"
       class="dua-list-item"
       (click)="openDua(dua)">
-      <span class="dua-list-number">{{ dua.id }}.</span>
+      <span class="dua-list-number">{{ isNativeApp ? (i + 1) : (dua.id + '.') }}</span>
       <span class="dua-list-copy">
         <span class="dua-list-title">{{ getDisplayDuaTitle(dua) }}</span>
         <span class="dua-list-transliteration">{{ getDisplayTransliteration(dua) }}</span>
+      </span>
+      <!-- CR-032 app: completed (tick) and favourite (heart) marks on the row. -->
+      <span class="dua-list-marks" *ngIf="isNativeApp">
+        <i *ngIf="markState(dua).completed" class="bi bi-check2-circle dua-mark-done" aria-hidden="true"></i>
+        <i *ngIf="markState(dua).favorite" class="bi bi-heart-fill dua-mark-fav" aria-hidden="true"></i>
       </span>
     </button>
   </div>

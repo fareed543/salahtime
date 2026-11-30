@@ -1,10 +1,11 @@
 <app-screen-header
     [title]="'aboutUs.title' | translate"
-    [subtitle]="'aboutUs.subtitle' | translate"
+    [subtitle]="isNativeApp ? '' : ('aboutUs.subtitle' | translate)"
     [showBack]="true"
     backFallback="/">
 </app-screen-header>
-<div class="row gx-3 align-items-center mb-3">
+<!-- CR-032 app: the hero and long intro are left out (prototype s-about); the website keeps them. -->
+<div class="row gx-3 align-items-center mb-3" *ngIf="!isNativeApp">
     <section id="banner">
         <div class="content">
             <div class="p-1 pb-0">
@@ -34,7 +35,7 @@
         <h2 id="about-calc-title" class="h6 mb-2">{{ 'aboutUs.calc.TITLE' | translate }}</h2>
         <p class="mb-3">{{ 'aboutUs.calc.INTRO' | translate }}</p>
 
-        <ol class="about-steps mb-0">
+        <ol class="about-steps mb-0" *ngIf="!isNativeApp">
             <li><strong>{{ 'aboutUs.calc.STEP_SUN_TITLE' | translate }}</strong> {{ 'aboutUs.calc.STEP_SUN' | translate }}</li>
             <li><strong>{{ 'aboutUs.calc.STEP_NOON_TITLE' | translate }}</strong> {{ 'aboutUs.calc.STEP_NOON' | translate }}</li>
             <li><strong>{{ 'aboutUs.calc.STEP_ANGLES_TITLE' | translate }}</strong> {{ 'aboutUs.calc.STEP_ANGLES' | translate }}</li>
@@ -90,7 +91,7 @@
 </section>
 
 <!-- Live updates -->
-<section class="card shadow-sm mb-3" aria-labelledby="about-live-title">
+<section class="card shadow-sm mb-3" aria-labelledby="about-live-title" *ngIf="!isNativeApp">
     <div class="card-body">
         <h2 id="about-live-title" class="h6 mb-2">{{ 'aboutUs.calc.LIVE_TITLE' | translate }}</h2>
         <ul class="list-unstyled mb-0 about-live">

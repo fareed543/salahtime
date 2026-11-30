@@ -8,10 +8,174 @@
 
     <div class="card adminuiux-card shadow-sm mb-3">
         <div class="card-body pt-0">
-            <div class="row justify-content-center">
+            <div class="row justify-content-center" [class.pp-row-native]="isNativeApp">
                 <div class="col-12 col-md-10 col-lg-8 mb-3 pb-lg-3">
 
-                <h2 class="h5">Introduction</h2>
+                <!-- CR-032 app: collapsible sections (prototype s-privacy). Website keeps the full text below. -->
+<ng-container *ngIf="isNativeApp; else webPolicy">
+<div class="pp-native">
+                    <details class="pp-section">
+                        <summary class="pp-summary">Introduction</summary>
+                        <div class="pp-body">
+                <p>
+                    This Privacy Policy explains how <strong>SalahTime</strong> collects, uses, stores, and shares
+                    information when you use the SalahTime mobile application and related website features.
+                </p>
+                <p>
+                    SalahTime is a prayer time and Islamic utility app that may use your device location, local device
+                    storage, notifications, and limited analytics tools in order to provide core app functionality.
+                </p>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Developer and Contact Information</summary>
+                        <div class="pp-body">
+                <p>
+                    If you have any questions, privacy requests, or complaints about this policy or the app, you can
+                    contact us at <strong>admin.salah-times.in@gmail.com</strong>.
+                </p>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Information We Access or Collect</summary>
+                        <div class="pp-body">
+                <ul>
+                    <li>
+                        <strong>Location data:</strong> When you choose current-location features, the app accesses your
+                        device location to calculate prayer times, Qibla direction, nearby city selection, and related
+                        prayer reminders.
+                    </li>
+                    <li>
+                        <strong>Search and settings data:</strong> The app stores selections such as city, calculation
+                        method, madhab, reminder settings, and onboarding preferences on your device.
+                    </li>
+                    <li>
+                        <strong>Notification data:</strong> If you enable reminders, the app schedules local prayer
+                        notifications on your device.
+                    </li>
+                    <li>
+                        <strong>Device and technical information:</strong> Limited device, browser, operating system,
+                        app interaction, and diagnostic information may be processed to improve app stability,
+                        performance, and usage measurement.
+                    </li>
+                </ul>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">How We Use Information</summary>
+                        <div class="pp-body">
+                <ul>
+                    <li>To calculate and display accurate prayer times and Qibla-related features.</li>
+                    <li>To remember your selected city and prayer settings.</li>
+                    <li>To schedule and deliver local prayer reminders that you enable.</li>
+                    <li>To improve app performance, reliability, and feature quality.</li>
+                    <li>To measure general usage trends and maintain the service.</li>
+                </ul>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Location Data Handling</summary>
+                        <div class="pp-body">
+                <p>
+                    If you manually select a city, the app uses that city information for prayer time calculation.
+                    If you use current-location mode, the app may process your latitude and longitude on-device and may
+                    send location coordinates to our service endpoint to resolve a location name or nearest city.
+                </p>
+                <p>
+                    Location access is optional, and you can deny permission and use a manually selected city instead.
+                </p>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Third-Party Services and Sharing</summary>
+                        <div class="pp-body">
+                <p>
+                    SalahTime may use third-party service providers that process limited data on our behalf for app
+                    functionality and measurement.
+                </p>
+                <ul>
+                    <li>
+                        <strong>Google Analytics / Google tag services:</strong> Used to understand overall app and
+                        website usage trends.
+                    </li>
+                    <li>
+                        <strong>Backend service endpoints:</strong> Used for features such as reverse geocoding and app
+                        update configuration.
+                    </li>
+                </ul>
+                <p>
+                    We do not sell your personal information. We may share limited data with service providers only as
+                    needed to operate, secure, analyze, or improve the app, or when required by law.
+                </p>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Data Storage, Retention, and Deletion</summary>
+                        <div class="pp-body">
+                <p>
+                    Most user settings used by SalahTime are stored locally on your device. Cached location data and
+                    notification preferences may remain on the device until they expire, are overwritten, or you clear
+                    app data or uninstall the app.
+                </p>
+                <p>
+                    Server-side logs, analytics records, and technical records may be retained only for as long as
+                    reasonably necessary to operate, secure, troubleshoot, comply with legal obligations, and improve
+                    the service.
+                </p>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Security</summary>
+                        <div class="pp-body">
+                <p>
+                    We use reasonable technical and organizational measures designed to protect information handled by
+                    the app. However, no method of transmission or storage is completely secure, and we cannot
+                    guarantee absolute security.
+                </p>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Your Choices</summary>
+                        <div class="pp-body">
+                <ul>
+                    <li>You can deny or revoke location permission through your device settings.</li>
+                    <li>You can disable prayer reminders and notifications from within the app or device settings.</li>
+                    <li>You can switch from current location to manual city selection at any time.</li>
+                    <li>You can clear locally stored app data by clearing app storage or uninstalling the app.</li>
+                </ul>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Children's Privacy</summary>
+                        <div class="pp-body">
+                <p>
+                    SalahTime is not directed specifically to children under 13, and we do not knowingly collect
+                    personal information from children in violation of applicable law.
+                </p>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Changes to This Policy</summary>
+                        <div class="pp-body">
+                <p>
+                    We may update this Privacy Policy from time to time. When we do, we will update the effective date
+                    shown on this page. The latest version will remain available within the app and on the website.
+                </p>
+                        </div>
+                    </details>
+                    <details class="pp-section">
+                        <summary class="pp-summary">Contact Us</summary>
+                        <div class="pp-body">
+                <p>
+                    For any privacy-related question or request, contact:
+                    <strong>admin.salah-times.in@gmail.com</strong>
+                </p>
+                        </div>
+                    </details>
+</div>
+</ng-container>
+<ng-template #webPolicy>
+<h2 class="h5">Introduction</h2>
                 <p>
                     This Privacy Policy explains how <strong>SalahTime</strong> collects, uses, stores, and shares
                     information when you use the SalahTime mobile application and related website features.
@@ -132,8 +296,10 @@
                     For any privacy-related question or request, contact:
                     <strong>admin.salah-times.in@gmail.com</strong>
                 </p>
+</ng-template>
                 </div>
             </div>
         </div>
     </div>
 </div>
+

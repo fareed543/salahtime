@@ -4,13 +4,31 @@ import { AppTranslateService } from 'src/app/services/translate.service';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
 import { LocationService } from 'src/app/services/location.service';
 import { SettingsService } from 'src/app/services/settings.service';
-import { OnboardingLocationSelection, OnboardingStep } from './onboarding.models';
+import { WaqtService } from 'src/app/services/waqt.service';
+import { ReminderPermissionsService } from 'src/app/services/reminder-permissions.service';
+import { locationOffsetHours } from 'src/app/utils/location-timezone';
+import { OnboardingLocationSelection, OnboardingPrayerTime, OnboardingStep } from './onboarding.models';
 import { Subscription } from 'rxjs';
+
+/** 12-hour clock as on the prototype, e.g. 05:12 AM. */
+function formatClock(date: Date): string {
+  const hours = date.getHours() % 12 || 12;
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  return `${String(hours).padStart(2, '0')}:${minutes} ${date.getHours() < 12 ? 'AM' : 'PM'}`;
+}
+
+const CONFIRM_TIMES: { key: string; labelKey: string }[] = [
+  { key: 'fajr', labelKey: 'FAJR' },
+  { key: 'dhuhr', labelKey: 'DHUHR' },
+  { key: 'asr', labelKey: 'ASR' },
+  { key: 'maghrib', labelKey: 'MAGHRIB' },
+  { key: 'isha', labelKey: 'ISHA' }
+];
 
 @Component({
   selector: 'app-onboarding',
   templateUrl: './onboarding.component.html',
-  styleUrls: ['./onboarding.component.scss'],
+  styleUrls: ['./onboarding.component.scss', './onboarding-native.scss'],
   encapsulation: ViewEncapsulation.None
 })
 export class OnboardingComponent implements OnInit, OnDestroy {
@@ -23,8 +41,12 @@ export class OnboardingComponent implements OnInit, OnDestroy {
   filteredLocations: any[] = [];
   allLocations: any[] = [];
   selectedLocation: OnboardingLocationSelection | null = null;
+  selectedCoords: { lat: number; lng: number } | null = null;
   selectedMadhab = 'Hanafi';
+  /** CR-032 confirm step: today's five times for the chosen city and madhab. */
+  todayTimes: OnboardingPrayerTime[] = [];
   isLoadingLocation = false;
+  locationOff = false;
   private locationSearchSub?: Subscription;
 
   constructor(
@@ -32,7 +54,9 @@ export class OnboardingComponent implements OnInit, OnDestroy {
     private i18n: AppTranslateService,
     private settingsService: SettingsService,
     private locationService: LocationService,
-    private localStorageService: LocalStorageService
+    private localStorageService: LocalStorageService,
+    private waqtService: WaqtService,
+    private permissions: ReminderPermissionsService
   ) {}
 
   ngOnInit(): void {
@@ -72,14 +96,18 @@ export class OnboardingComponent implements OnInit, OnDestroy {
     }
 
     this.isLoadingLocation = true;
+    this.locationOff = false;
 
     try {
       const resolved = await this.locationService.resolveEffectiveLocation(true);
       this.selectedLocation = resolved.selection;
+      this.selectedCoords = { lat: resolved.snapshot.currentLat, lng: resolved.snapshot.currentLon };
       this.persistLocationSelection();
+      this.refreshTodayTimes();
       this.step = 'confirm-location';
     } catch (error) {
       console.warn('Unable to access location during onboarding', error);
+      this.locationOff = true;
     } finally {
       this.isLoadingLocation = false;
     }
@@ -134,7 +162,12 @@ export class OnboardingComponent implements OnInit, OnDestroy {
       source: 'manual',
       city: location
     };
+    const coordinates = location?.coordinates;
+    this.selectedCoords = coordinates
+      ? { lat: coordinates.latitude, lng: coordinates.longitude }
+      : null;
     this.persistLocationSelection();
+    this.refreshTodayTimes();
     this.step = 'confirm-location';
   }
 
@@ -142,20 +175,32 @@ export class OnboardingComponent implements OnInit, OnDestroy {
     this.step = 'location';
   }
 
+  /** Confirm step: the person picks the madhab here; today's times update at once. */
+  selectMadhab(madhab: string): void {
+    this.selectedMadhab = madhab;
+    this.refreshTodayTimes();
+  }
+
   continueAfterLocation(): void {
     this.step = 'notifications';
   }
 
-  // Permissions are requested inside the step; this only records the outcome.
-  onPermissionsDone(notificationsGranted: boolean): void {
+  /** Notifications step done: the guided exact-alarm step only when Android still needs it. */
+  async afterNotifications(notificationsGranted: boolean): Promise<void> {
     const current = this.settingsService.getCurrentSettings();
     this.settingsService.updateSettings({
       ...current,
       enableNotifications: notificationsGranted
     });
-    // CR-027: start from the chosen country's madhab (set when the location was saved).
-    this.selectedMadhab = this.settingsService.getCurrentSettings().madhab ?? this.selectedMadhab;
-    this.step = 'madhab';
+
+    const status = await this.permissions.getStatus();
+    const needsExact = this.permissions.applicableKeys.includes('exactAlarms') && !status.exactAlarms;
+    if (needsExact) {
+      this.step = 'exact';
+      return;
+    }
+
+    this.finish();
   }
 
   finish(): void {
@@ -180,5 +225,39 @@ export class OnboardingComponent implements OnInit, OnDestroy {
       city: this.selectedLocation?.city ?? null,
       locationMode: this.selectedLocation?.source === 'manual' ? 'manual' : 'auto'
     });
+  }
+
+  /** Today's five times for the chosen city, with the chosen madhab (same calculation as Home). */
+  private refreshTodayTimes(): void {
+    this.todayTimes = [];
+    if (!this.selectedCoords) {
+      return;
+    }
+
+    const settings = this.settingsService.getCurrentSettings();
+    const now = new Date();
+    const times = this.waqtService.getTimes(
+      now,
+      this.selectedCoords.lat,
+      this.selectedCoords.lng,
+      locationOffsetHours(settings.location, now),
+      settings.calculationMethod ?? 'karachi',
+      this.selectedMadhab,
+      {
+        sahriOffset: settings.sahriOffset,
+        fajrOffset: settings.fajrOffset,
+        dhuhrOffset: settings.dhuhrOffset,
+        asrOffset: settings.asrOffset,
+        iftarOffset: settings.iftarOffset,
+        maghribOffset: settings.maghribOffset,
+        ishaOffset: settings.ishaOffset
+      }
+    );
+
+    this.todayTimes = CONFIRM_TIMES.map(({ key, labelKey }) => ({
+      key,
+      labelKey,
+      time: formatClock(new Date(times[key as keyof typeof times].start))
+    }));
   }
 }

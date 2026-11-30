@@ -5,7 +5,7 @@
   backFallback="/blog/my-articles">
 </app-screen-header>
 
-<section class="blog-page">
+<section class="blog-page" [class.blog-native]="isNativeApp">
   <app-loading-spinner *ngIf="loading" [label]="'BLOG.LOADING' | translate"></app-loading-spinner>
 
   <div *ngIf="failed" class="blog-state" role="alert">

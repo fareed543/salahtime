@@ -7,6 +7,7 @@
   <app-onboarding-location
     *ngIf="step === 'location'"
     [isLoadingLocation]="isLoadingLocation"
+    [locationOff]="locationOff"
     (useCurrentLocation)="useCurrentLocation()"
     (manualSearch)="openManualSearch()">
   </app-onboarding-location>
@@ -23,19 +24,20 @@
   <app-onboarding-confirm-location
     *ngIf="step === 'confirm-location'"
     [selectedLocation]="selectedLocation"
+    [todayTimes]="todayTimes"
+    [selectedMadhab]="selectedMadhab"
     (next)="continueAfterLocation()"
-    (changeLocation)="changeLocation()">
+    (changeLocation)="changeLocation()"
+    (madhabChange)="selectMadhab($event)">
   </app-onboarding-confirm-location>
 
   <app-onboarding-notifications
     *ngIf="step === 'notifications'"
-    (turnOn)="onPermissionsDone($event)">
+    (turnOn)="afterNotifications($event)">
   </app-onboarding-notifications>
 
-  <app-onboarding-madhab
-    *ngIf="step === 'madhab'"
-    [selectedMadhab]="selectedMadhab"
-    (selectedMadhabChange)="selectedMadhab = $event"
-    (finish)="finish()">
-  </app-onboarding-madhab>
+  <app-onboarding-exact
+    *ngIf="step === 'exact'"
+    (done)="finish()">
+  </app-onboarding-exact>
 </div>

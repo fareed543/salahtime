@@ -278,3 +278,90 @@
 .main-content-shell {
   padding-top: 62px;
 }
+
+/* CR-032 Android app: update and language open as bottom sheets (prototype s-update, s-language). */
+.update-dialog-wrap.native-sheet {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.update-dialog-wrap.native-sheet .update-dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  margin: 0;
+  border-radius: 22px 22px 0 0;
+}
+
+.update-dialog-wrap.native-sheet .update-dialog .card-body {
+  padding: 10px 16px 20px !important;
+}
+
+/* CR-032 Android app header (prototype app-head): logo 34 px beside the name, language on the right. */
+.navbar.native-header {
+  position: fixed;
+  top: 0;
+  height: auto;
+  min-height: 0;
+  left: 0;
+  right: 0;
+  padding: 0;
+  background: #e6f2ef;
+  box-shadow: none;
+}
+
+.navbar.native-header > .container-fluid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 14px;
+  margin-top: 0;
+}
+
+.navbar.native-header .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  color: #1b4f45;
+  text-decoration: none;
+}
+
+.navbar.native-header .navbar-brand > img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  flex: none;
+}
+
+.navbar.native-header .navbar-brand img[data-bs-img="dark"] {
+  display: none;
+}
+
+.navbar.native-header .navbar-brand .brand-copy {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.navbar.native-header .navbar-brand .brand-copy .h4 {
+  display: block;
+  margin: 0;
+  font-family: Roboto, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #17211e;
+  white-space: nowrap;
+}
+
+.navbar.native-header .navbar-brand .brand-copy .h4 b {
+  font-weight: 800;
+  color: #17211e;
+}
+
+.navbar.native-header .header-actions {
+  margin-left: auto;
+}

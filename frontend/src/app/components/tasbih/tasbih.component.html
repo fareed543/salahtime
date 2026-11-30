@@ -1,10 +1,11 @@
 <div class="container tasbih-shell">
-<div class="row gx-3 mx-0 tasbih-page">
+<div class="row gx-3 mx-0 tasbih-page" [class.zk-native]="isNativeApp">
   <div class="col-12">
+    <!-- CR-032 app: no back button and no position subtitle; the position sits in the card (prototype s-zikar). -->
     <app-screen-header
       [title]="'ZIKAR.TITLE' | translate"
-      [subtitle]="currentDuaPositionText"
-      [showBack]="true"
+      [subtitle]="isNativeApp ? '' : currentDuaPositionText"
+      [showBack]="!isNativeApp"
       [actions]="headerActions"
       (actionSelected)="onHeaderAction($event)">
     </app-screen-header>
@@ -21,25 +22,38 @@
   <div class="col-12">
     <div class="card adminuiux-card shadow-sm border-0 mb-3 tasbih-surface-card">
       <div class="card-body tasbih-dua-card">
-        <button
-          type="button"
-          class="tasbih-dua-nav tasbih-dua-nav-prev"
-          [disabled]="state.currentDuaIndex === 0"
-          (click)="goToPreviousDua()"
-          [attr.aria-label]="'COMMON.PREVIOUS_DAY' | translate"
-        >
-          <i class="bi bi-chevron-left"></i>
-        </button>
+        <!-- CR-032 app: prev · position · next row at the top of the card -->
+        <div class="zk-nav" *ngIf="isNativeApp">
+          <button type="button" class="zk-nav-btn" [disabled]="state.currentDuaIndex === 0" (click)="goToPreviousDua()" [attr.aria-label]="'COMMON.PREVIOUS_DAY' | translate">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <span class="zk-nav-position">{{ currentDuaPositionText }}</span>
+          <button type="button" class="zk-nav-btn" [disabled]="state.currentDuaIndex >= duas.length - 1" (click)="goToNextDua()" [attr.aria-label]="'COMMON.NEXT_DAY' | translate">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
 
-        <button
-          type="button"
-          class="tasbih-dua-nav tasbih-dua-nav-next"
-          [disabled]="state.currentDuaIndex >= duas.length - 1"
-          (click)="goToNextDua()"
-          [attr.aria-label]="'COMMON.NEXT_DAY' | translate"
-        >
-          <i class="bi bi-chevron-right"></i>
-        </button>
+        <ng-container *ngIf="!isNativeApp">
+          <button
+            type="button"
+            class="tasbih-dua-nav tasbih-dua-nav-prev"
+            [disabled]="state.currentDuaIndex === 0"
+            (click)="goToPreviousDua()"
+            [attr.aria-label]="'COMMON.PREVIOUS_DAY' | translate"
+          >
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <button
+            type="button"
+            class="tasbih-dua-nav tasbih-dua-nav-next"
+            [disabled]="state.currentDuaIndex >= duas.length - 1"
+            (click)="goToNextDua()"
+            [attr.aria-label]="'COMMON.NEXT_DAY' | translate"
+          >
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </ng-container>
 
         <div class="tasbih-dua-section">
           <p class="tasbih-dua-arabic" dir="rtl" lang="ar">{{ currentDuaArabicText }}</p>
@@ -71,15 +85,22 @@
           ></circle>
         </svg>
 
-        <span class="tasbih-counter-copy">
+        <span class="tasbih-counter-copy" *ngIf="!isNativeApp; else nativeCounter">
           <h2 class="tasbih-counter-value">{{ progressText }}</h2>
           <p class="tasbih-counter-round">{{ 'TASBIH.ROUNDS' | translate:{ count: displayRound } }}</p>
         </span>
+        <ng-template #nativeCounter>
+          <span class="tasbih-counter-copy">
+            <h2 class="tasbih-counter-value">{{ currentCount }}</h2>
+            <p class="tasbih-counter-round">{{ 'ZIKAR.NATIVE.OF_TARGET' | translate:{ target: currentDua.target } }} · {{ 'ZIKAR.NATIVE.ROUND' | translate:{ count: displayRound } }}</p>
+          </span>
+        </ng-template>
       </button>
     </div>
   </div>
 
-  <div class="col-12">
+  <!-- Website: − and the round pencil. App: Undo and Target (prototype s-zikar). -->
+  <div class="col-12" *ngIf="!isNativeApp; else nativeActions">
     <div class="tasbih-counter-actions">
       <button type="button" class="tasbih-step-btn" (click)="decrement()" [attr.aria-label]="'TASBIH.DECREMENT' | translate">
         <i class="bi bi-dash-lg"></i>
@@ -90,10 +111,23 @@
       </button>
     </div>
   </div>
+  <ng-template #nativeActions>
+    <div class="col-12">
+      <div class="zk-actions">
+        <button type="button" class="zk-action" (click)="decrement()">
+          <i class="bi bi-dash-lg" aria-hidden="true"></i>{{ 'ZIKAR.NATIVE.UNDO' | translate }}
+        </button>
+        <button type="button" class="zk-action" (click)="openRoundsDialog()">
+          <i class="bi bi-bullseye" aria-hidden="true"></i>{{ 'ZIKAR.NATIVE.TARGET' | translate:{ target: currentDua.target } }}
+        </button>
+      </div>
+      <span class="tasbih-swipe-feedback tasbih-swipe-feedback-static" *ngIf="swipeFeedback">{{ swipeFeedback }}</span>
+    </div>
+  </ng-template>
 
   <div class="col-12">
     <div class="tasbih-help-wrap">
-      <p class="tasbih-help">{{ 'TASBIH.COUNT_HINT' | translate }}</p>
+      <p class="tasbih-help">{{ (isNativeApp ? 'ZIKAR.NATIVE.TAP_TO_COUNT' : 'TASBIH.COUNT_HINT') | translate }}</p>
     </div>
   </div>
 </div>

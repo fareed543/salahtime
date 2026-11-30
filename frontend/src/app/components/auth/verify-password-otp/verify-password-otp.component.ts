@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, ElementRef, OnDestroy, QueryList, ViewChildren } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthApiService } from 'src/app/services/auth-api.service';
@@ -6,9 +7,11 @@ import { NotifyService } from 'src/app/services/notify.service';
 @Component({
   selector: 'app-verify-password-otp',
   templateUrl: './verify-password-otp.component.html',
-  styleUrls: ['./verify-password-otp.component.scss']
+  styleUrls: ['./verify-password-otp.component.scss', '../auth-native.scss']
 })
 export class VerifyPasswordOtpComponent implements OnDestroy {
+  /** CR-032: the Android app shows the prototype wording on the auth screens. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   @ViewChildren('otpInput') private otpInputs!: QueryList<ElementRef<HTMLInputElement>>;
 
   submitting = false;

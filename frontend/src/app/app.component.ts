@@ -1,3 +1,4 @@
+import { AzanAlarmNative } from 'src/app/plugins/azan-alarm.plugin';
 import { DOCUMENT } from '@angular/common';
 import { Component, HostListener, Inject, Injector, OnInit, ViewChild, ViewContainerRef, createNgModule } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
@@ -47,6 +48,10 @@ export class AppComponent implements OnInit {
   ) {}
 
   async ngOnInit(): Promise<void> {
+    // CR-032 app: lets global CSS turn the azan/settings dialogs into bottom sheets (prototype sheets).
+    if (this.isNativeApp) {
+      document.body.classList.add('native-app');
+    }
     this.loadTemplateStyles();
     this.appReviewService.recordActiveDay();
 
@@ -62,6 +67,12 @@ export class AppComponent implements OnInit {
     await this.runStartupStep('Loading language...', 20, () => this.i18n.init());
     await this.runStartupStep('Loading settings...', 36, () => this.settingsService.init());
     this.showOnboarding = this.shouldShowMobileOnboarding();
+
+    // CR-032: show the first screen as soon as the onboarding decision is known (no in-app splash).
+    if (this.isNativeApp) {
+      this.initialized = true;
+      void AzanAlarmNative.appReady().catch(() => undefined);
+    }
 
     if (this.isNativeApp && !this.showOnboarding) {
       await this.runStartupStep('Preparing notifications...', 52, () => this.notificationService.ensureDefaultNotificationChannel());

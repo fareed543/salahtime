@@ -1,0 +1,295 @@
+// CR-032 native Zikar (prototype s-zikar). Website keeps tasbih.component.scss only.
+.zk-native {
+  .tasbih-progress-svg {
+    width: 200px;
+    height: 200px;
+  }
+
+  .tasbih-counter-value {
+    font-size: 44px;
+    font-weight: 800;
+  }
+}
+
+.zk-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.zk-nav-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #0e7c6b;
+  font-size: 18px;
+
+  &:disabled {
+    opacity: 0.35;
+  }
+}
+
+.zk-nav-position {
+  color: #5f7470;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.zk-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.zk-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 130px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1.5px solid #00a885;
+  border-radius: 999px;
+  background: #fff;
+  color: #0e7c6b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* CR-032: Arabic text in the prototype uses the generic serif font; the app matches it. */
+.zk-native .tasbih-dua-arabic {
+  font-family: "Noto Naskh Arabic", serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.6;
+}
+
+/* CR-032 fit to prototype s-zikar: the card, ring and buttons sit on one screen (prototype: 200 px ring). */
+.zk-native {
+  .tasbih-dua-card {
+    padding: 12px 16px 10px;
+  }
+
+  .tasbih-dua-section {
+    padding: 8px 0;
+  }
+
+  .tasbih-dua-arabic {
+    margin: 0;
+  }
+
+  .tasbih-dua-divider {
+    margin: 0;
+  }
+
+  .tasbih-dua-roman {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .tasbih-dua-meaning {
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .tasbih-counter-shell {
+    padding: 8px 0 0;
+  }
+
+  .tasbih-progress-button {
+    width: 200px;
+    margin: 0 auto;
+  }
+
+  .tasbih-counter-value {
+    font-size: 44px;
+    line-height: 1.1;
+  }
+
+  .tasbih-counter-round {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .zk-actions {
+    margin-top: 10px;
+  }
+}
+
+/* CR-032 fit: one card (prototype), compact segmented tabs. */
+.zk-native {
+  .zikar-category-tabs {
+    margin: 4px 0 10px;
+    padding: 4px;
+  }
+
+  .zikar-category-tab {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+
+  .tasbih-surface-card {
+    box-shadow: none;
+    margin-bottom: 8px !important;
+  }
+
+  .tasbih-surface-card .card-body {
+    padding: 8px;
+  }
+}
+
+.zk-native {
+  .tasbih-counter-shell {
+    padding: 0;
+  }
+
+  .zk-actions {
+    margin-top: 6px;
+    margin-bottom: 8px;
+  }
+}
+
+/* CR-032 pixel pass (prototype s-zikar values): white segmented control with a rounded green tab,
+   single white card, ghost buttons 9px/14px with a 12px radius. */
+.zk-native {
+  .zikar-category-tabs {
+    display: flex;
+    gap: 0;
+    margin: 0 0 12px;
+    padding: 4px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+  }
+
+  .zikar-category-tab {
+    flex: 1;
+    padding: 8px 4px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5f7470;
+  }
+
+  .zikar-category-tab.active {
+    background: #0a7a64;
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .tasbih-surface-card {
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+  }
+
+  .tasbih-surface-card .card-body {
+    padding: 14px;
+  }
+
+  .tasbih-dua-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+.zk-native .zk-action {
+  height: auto;
+  min-width: 0;
+  padding: 9px 14px;
+  border: 1px solid #e2ebe8;
+  border-radius: 12px;
+  background: #fff;
+  color: #17211e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.zk-native .tasbih-dua-card::before {
+  content: none;
+  display: none;
+}
+
+/* CR-032 pixel pass (prototype 5.1 ring): thick brand arc on a light track, white inner disc with soft shadow. */
+.zk-native {
+  .tasbih-progress-button {
+    position: relative;
+  }
+
+  .tasbih-progress-button::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 168, 133, 0.14);
+  }
+
+  .tasbih-counter-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tasbih-progress-track {
+    stroke: #e3ece9;
+    stroke-width: 14;
+  }
+
+  .tasbih-progress-value-ring {
+    stroke: #00a885;
+    stroke-width: 14;
+  }
+}
+
+/* Fixed 200 px ring box; the count is centred over the disc (no height growth). */
+.zk-native {
+  .tasbih-progress-button {
+    width: 200px;
+    height: 200px;
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+
+  .tasbih-progress-svg {
+    position: absolute;
+    inset: 0;
+    width: 200px;
+    height: 200px;
+  }
+
+  .tasbih-progress-button::before {
+    inset: 22px;
+  }
+
+  .tasbih-counter-copy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* CR-032 gutter: other Android screens use a 12px side gutter; Zikar added container + column padding on top. */
+.tasbih-shell {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  max-width: 100%;
+}
+
+.zk-native .col-12 {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.zk-native.tasbih-page {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}

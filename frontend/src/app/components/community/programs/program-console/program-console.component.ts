@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, HostListener, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { RamadanApiService } from 'src/app/services/ramadan-api.service';
 import { NotifyService } from 'src/app/services/notify.service';
@@ -33,9 +34,11 @@ interface PacketRow {
 @Component({
   selector: 'app-program-console',
   templateUrl: './program-console.component.html',
-  styleUrls: ['./program-console.component.scss']
+  styleUrls: ['./program-console.component.scss', '../../community-native.scss']
 })
 export class ProgramConsoleComponent implements OnChanges {
+  /** CR-032: the Android app uses the prototype community layout (cm-native). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   @Input() program: any = null;
 
   tab: ConsoleTab = 'members';

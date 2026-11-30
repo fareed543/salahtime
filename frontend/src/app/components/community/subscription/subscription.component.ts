@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
@@ -9,9 +10,11 @@ import { isShareCancelled } from 'src/app/shared/share-cancelled';
 @Component({
   selector: 'app-subscription',
   templateUrl: './subscription.component.html',
-  styleUrls: ['./subscription.component.scss']
+  styleUrls: ['./subscription.component.scss', '../community-native.scss']
 })
 export class SubscriptionComponent implements OnInit {
+  /** CR-032: the Android app uses the prototype community layout (cm-native). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   programList: any[] = [];
   selectedProgram: string = '';
   routeProgramId: string | null = null;

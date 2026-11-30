@@ -3,7 +3,8 @@
     "FARZ_TITLE": "Farz prayer times today",
     "FARZ_DESCRIPTION": "Fajr, Dhuhr, Asr, Maghrib and Isha namaz timings",
     "OTHER_TITLE": "Other Islamic timings",
-    "OTHER_DESCRIPTION": "Sunrise, Ishraq, Chasht, Zawal, Awabin and Tahajjud windows"
+    "OTHER_DESCRIPTION": "Sunrise, Ishraq, Chasht, Zawal, Awabin and Tahajjud windows",
+    "NATIVE_TITLE": "Prayer times"
   },
   "APP_TITLE": "Salah Times",
   "CURRENT_SALAH": "Current Salah",
@@ -108,13 +109,16 @@
     "TOGGLE_PRAYED_FOR": "Toggle prayed for {{name}}",
     "DOWNLOAD": "Download",
     "SHARE": "Share",
-    "RELOAD": "Reload"
+    "RELOAD": "Reload",
+    "BACK": "Back"
   },
   "NAV": {
     "TAGLINE": "Your Salah companion",
     "SALAH": "Prayer Times",
     "QIBLA": "Qibla",
-    "CALENDAR": "Calendar"
+    "CALENDAR": "Calendar",
+    "TIMES": "Times",
+    "MORE": "More"
   },
   "MENU": {
     "SHARE_APP": "Share SalahTime",
@@ -173,7 +177,7 @@
     "PAGE_TITLE": "Prayer Times & Namaz Timing Today",
     "MARK_ALL_AS_PRAYED": "Mark all as prayed",
     "TRACKED_COUNT": "{{count}}/{{total}} tracked",
-    "YOUR_PROGRESS": "Your Progress",
+    "YOUR_PROGRESS": "This week",
     "WEEK": "Week",
     "MONTH": "Month",
     "SETTINGS_MORE": "Settings & More",
@@ -233,7 +237,9 @@
       "HELP_TITLE": "Help",
       "HELP_SUBTITLE": "Read app guidance and information",
       "REPORT_ISSUE_TITLE": "Report an Issue",
-      "REPORT_ISSUE_SUBTITLE": "Tell us about a problem or an idea"
+      "REPORT_ISSUE_SUBTITLE": "Tell us about a problem or an idea",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "Failed to calculate prayer times.",
@@ -355,6 +361,11 @@
         "REMINDER_TITLE": "Jumu'ah Reminder",
         "REMINDER_BODY": "Prepare early for the khutbah and congregational prayer, and honor the blessings of Friday."
       }
+    },
+    "STARTS": "Starts",
+    "ENDS": "Ends",
+    "NATIVE": {
+      "SUMMARY": "{{total}} in total · {{fard}} Fard"
     }
   },
   "HIJRI_MONTHS": {
@@ -438,8 +449,8 @@
     "SUBTITLE": "Please wait while we fetch the latest information."
   },
   "OFFLINE": {
-    "TITLE": "No internet connection",
-    "SUBTITLE": "We could not reach the server. Please check your connection and try again."
+    "TITLE": "You're offline",
+    "SUBTITLE": "Check your connection. Prayer times and alarms already set keep working."
   },
   "ZIKAR": {
     "TITLE": "Zikar",
@@ -457,7 +468,23 @@
     "TEST_NOTIFICATION": "Test notification",
     "NOTIFICATIONS_OFF": "Turn notifications off",
     "PAUSE_DURING_SLEEP": "Pause during sleep (Isha to Fajr)",
-    "PAUSE_DURING_SLEEP_HELP": "No reminders from Isha until Fajr, using the prayer times for your location."
+    "PAUSE_DURING_SLEEP_HELP": "No reminders from Isha until Fajr, using the prayer times for your location.",
+    "NATIVE": {
+      "OF_TARGET": "of {{target}}",
+      "ROUND": "Round {{count}}",
+      "TARGET": "Target {{target}}",
+      "UNDO": "Undo",
+      "TAP_TO_COUNT": "Tap to count",
+      "SHEET_TITLE": "Zikar reminders",
+      "SHEET_SUBTITLE": "A gentle reminder to do zikr through the day.",
+      "EVERY": "Every",
+      "ZIKR_SET": "Zikr set",
+      "NO_NIGHT": "No reminders at night",
+      "TEST": "Test",
+      "TURN_OFF": "Turn off",
+      "DECREASE": "Decrease interval",
+      "INCREASE": "Increase interval"
+    }
   },
   "TASBIH": {
     "TITLE": "Tasbih",
@@ -590,7 +617,13 @@
     "PAGE_TITLE": "Ramzan Calendar",
     "PAGE_SUBTITLE": "Daily Sehri and Iftar timings for {{location}}.",
     "MONTHLY_TITLE": "Monthly Sehri and Iftar",
-    "MONTHLY_SUBTITLE": "Times are shown for {{location}}."
+    "MONTHLY_SUBTITLE": "Times are shown for {{location}}.",
+    "NATIVE": {
+      "TITLE": "Sehri & Iftar",
+      "CHANGE": "Change in Times",
+      "SEHRI_ENDS_TODAY": "Sehri ends today",
+      "IFTAR_TODAY": "Iftar today"
+    }
   },
   "NOTIFICATION_CHANNEL": {
     "NAME": "Salah Notifications",
@@ -655,7 +688,26 @@
     "TEST_NOTIFICATION_PERMISSION": "Notification permission is required to run the test.",
     "TEST_NOTIFICATION_ERROR": "Unable to schedule the test notification.",
     "TEST_IN_10S": "Test in 10 s",
-    "TEST_IN_10S_SET": "The azan will ring in 10 seconds. Lock the phone now (screen off)."
+    "TEST_IN_10S_SET": "The azan will ring in 10 seconds. Lock the phone now (screen off).",
+    "NATIVE": {
+      "GROUP_PRAYER": "Prayer times",
+      "GROUP_AZAN": "Azan & reminders",
+      "GROUP_APP": "App",
+      "ADJUST_TIMES": "Adjust times",
+      "PRAYER_REMINDERS": "Prayer reminders",
+      "LOCK_SCREEN_ALARM": "Alarm on lock screen",
+      "ALLOWED": "Allowed",
+      "ALLOW": "Allow",
+      "TEST_NOW": "Test now",
+      "LANGUAGE": "Language",
+      "SCHEDULED_REMINDERS": "Scheduled reminders",
+      "RESET_TO_DEFAULTS": "Reset to defaults",
+      "METHOD_SHEET_TITLE": "Calculation method",
+      "ANGLES": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "ANGLES_MINUTES": "Fajr {{fajr}}° · Isha {{minutes}} min",
+      "HOUR_12": "12 h",
+      "HOUR_24": "24 h"
+    }
   },
   "CALENDAR_PAGE": {
     "TITLE": "Calendar",
@@ -693,7 +745,8 @@
       "THU": "T",
       "FRI": "F",
       "SAT": "S"
-    }
+    },
+    "SELECTED": "Selected"
   },
   "AREA_PAGE": {
     "TITLE": "Area",
@@ -852,6 +905,10 @@
       "BOTH": "Brothers and sisters",
       "M": "Brothers only",
       "F": "Sisters only"
+    },
+    "NATIVE": {
+      "ACTIVE": "Active",
+      "MINE": "My programs"
     }
   },
   "MASJID_PAGE": {
@@ -1033,6 +1090,10 @@
       "CARD": "Tables",
       "ACCENT": "Highlight",
       "RESET": "Use default colours"
+    },
+    "NATIVE": {
+      "NEAR_ME": "Near me",
+      "FAVOURITES": "Favourites"
     }
   },
   "LOCATION_DIALOG": {
@@ -1052,7 +1113,11 @@
     "OR": "Or",
     "SEARCH_MANUALLY": "Search Manually",
     "FIND_CITY_OR_ADDRESS": "Find any city or address",
-    "SEARCH_LOCATION": "Search Location"
+    "SEARCH_LOCATION": "Search Location",
+    "CHANGE_CITY": "Change city",
+    "NOW": "Now",
+    "USE_CURRENT_LOCATION_GPS": "Use current location (GPS)",
+    "SEARCH_CITY_OR_ADDRESS": "Search city or address"
   },
   "DUA_PAGE": {
     "TITLE": "Duas",
@@ -1111,7 +1176,10 @@
       "tahajjud": "Tahajjud",
       "exams": "Exams",
       "ramadan": "Ramadan"
-    }
+    },
+    "ACTION_COMPLETED": "Completed",
+    "ACTION_FAVOURITE": "Favourite",
+    "CHAPTER_ONE": "1 Chapter"
   },
   "ONBOARDING": {
     "LANGUAGE_TITLE": "Choose your language",
@@ -1138,7 +1206,30 @@
     "PERM_ALLOW": "Allow",
     "PERM_ALLOWED": "Allowed",
     "ALLOW_ALL": "Allow all",
-    "CONTINUE": "Continue"
+    "CONTINUE": "Continue",
+    "STEP_OF": "Step {{step}} of {{total}}",
+    "GREETING": "Assalamu Alaikum",
+    "YOUR_LANGUAGE": "Your language",
+    "TAKEN_FROM_PHONE": "Taken from your phone",
+    "CONTINUE_IN": "Continue in {{language}}",
+    "CHOOSE_ANOTHER_LANGUAGE": "Choose another language",
+    "BACK_TO_LANGUAGE": "Back to your language",
+    "WHERE_ARE_YOU": "Where are you?",
+    "PRAYER_TIMES_DEPEND": "Prayer times depend on your city.",
+    "LOCATION_OFF_HINT": "Location is off. Allow it, or search your city.",
+    "ASR_MADHAB": "Asr (madhab)",
+    "TIMES_RIGHT": "These times are right",
+    "CHANGE_CITY": "Change city",
+    "CHANGE": "Change",
+    "GET_AZAN_REMINDERS": "Get azan reminders?",
+    "REMIND_BODY": "We'll remind you at each prayer time. Your phone will ask once — tap Allow.",
+    "YES_REMIND_ME": "Yes, remind me",
+    "EXACT_TITLE": "Azan exactly on time",
+    "EXACT_BODY": "Your phone needs one switch. On the next screen, turn on SalahTime, then press Back.",
+    "OPEN_SWITCH": "Open the switch",
+    "SKIP_EXACT": "Skip (azan may be late)",
+    "SEARCH_TITLE": "Search location",
+    "SEARCH_NO_RESULTS": "No more results · try another spelling"
   },
   "SHORTS": {
     "TITLE": "Shorts",
@@ -1442,6 +1533,14 @@
         "RESTORED": "Earlier version restored",
         "MILESTONE": "Views milestone reached"
       }
+    },
+    "NATIVE": {
+      "PUBLISHED": "Published",
+      "TOTAL_VIEWS": "Total views",
+      "YOUR_AUTHOR_PAGE": "Your author page",
+      "ARTICLES": "Articles",
+      "VIEWS": "Views",
+      "ARTICLE": "Article"
     }
   },
   "GENDER": {
@@ -1609,7 +1708,10 @@
     "EMPTY": "No announcements yet.",
     "LOAD_ERROR": "Could not load announcements. Check your connection and try again.",
     "OFF_PROMPT": "Notifications are off. Turn them on to get new announcements as they arrive.",
-    "OFF_DENIED": "Notifications are blocked for SalahTime. Allow them in your phone's Settings > Apps > SalahTime > Notifications."
+    "OFF_DENIED": "Notifications are blocked for SalahTime. Allow them in your phone's Settings > Apps > SalahTime > Notifications.",
+    "TODAY": "Today",
+    "THIS_WEEK": "This week",
+    "EARLIER": "Earlier"
   },
   "APP_BANNER": {
     "LABEL": "Get the SalahTime app",
@@ -1771,5 +1873,14 @@
     "MESSAGE": "Assalamu Alaikum! I use SalahTime for accurate prayer times, azan alarms, Qibla and Ramadan timings. Try it free:",
     "COPIED": "Invite copied. Paste it in any chat.",
     "FAILED": "Unable to share right now."
+  },
+  "MORE": {
+    "GUEST_TITLE": "Assalamu Alaikum",
+    "GUEST_SUB": "Log in to join your masjid and programs",
+    "WORSHIP": "Worship",
+    "COMMUNITY": "Community",
+    "SETTINGS_REMINDERS": "Settings & reminders",
+    "RATE": "Rate",
+    "VERSION": "Version {{version}} · © {{year}} SalahTime"
   }
 }

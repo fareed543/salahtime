@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -16,9 +17,12 @@ type ToolCommand = 'p' | 'h2' | 'h3' | 'bold' | 'italic' | 'ul' | 'ol' | 'quote'
 @Component({
   selector: 'app-blog-editor',
   templateUrl: './blog-editor.component.html',
+  styleUrls: ['../blog-native.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlogEditorComponent implements OnInit, AfterViewInit {
+  /** CR-032: the Android app uses the Blog layout for the editor. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   @ViewChild('contentEditor') contentEditor?: ElementRef<HTMLDivElement>;
 
   readonly tools: Array<{ command: ToolCommand; icon: string; labelKey: string }> = [

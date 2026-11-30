@@ -1,6 +1,6 @@
 <ng-container *ngIf="dialog$ | async as dialog">
   <div class="app-dialog-backdrop" (click)="onBackdropClick(dialog)"></div>
-  <div class="app-dialog-wrap" role="dialog" aria-modal="true">
+  <div class="app-dialog-wrap" role="dialog" aria-modal="true" [class.app-dialog-native]="isNativeApp">
     <section class="app-dialog-shell" (click)="$event.stopPropagation()">
       <app-salah-detail-dialog
         *ngIf="dialog.kind === 'salah-detail'"

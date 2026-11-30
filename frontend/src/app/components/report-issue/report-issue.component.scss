@@ -93,3 +93,96 @@
 .report-issue-attach-btn {
   min-height: 2.75rem;
 }
+
+/* CR-032 Report an issue (prototype s-report): plain form, field headings, pill chips, side-by-side contact fields. */
+.report-native {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+
+.report-native .card-body {
+  padding: 0;
+}
+
+.report-native .form-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #17211e;
+  margin-bottom: 6px;
+}
+
+.report-native .choice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.report-native .choice-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.report-native .choice-chip span {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #d7e3df;
+  border-radius: 999px;
+  background: #fff;
+  color: #17211e;
+  font-size: 13px;
+}
+
+.report-native .choice-chip input:checked + span {
+  background: #0a7a64;
+  border-color: #0a7a64;
+  color: #fff;
+}
+
+.report-native textarea {
+  min-height: 96px;
+  border-radius: 12px;
+}
+
+.report-native .form-control {
+  border-radius: 12px;
+  background: #fff;
+}
+
+.report-native .report-issue-attach-btn {
+  width: 100%;
+  border-radius: 12px;
+  padding: 10px;
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid #d7e3df;
+  color: #17211e;
+}
+
+.report-native .report-issue-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.report-native .btn-theme {
+  border-radius: 12px;
+  height: 46px;
+  font-weight: 700;
+}
+
+.report-native .choice-chip {
+  display: inline-flex;
+}
+
+.report-native .choice-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  line-height: 1.2;
+}
+
+.report-native textarea {
+  min-height: 84px;
+}

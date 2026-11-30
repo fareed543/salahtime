@@ -1,4 +1,5 @@
 import { DOCUMENT } from '@angular/common';
+import { Capacitor } from '@capacitor/core';
 import { Component, Inject, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -12,6 +13,8 @@ import { BackNavigationService } from 'src/app/services/back-navigation.service'
   styleUrls: ['./auth-shell.component.scss']
 })
 export class AuthShellComponent implements OnInit {
+  /** CR-032: the Android app hides the web theme picker. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   currentUrl = '';
   readonly appVersion = environment.appVersion;
   readonly copyrightYear = this.buildCopyrightYear();

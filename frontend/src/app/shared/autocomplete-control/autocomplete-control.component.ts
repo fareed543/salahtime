@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import {
   Component,
   EventEmitter,
@@ -22,9 +23,11 @@ type LocationDialogStep = 'options' | 'search';
 @Component({
   selector: 'app-autocomplete-control',
   templateUrl: './autocomplete-control.component.html',
-  styleUrls: ['./autocomplete-control.component.scss']
+  styleUrls: ['./autocomplete-control.component.scss', './loc-sheet.scss']
 })
 export class AutocompleteControlComponent implements OnInit, OnDestroy {
+  /** CR-032: the Android app shows the "Change city" bottom sheet (prototype s-times-loc). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
 
   locations: SalahLocationCity[] = [];
 
@@ -235,10 +238,13 @@ export class AutocompleteControlComponent implements OnInit, OnDestroy {
     this.dialogFilteredLocations = [];
     this.locationDialogStep = 'options';
     this.showLocationDialog = true;
+    // CR-032 app: the bottom bar sits behind the sheet while it is open.
+    document.body.classList.add('loc-sheet-open');
   }
 
   closeLocationDialog(): void {
     this.showLocationDialog = false;
+    document.body.classList.remove('loc-sheet-open');
     this.locationDialogStep = 'options';
     this.dialogSearchQuery = '';
     this.dialogFilteredLocations = [];

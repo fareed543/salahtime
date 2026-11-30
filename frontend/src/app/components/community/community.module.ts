@@ -32,6 +32,13 @@ const routes: Routes = [
     component: ProgramsComponent,
     canActivate: [AuthGuard]
   },
+  // CR-032 app: the program console is its own screen (prototype s-console).
+  {
+    path: 'programs/:id/console',
+    component: ProgramsComponent,
+    canActivate: [AuthGuard],
+    data: { consoleOnly: true }
+  },
   // NF-013: announcements from the back office (opened by tapping a push notification).
   {
     path: 'notifications',

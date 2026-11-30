@@ -1,11 +1,11 @@
 <app-screen-header
   [title]="'REPORT_ISSUE.TITLE' | translate"
-  [subtitle]="'REPORT_ISSUE.SUBTITLE' | translate"
+  [subtitle]="isNativeApp ? '' : ('REPORT_ISSUE.SUBTITLE' | translate)"
   [showBack]="true"
   backFallback="/">
 </app-screen-header>
 
-<section class="card adminuiux-card mb-3 report-issue-card" *ngIf="!submitted; else thanks">
+<section class="card adminuiux-card mb-3 report-issue-card" [class.report-native]="isNativeApp" *ngIf="!submitted; else thanks">
   <div class="card-body">
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="mb-3">

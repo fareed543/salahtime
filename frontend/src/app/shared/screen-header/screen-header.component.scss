@@ -153,3 +153,26 @@
     display: block;
   }
 }
+
+/* CR-032 app: header actions are plain icons (prototype), not a pill. The website keeps the pill. */
+:host-context(body.native-app) .header-actions {
+  gap: 0.5rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:host-context(body.native-app) .header-action-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: transparent;
+  color: #0f4f43;
+  font-size: 1.2rem;
+}
+
+:host-context(body.native-app) .header-action-btn.active {
+  background: transparent;
+  color: #0a7a64;
+  box-shadow: none;
+  transform: none;
+}

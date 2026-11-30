@@ -1,8 +1,8 @@
 <header class="adminuiux-header">
   <a class="skip-link" href="#main-content">{{ 'COMMON.SKIP_TO_MAIN' | translate }}</a>
-  <nav class="navbar navbar-expand-lg fixed-top" aria-label="Header navigation">
+  <nav class="navbar navbar-expand-lg fixed-top" [class.native-header]="isNativeApp" aria-label="Header navigation">
     <div class="container-fluid">
-      <button class="btn btn-link btn-square sidebar-toggler" type="button" (click)="toggleSidebar()"
+      <button *ngIf="!isNativeApp" class="btn btn-link btn-square sidebar-toggler" type="button" (click)="toggleSidebar()"
         [attr.aria-label]="'COMMON.OPEN_MENU' | translate">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -18,12 +18,12 @@
             <img data-bs-img="dark" src="assets/images/logo.png" width="40" height="40" alt="SalahTime logo">
         <div class="brand-copy">
           <span class="h4">Salah<span class="fw-bold">Time</span></span>
-          <p class="company-tagline">{{ 'NAV.TAGLINE' | translate }}</p>
+          <p class="company-tagline" *ngIf="!isNativeApp">{{ 'NAV.TAGLINE' | translate }}</p>
         </div>
       </a>
 
       <div class="ms-auto header-actions">
-        <button class="btn btn-link btn-square btn-link-header p-1 p-md-2" [attr.aria-label]="'COMMON.RATE_ON_PLAY_STORE' | translate"
+        <button *ngIf="!isNativeApp" class="btn btn-link btn-square btn-link-header p-1 p-md-2" [attr.aria-label]="'COMMON.RATE_ON_PLAY_STORE' | translate"
           (click)="openPlayStore()">
           <i class="bi bi-google-play fs-5"></i>
         </button>
@@ -138,7 +138,46 @@
 <app-dialog-host></app-dialog-host>
 <app-install-banner></app-install-banner>
 
-<div class="adminuiux-mobile-footer style-1">
+<div class="adminuiux-mobile-footer style-1" *ngIf="isNativeApp">
+  <div class="container">
+    <nav aria-label="Primary navigation">
+      <ul class="nav nav-pills nav-justified">
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <i class="nav-icon bi bi-house-door" aria-hidden="true"></i>
+            <span class="nav-text">{{ 'HOME' | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/prayer-times']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <i class="nav-icon bi bi-clock-history" aria-hidden="true"></i>
+            <span class="nav-text">{{ 'NAV.TIMES' | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/qibla-direction']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <i class="nav-icon bi bi-compass" aria-hidden="true"></i>
+            <span class="nav-text">{{ 'NAV.QIBLA' | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/zikar']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <i class="nav-icon bi bi-flower1" aria-hidden="true"></i>
+            <span class="nav-text">{{ 'MENU.ZIKAR' | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/more']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <i class="nav-icon bi bi-grid" aria-hidden="true"></i>
+            <span class="nav-text">{{ 'NAV.MORE' | translate }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="adminuiux-mobile-footer style-1" *ngIf="!isNativeApp">
   <div class="container">
     <nav aria-label="Primary navigation">
       <ul class="nav nav-pills nav-justified">
@@ -172,7 +211,7 @@
 </div>
 
 <div *ngIf="showLanguageDialog" class="update-backdrop" (click)="closeLanguageDialog()"></div>
-<div *ngIf="showLanguageDialog" class="update-dialog-wrap">
+<div *ngIf="showLanguageDialog" class="update-dialog-wrap" [class.native-sheet]="isNativeApp">
   <section class="card border-0 shadow-lg update-dialog" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title" (click)="$event.stopPropagation()">
     <div class="card-body p-4">
       <div class="update-dialog-header">
@@ -194,7 +233,7 @@
 </div>
 
 <div *ngIf="showUpdateDialog" class="update-backdrop"></div>
-<div *ngIf="showUpdateDialog && updateInfo" class="update-dialog-wrap" [class.mandatory]="updateInfo.mandatory">
+<div *ngIf="showUpdateDialog && updateInfo" class="update-dialog-wrap" [class.mandatory]="updateInfo.mandatory" [class.native-sheet]="isNativeApp">
   <section class="card border-0 shadow-lg update-dialog" role="dialog" aria-modal="true" aria-labelledby="update-dialog-title">
     <div class="card-body p-4">
       <div class="update-dialog-header">
@@ -249,7 +288,8 @@
   </section>
 </div>
 
-<footer class="adminuiux-footer has-adminuiux-sidebar mt-auto" aria-label="Site information" dir="ltr">
+<!-- CR-032 app: the version line is in More, not in a page footer. -->
+<footer *ngIf="!isNativeApp" class="adminuiux-footer has-adminuiux-sidebar mt-auto" aria-label="Site information" dir="ltr">
   <div class="container-fluid text-center site-footer-content">
     <div class="site-footer-text">
       <p class="site-footer-version mb-0">

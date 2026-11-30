@@ -1,3 +1,56 @@
+<!-- CR-032 app: bottom sheet with the prototype layout (s-rakat). Website keeps the card below. -->
+<div *ngIf="isNativeApp; else webDetail" class="col-12 rk-sheet" [attr.aria-label]="'SALAH_DETAIL.DIALOG_ARIA' | translate">
+  <div class="rk-grab" aria-hidden="true"></div>
+
+  <div class="rk-head">
+    <span class="rk-head-icon" aria-hidden="true"><i class="bi" [ngClass]="salahTime?.icon || 'bi-moon-stars'"></i></span>
+    <span class="rk-head-copy">
+      <b>{{ displayName }}</b>
+      <small *ngIf="showStartsInCountdown">{{ 'SALAH_DETAIL.STARTS_IN' | translate }} {{ startsInCountdown }}</small>
+    </span>
+    <button type="button" class="rk-close" [attr.aria-label]="'SALAH_DETAIL.CLOSE_ARIA' | translate" (click)="closeDialog()">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="rk-times" *ngIf="salahTime">
+    <span>{{ 'SALAH_DETAIL.STARTS' | translate }}<b>{{ salahTime.start | date:'hh:mm a' }}</b></span>
+    <span>{{ 'SALAH_DETAIL.ENDS' | translate }}<b>{{ salahTime.end | date:'hh:mm a' }}</b></span>
+  </div>
+
+  <ng-container *ngIf="detail?.rakats?.length">
+    <div class="rk-sum">
+      <b>{{ 'SALAH_DETAIL.RAKATS' | translate }}</b>
+      <span>{{ 'SALAH_DETAIL.NATIVE.SUMMARY' | translate:{ total: rakatTotal, fard: fardCount } }}</span>
+    </div>
+
+    <div class="rk-list">
+      <div class="rk-row" *ngFor="let rakat of detail?.rakats" [class.rk-fard]="rakat.type === 'farz'" [ngClass]="'rk-' + rakat.type">
+        <span class="rk-num">{{ rakat.count }}</span>
+        <span class="rk-label">{{ getRakatLabel(rakat) }}</span>
+        <span class="rk-dots" aria-hidden="true">
+          <i *ngFor="let d of dotsFor(rakat.count)"></i>
+        </span>
+      </div>
+    </div>
+  </ng-container>
+
+  <p *ngIf="!detail?.rakats?.length" class="rk-empty">{{ 'SALAH_DETAIL.NO_RAKATS' | translate }}</p>
+
+  <div *ngIf="detail?.timeText" class="rk-note">
+    <b>{{ 'SALAH_DETAIL.TIME_LABEL' | translate }}:</b> {{ translatedTimeText }}
+  </div>
+
+  <div *ngIf="detail?.note" class="rk-note">
+    <b>{{ 'SALAH_DETAIL.NOTE_LABEL' | translate }}:</b> {{ translatedNoteText }}
+  </div>
+
+  <div *ngIf="detail?.reminder as reminder" class="rk-note rk-note-reminder">
+    <b>{{ translatedReminderTitle }}</b> {{ translatedReminderBody }}
+  </div>
+</div>
+
+<ng-template #webDetail>
 <div class="col-12" [attr.aria-label]="'SALAH_DETAIL.DIALOG_ARIA' | translate">
   <div class="card adminuiux-card shadow-sm mb-0 salah-detail-card">
     <div class="card-header">
@@ -71,3 +124,4 @@
     </div>
   </div>
 </div>
+</ng-template>

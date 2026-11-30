@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -28,9 +29,12 @@ const FIELD_LABELS: Record<string, string> = {
 @Component({
   selector: 'app-blog-my-article',
   templateUrl: './blog-my-article.component.html',
+  styleUrls: ['../blog-native.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlogMyArticleComponent implements OnInit {
+  /** CR-032: the Android app uses the Blog layout for this page. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   data: BlogMyArticle | null = null;
   loading = true;
   failed = false;

@@ -1,3 +1,4 @@
+import { environment } from 'src/environments/environment';
 import { Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
@@ -21,7 +22,11 @@ export class ShareAppService {
 
   /** The Play Store link for an invite started at `placement`. */
   inviteUrl(placement: ShareAppPlacement, native = Capacitor.isNativePlatform()): string {
-    return playStoreLink('share', `/${placement}`, native ? 'app' : 'website');
+    // CR-032 app: the plain Play link (app id only) — the campaign referrer stays on the website links.
+    if (native) {
+      return environment.playStoreUrl;
+    }
+    return playStoreLink('share', `/${placement}`, 'website');
   }
 
   /** Resolves true when the invite was handed to a share target or copied. */

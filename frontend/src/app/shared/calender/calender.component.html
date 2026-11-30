@@ -1,8 +1,9 @@
-<div class="row gx-3 mx-0 calendar-page">
+<div class="row gx-3 mx-0 calendar-page" [class.cal-native]="isNativeApp">
   <div class="col-12" *ngIf="showPageCopy">
+    <!-- CR-032 app: title only, no month subtitle (prototype s-calendar). -->
     <app-screen-header
       [title]="pageTitle"
-      [subtitle]="headerMonthLabel + ' | ' + headerHijriMonthLabel"
+      [subtitle]="isNativeApp ? '' : (headerMonthLabel + ' | ' + headerHijriMonthLabel)"
       [showBack]="true"
       backFallback="/">
     </app-screen-header>
@@ -12,7 +13,8 @@
   <div class="col-12">
     <div class="card adminuiux-card shadow-sm border-0 mb-3 calendar-card">
       <div class="card-body calendar-card-body">
-        <div class="calendar-toolbar">
+        <!-- Website: Hijri and Gregorian pills. App: one tappable month title (prototype s-calendar). -->
+        <div class="calendar-toolbar" *ngIf="!isNativeApp; else nativeToolbar">
           <button type="button" class="calendar-nav-btn calendar-nav-btn-edge" (click)="previousMonth()" [attr.aria-label]="'COMMON.PREVIOUS_MONTH' | translate">
             <i class="bi bi-chevron-left"></i>
           </button>
@@ -26,8 +28,22 @@
             <i class="bi bi-chevron-right"></i>
           </button>
         </div>
+        <ng-template #nativeToolbar>
+          <div class="cal-toolbar">
+            <button type="button" class="cal-nav" (click)="previousMonth()" [attr.aria-label]="'COMMON.PREVIOUS_MONTH' | translate">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <button type="button" class="cal-title" (click)="pickerOpen = !pickerOpen" [attr.aria-expanded]="pickerOpen">
+              <b>{{ headerMonthLabel }} <i class="bi bi-caret-down-fill" aria-hidden="true"></i></b>
+              <small>{{ headerHijriMonthLabel }}</small>
+            </button>
+            <button type="button" class="cal-nav" (click)="nextMonth()" [attr.aria-label]="'COMMON.NEXT_MONTH' | translate">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </ng-template>
 
-        <div class="calendar-month-controls">
+        <div class="calendar-month-controls" *ngIf="!isNativeApp || pickerOpen">
           <div class="calendar-selects">
             <select class="calendar-select" [attr.aria-label]="'CALENDAR_PAGE.MONTH' | translate" [(ngModel)]="selectedMonth" (change)="updateCalendar()">
               <option *ngFor="let month of months; let i = index" [value]="i + 1">{{ month }}</option>
@@ -64,6 +80,12 @@
               <span class="calendar-day-marker" *ngIf="isSpecialDateVisible(date)"></span>
             </button>
           </div>
+        </div>
+
+        <!-- CR-032 app: the selected day (prototype s-calendar "Selected · Sun 29 Nov"). -->
+        <div class="cal-selected" *ngIf="isNativeApp">
+          <b>{{ 'CALENDAR_PAGE.SELECTED' | translate }} · {{ headerGregorianDate }}</b>
+          <span>{{ headerHijriDate }}</span>
         </div>
       </div>
     </div>

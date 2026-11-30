@@ -1,4 +1,4 @@
-<div class="row gx-3">
+<div class="row gx-3" [class.cm-native]="isNativeApp" [class.console-only]="consoleOnly">
   <div class="col-12">
     <app-screen-header
       [title]="headerTitle"
@@ -10,6 +10,10 @@
       (actionSelected)="onHeaderAction($event)"></app-screen-header>
   </div>
 
+  <div class="col-12 console-host" *ngIf="consoleOnly && selectedProgram">
+    <app-program-console [program]="selectedProgram"></app-program-console>
+  </div>
+
   <div class="col-12" *ngIf="error">
     <div class="alert alert-warning">{{ error }}</div>
   </div>
@@ -18,8 +22,8 @@
   <ng-container *ngIf="!detailMode">
     <div class="col-12 mb-3">
       <div class="program-tabs" role="tablist" [attr.aria-label]="'PROGRAM_PAGE.LISTS' | translate">
-        <button type="button" role="tab" class="program-tab" [class.active]="activeTab === 'active'" [attr.aria-selected]="activeTab === 'active'" aria-controls="program-list-panel" (click)="setActiveTab('active')">{{ 'PROGRAM_PAGE.ACTIVE_PROGRAMS' | translate }}</button>
-        <button type="button" role="tab" class="program-tab" [class.active]="activeTab === 'mine'" [attr.aria-selected]="activeTab === 'mine'" aria-controls="program-list-panel" (click)="setActiveTab('mine')">{{ 'PROGRAM_PAGE.MY_PROGRAMS' | translate }}</button>
+        <button type="button" role="tab" class="program-tab" [class.active]="activeTab === 'active'" [attr.aria-selected]="activeTab === 'active'" aria-controls="program-list-panel" (click)="setActiveTab('active')">{{ (isNativeApp ? 'PROGRAM_PAGE.NATIVE.ACTIVE' : 'PROGRAM_PAGE.ACTIVE_PROGRAMS') | translate }}</button>
+        <button type="button" role="tab" class="program-tab" [class.active]="activeTab === 'mine'" [attr.aria-selected]="activeTab === 'mine'" aria-controls="program-list-panel" (click)="setActiveTab('mine')">{{ (isNativeApp ? 'PROGRAM_PAGE.NATIVE.MINE' : 'PROGRAM_PAGE.MY_PROGRAMS') | translate }}</button>
       </div>
     </div>
 
@@ -51,7 +55,7 @@
             </span>
             <span class="list-row-copy">
               <span class="list-row-title">{{ program?.name || ('PROGRAM_PAGE.DETAILS' | translate) }}</span>
-              <span class="list-row-meta">{{ getProgramTypeLabel(program) }}<ng-container *ngIf="getDateRange(program)"> · {{ getDateRange(program) }}</ng-container></span>
+              <span class="list-row-meta">{{ getProgramTypeLabel(program) }}<ng-container *ngIf="getDateRange(program)"> · {{ getDateRange(program) }}</ng-container><ng-container *ngIf="isNativeApp"> · {{ 'PROGRAM_PAGE.SUBSCRIBER_COUNT' | translate:{ count: program?.subscription_count || 0 } }}</ng-container></span>
               <span class="list-row-chips">
                 <span *ngIf="program?.entrolled" class="list-chip list-chip-success">
                   <i class="bi bi-check-circle" aria-hidden="true"></i>{{ 'PROGRAM_PAGE.SUBSCRIBED' | translate }}
@@ -59,7 +63,7 @@
                 <span *ngIf="isExpiredProgram(program)" class="list-chip list-chip-muted">
                   <i class="bi bi-clock" aria-hidden="true"></i>{{ 'PROGRAM_PAGE.ENDED' | translate }}
                 </span>
-                <span class="list-chip" [attr.aria-label]="'PROGRAM_PAGE.SUBSCRIBER_COUNT' | translate:{ count: program?.subscription_count || 0 }">
+                <span *ngIf="!isNativeApp" class="list-chip" [attr.aria-label]="'PROGRAM_PAGE.SUBSCRIBER_COUNT' | translate:{ count: program?.subscription_count || 0 }">
                   <i class="bi bi-people" aria-hidden="true"></i>{{ program?.subscription_count || 0 }}
                 </span>
               </span>
@@ -187,7 +191,7 @@
         </section>
 
         <!-- NF-012: members, daily packets and stats for the team; same-gender members for subscribers. -->
-        <app-program-console [program]="selectedProgram"></app-program-console>
+        <app-program-console *ngIf="!isNativeApp" [program]="selectedProgram"></app-program-console>
       </ng-container>
 
       <ng-template #editProgramTemplate>

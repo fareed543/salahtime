@@ -55,6 +55,8 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
 
   appVersion = environment.appVersion;
   readonly isOfflineMode = environment.offline;
+  /** CR-032: the Android app has the new shell (bottom bar with More, no side menu, no Play icon). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   readonly copyrightYear = this.buildCopyrightYear();
   showLocationDialog = false;
   showLanguageDialog = false;

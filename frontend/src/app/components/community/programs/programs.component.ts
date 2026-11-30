@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
@@ -28,9 +29,11 @@ const WHATSAPP_PATTERN = /^https:\/\/(chat\.whatsapp\.com|wa\.me|(www\.)?whatsap
 @Component({
   selector: 'app-programs',
   templateUrl: './programs.component.html',
-  styleUrls: ['./programs.component.scss']
+  styleUrls: ['./programs.component.scss', '../community-native.scss']
 })
 export class ProgramsComponent implements OnInit {
+  /** CR-032: the Android app uses the prototype community layout (cm-native). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   programs: any[] = [];
   // NF-012 rev: area picked or typed in the form (see app-area-picker).
   areaChoice: AreaChoice | null = null;
@@ -46,6 +49,8 @@ export class ProgramsComponent implements OnInit {
   @ViewChild(ProgramConsoleComponent) console?: ProgramConsoleComponent;
   private qrKey = '';
   detailMode = false;
+  /** CR-032 app: /programs/:id/console shows only the program console (prototype s-console). */
+  consoleOnly = false;
   createMode = false;
   editMode = false;
   saving = false;
@@ -81,6 +86,7 @@ export class ProgramsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.consoleOnly = !!this.route.snapshot.data?.['consoleOnly'];
     this.route.paramMap.subscribe(params => {
       const programId = params.get('id');
       this.detailMode = !!programId;
@@ -121,7 +127,8 @@ export class ProgramsComponent implements OnInit {
     const canEdit = this.detailMode && !this.editMode && this.canEditSelectedProgram;
     const canDelete = this.detailMode && !this.editMode && this.canDeleteProgram(this.selectedProgram);
     const canScan = this.detailMode && !this.editMode && this.canScanToday;
-    const key = [this.detailMode, canEdit, canDelete, canScan, this.i18n.current()].join('|');
+    const canConsole = this.detailMode && !this.editMode && !this.consoleOnly && this.isNativeApp && this.isProgramTeam(this.selectedProgram);
+    const key = [this.detailMode, canEdit, canDelete, canScan, canConsole, this.i18n.current()].join('|');
     if (key !== this.headerActionsKey) {
       this.headerActionsKey = key;
       const t = (k: string) => this.i18n.translateWithParams(k, {});
@@ -129,6 +136,7 @@ export class ProgramsComponent implements OnInit {
         ? [
           // NF-025: the team scans subscribers' passes on program days.
           ...(canScan ? [{ id: 'scan', icon: 'bi-qr-code-scan', ariaLabel: t('PROGRAM_SCAN.TITLE') }] : []),
+          ...(canConsole ? [{ id: 'console', icon: 'bi-box-seam', ariaLabel: t('PROGRAM_CONSOLE.TITLE') }] : []),
           ...(canEdit ? [{ id: 'edit', icon: 'bi-pencil', ariaLabel: t('PROGRAM_PAGE.EDIT') }] : []),
           ...(canDelete ? [{ id: 'delete', icon: 'bi-trash', ariaLabel: t('PROGRAM_PAGE.DELETE') }] : [])
         ]
@@ -137,8 +145,16 @@ export class ProgramsComponent implements OnInit {
     return this.headerActionsCache;
   }
 
+  /** Admins and volunteers manage the team in the console. */
+  isProgramTeam(program: any): boolean {
+    return program?.viewer_role === 'admin' || program?.viewer_role === 'volunteer';
+  }
+
   onHeaderAction(action: ScreenHeaderAction): void {
     switch (action.id) {
+      case 'console':
+        void this.router.navigate(['/programs', this.getProgramId(this.selectedProgram), 'console']);
+        break;
       case 'create':
         this.startCreate();
         break;

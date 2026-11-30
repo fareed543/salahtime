@@ -1,12 +1,12 @@
 <div class="card border-0 shadow-lg settings-dialog zikar-reminder-dialog">
-  <div class="settings-dialog-header" mat-dialog-title>
+  <div class="settings-dialog-header" mat-dialog-title *ngIf="!isNativeApp">
     <div>
-      <h5 class="mb-0">{{ 'ZIKAR.NOTIFICATION_TITLE' | translate }}</h5>
-      <p class="mb-0 reminder-dialog-subtitle">{{ 'ZIKAR.NOTIFICATION_INTERVAL' | translate }}</p>
+      <h5 class="mb-0">{{ (isNativeApp ? 'ZIKAR.NATIVE.SHEET_TITLE' : 'ZIKAR.NOTIFICATION_TITLE') | translate }}</h5>
+      <p class="mb-0 reminder-dialog-subtitle">{{ (isNativeApp ? 'ZIKAR.NATIVE.SHEET_SUBTITLE' : 'ZIKAR.NOTIFICATION_INTERVAL') | translate }}</p>
     </div>
     <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
   </div>
-  <div class="settings-dialog-body" mat-dialog-content>
+  <div class="settings-dialog-body" mat-dialog-content *ngIf="!isNativeApp">
     <div class="zikar-interval-card">
       <i class="bi bi-clock-history"></i>
       <div class="input-group input-group-sm zikar-interval-control">
@@ -33,10 +33,48 @@
       <i class="bi bi-bell me-2"></i>{{ 'ZIKAR.TEST_NOTIFICATION' | translate }}
     </button>
   </div>
-  <div class="reminder-dialog-actions zikar-dialog-actions" mat-dialog-actions align="end">
+  <div class="reminder-dialog-actions zikar-dialog-actions" mat-dialog-actions align="end" *ngIf="!isNativeApp">
     <button *ngIf="data.enabled" type="button" class="btn zikar-dialog-action zikar-dialog-action-off" (click)="disable()">
       <i class="bi bi-bell-slash me-2"></i>{{ 'ZIKAR.NOTIFICATIONS_OFF' | translate }}
     </button>
     <button type="button" class="btn btn-theme" (click)="save()">{{ 'DASHBOARD.REMINDER.SAVE' | translate }}</button>
+  </div>
+</div>
+
+<!-- CR-032 app: bottom sheet (prototype s-zikar-sheets): grab, title, Every stepper, Zikr set chips, pause row, Test / Turn off / Save. -->
+<div class="zk-sheet" *ngIf="isNativeApp">
+  <span class="zk-sheet-grab" aria-hidden="true"></span>
+  <h4 class="zk-sheet-title">{{ 'ZIKAR.NATIVE.SHEET_TITLE' | translate }}</h4>
+  <p class="zk-sheet-sub">{{ 'ZIKAR.NATIVE.SHEET_SUBTITLE' | translate }}</p>
+
+  <div class="zk-sheet-group">
+    <div class="zk-sheet-row">
+      <span class="zk-sheet-label">{{ 'ZIKAR.NATIVE.EVERY' | translate }}</span>
+      <span class="zk-stepper">
+        <button type="button" (click)="decrementInterval()" [attr.aria-label]="'ZIKAR.NATIVE.DECREASE' | translate">−</button>
+        <b>{{ intervalMinutes }}</b>
+        <button type="button" (click)="incrementInterval()" [attr.aria-label]="'ZIKAR.NATIVE.INCREASE' | translate">+</button>
+      </span>
+      <span class="zk-sheet-unit">{{ 'ZIKAR.MINUTES' | translate }}</span>
+    </div>
+    <div class="zk-sheet-row zk-sheet-wrap">
+      <span class="zk-sheet-label">{{ 'ZIKAR.NATIVE.ZIKR_SET' | translate }}</span>
+      <span class="zk-chips">
+        <button *ngFor="let category of data.categories" type="button" class="zk-chip" [class.on]="selectedCategory === category" (click)="selectCategory(category)">{{ ('ZIKAR.CATEGORIES.' + category.toUpperCase()) | translate }}</button>
+      </span>
+    </div>
+    <div class="zk-sheet-row">
+      <span class="zk-sheet-label">{{ 'ZIKAR.PAUSE_DURING_SLEEP' | translate }}<small>{{ 'ZIKAR.NATIVE.NO_NIGHT' | translate }}</small></span>
+      <label class="zk-switch">
+        <input type="checkbox" role="switch" [(ngModel)]="pauseDuringSleep" [attr.aria-label]="'ZIKAR.PAUSE_DURING_SLEEP' | translate">
+        <span class="zk-switch-track"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="zk-sheet-actions">
+    <button type="button" class="zk-btn zk-btn-ghost" (click)="test()">{{ 'ZIKAR.NATIVE.TEST' | translate }}</button>
+    <button *ngIf="data.enabled" type="button" class="zk-btn zk-btn-danger" (click)="disable()">{{ 'ZIKAR.NATIVE.TURN_OFF' | translate }}</button>
+    <button type="button" class="zk-btn zk-btn-primary" (click)="save()">{{ 'DASHBOARD.REMINDER.SAVE' | translate }}</button>
   </div>
 </div>

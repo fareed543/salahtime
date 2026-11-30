@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthApiService } from 'src/app/services/auth-api.service';
@@ -5,9 +6,11 @@ import { AuthApiService } from 'src/app/services/auth-api.service';
 @Component({
   selector: 'app-user-details',
   templateUrl: './user-details.component.html',
-  styleUrls: ['./user-details.component.scss']
+  styleUrls: ['./user-details.component.scss', '../community-native.scss']
 })
 export class UserDetailsComponent implements OnInit, OnChanges {
+  /** CR-032: the Android app uses the prototype community layout (cm-native). */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   @Input() userId: number | string | null = null;
   @Input() dialogMode = false;
   @Output() closed = new EventEmitter<void>();

@@ -66,6 +66,19 @@ const routes: Routes = [
         redirectTo: '',
         pathMatch: 'full'
       },
+      {
+        // CR-032: the Android app's More tab; the website has no More page.
+        path: 'more',
+        canMatch: [() => Capacitor.isNativePlatform()],
+        loadChildren: () => import('./components/more/more.module').then(m => m.MoreModule),
+        data: {
+          seo: {
+            title: 'More | SalahTime',
+            description: 'Worship tools, masjid and programs, settings, rating, sharing and privacy in SalahTime.',
+            canonicalPath: '/more'
+          }
+        }
+      },
       ...langRoutes('ur'),
       ...langRoutes('ar'),
       {

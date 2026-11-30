@@ -1,4 +1,4 @@
-<section class="dua-page">
+<section class="dua-page" [class.dua-native]="isNativeApp">
   <app-screen-header
     [title]="'DUA_PAGE.TITLE' | translate"
     [showBack]="true"
@@ -24,19 +24,35 @@
 
   <ng-container *ngIf="activeTab === 'categories'; else myDuasTemplate">
     <div class="dua-category-grid">
-      <a
-        *ngFor="let category of filteredCategories; trackBy: trackBySlug"
-        class="dua-category-card"
-        [ngClass]="'theme-' + category.theme"
-        [routerLink]="['/duas', category.slug]">
-        <div class="dua-category-copy">
-          <h2>{{ getDisplayCategoryTitle(category) }}</h2>
-          <p>{{ 'DUA_PAGE.CHAPTERS' | translate:{ count: getChapterCount(category) } }}</p>
-        </div>
-        <div class="dua-category-icon" aria-hidden="true">
-          <i [class]="category.icon"></i>
-        </div>
-      </a>
+      <ng-container *ngFor="let category of filteredCategories; let i = index; trackBy: trackBySlug">
+        <!-- CR-032 app: white tile with a coloured icon circle, title and chapter count (prototype s-duas). -->
+        <a *ngIf="isNativeApp; else webCategory"
+          class="dua-cat-tile"
+          [routerLink]="['/duas', category.slug]">
+          <span class="dua-cat-ic" [ngClass]="'c' + ((i % 5) + 1)" aria-hidden="true">
+            <i [class]="category.icon"></i>
+          </span>
+          <span class="dua-cat-copy">
+            <b>{{ getDisplayCategoryTitle(category) }}</b>
+            <small>{{ getChapterCount(category) === 1 ? ('DUA_PAGE.CHAPTER_ONE' | translate) : ('DUA_PAGE.CHAPTERS' | translate:{ count: getChapterCount(category) }) }}</small>
+          </span>
+        </a>
+
+        <ng-template #webCategory>
+          <a
+            class="dua-category-card"
+            [ngClass]="'theme-' + category.theme"
+            [routerLink]="['/duas', category.slug]">
+            <div class="dua-category-copy">
+              <h2>{{ getDisplayCategoryTitle(category) }}</h2>
+              <p>{{ 'DUA_PAGE.CHAPTERS' | translate:{ count: getChapterCount(category) } }}</p>
+            </div>
+            <div class="dua-category-icon" aria-hidden="true">
+              <i [class]="category.icon"></i>
+            </div>
+          </a>
+        </ng-template>
+      </ng-container>
     </div>
   </ng-container>
 

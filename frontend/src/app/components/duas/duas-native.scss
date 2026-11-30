@@ -1,0 +1,155 @@
+// CR-032 native Duas (prototype s-duas, s-dua-list, s-dua). Scoped to .dua-native, so the website is unchanged.
+
+/* Categories | My duas: segmented control */
+.dua-native .dua-tabs {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #eef4f2;
+  border-bottom: 0;
+  gap: 0;
+
+  .dua-tab {
+    flex: 1;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #5f7470;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .dua-tab.is-active {
+    background: #00a885;
+    color: #fff;
+  }
+}
+
+/* Category tiles (2 columns) */
+.dua-native .dua-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dua-native .dua-cat-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 41, 0.08);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dua-native .dua-cat-ic {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+
+  &.c1 { background: #e3f4ef; color: #0e7c6b; }
+  &.c2 { background: #efe6fa; color: #6b2fa0; }
+  &.c3 { background: #fdf1d8; color: #9a5b00; }
+  &.c4 { background: #e2ecfa; color: #1d4f91; }
+  &.c5 { background: #fde6e6; color: #b42318; }
+}
+
+.dua-native .dua-cat-copy {
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  small {
+    display: block;
+    color: #5f7470;
+    font-size: 12px;
+  }
+}
+
+/* Dua list: grey number badge and marks */
+.dua-native .dua-list-number {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eef4f2;
+  color: #5f7470;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dua-native .dua-list-marks {
+  display: inline-flex;
+  gap: 6px;
+  margin-inline-start: auto;
+  font-size: 16px;
+}
+
+.dua-native .dua-mark-done {
+  color: #00a885;
+}
+
+.dua-native .dua-mark-fav {
+  color: #e05a6f;
+}
+
+/* Dua detail: labelled actions */
+.dua-native-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dua-native-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border: 1px solid #e2ebe8;
+  border-radius: 14px;
+  background: #fff;
+  color: #17211e;
+  font-size: 14.5px;
+  font-weight: 700;
+
+  &.is-active {
+    border-color: #00a885;
+    background: #e3f4ef;
+    color: #0e7c6b;
+  }
+}
+
+.dua-native-btn-primary {
+  border-color: #00a885;
+  background: #00a885;
+  color: #fff;
+
+  &.is-active {
+    background: #0e7c6b;
+    color: #fff;
+  }
+}
+
+/* CR-032: Arabic text in the prototype uses the generic serif font; the app matches it. */
+.dua-native .dua-arabic {
+  font-family: "Noto Naskh Arabic", serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.7;
+}

@@ -1,0 +1,46 @@
+
+/* CR-032 native privacy sections (prototype s-privacy): collapsible rows */
+/* Native only: the Bootstrap row's negative margins pushed the column 12px left, leaving the right inset wider. */
+.pp-row-native {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.pp-native {
+  width: 100%;
+}
+
+.pp-section {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid #e2ebe8;
+}
+
+.pp-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "\F282";
+    font-family: "bootstrap-icons";
+    color: #5f7470;
+  }
+}
+
+.pp-section[open] > .pp-summary::after {
+  content: "\F286";
+}
+
+.pp-body {
+  padding: 0 4px 14px;
+}

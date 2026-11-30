@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, OnDestroy } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -16,9 +17,11 @@ import {
 @Component({
   selector: 'app-signup',
   templateUrl: './signup.component.html',
-  styleUrls: ['./signup.component.scss']
+  styleUrls: ['./signup.component.scss', '../auth-native.scss']
 })
 export class SignupComponent implements OnDestroy {
+  /** CR-032: the Android app shows the prototype wording on the auth screens. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   readonly limits = AUTH_LIMITS;
   showPassword = false;
   showConfirmPassword = false;

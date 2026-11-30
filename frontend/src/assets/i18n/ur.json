@@ -3,7 +3,8 @@
     "FARZ_TITLE": "آج کی فرض نمازوں کے اوقات",
     "FARZ_DESCRIPTION": "فجر، ظہر، عصر، مغرب اور عشاء کی نمازوں کے اوقات",
     "OTHER_TITLE": "دیگر اسلامی اوقات",
-    "OTHER_DESCRIPTION": "طلوعِ آفتاب، اشراق، چاشت، زوال، اوابین اور تہجد کے اوقات"
+    "OTHER_DESCRIPTION": "طلوعِ آفتاب، اشراق، چاشت، زوال، اوابین اور تہجد کے اوقات",
+    "NATIVE_TITLE": "Prayer times"
   },
   "APP_TITLE": "اوقاتِ نماز",
   "CURRENT_SALAH": "موجودہ نماز",
@@ -108,13 +109,16 @@
     "TOGGLE_PRAYED_FOR": "{{name}} کے لیے ادا شدہ حالت تبدیل کریں",
     "DOWNLOAD": "ڈاؤن لوڈ",
     "SHARE": "شیئر",
-    "RELOAD": "دوبارہ لوڈ کریں"
+    "RELOAD": "دوبارہ لوڈ کریں",
+    "BACK": "Back"
   },
   "NAV": {
     "TAGLINE": "آپ کا نماز ساتھی",
     "SALAH": "نماز کے اوقات",
     "QIBLA": "قبلہ",
-    "CALENDAR": "کیلنڈر"
+    "CALENDAR": "کیلنڈر",
+    "TIMES": "اوقات",
+    "MORE": "مزید"
   },
   "MENU": {
     "SHARE_APP": "SalahTime شیئر کریں",
@@ -233,7 +237,9 @@
       "HELP_TITLE": "مدد",
       "HELP_SUBTITLE": "ایپ کی رہنمائی اور معلومات پڑھیں",
       "REPORT_ISSUE_TITLE": "مسئلہ رپورٹ کریں",
-      "REPORT_ISSUE_SUBTITLE": "کسی مسئلے یا تجویز کے بارے میں ہمیں بتائیں"
+      "REPORT_ISSUE_SUBTITLE": "کسی مسئلے یا تجویز کے بارے میں ہمیں بتائیں",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "نماز کے اوقات کا حساب نہیں ہو سکا۔",
@@ -355,6 +361,11 @@
         "REMINDER_TITLE": "جمعہ کی یاد دہانی",
         "REMINDER_BODY": "خطبہ اور باجماعت نماز کے لیے جلدی تیار ہو جائیں، اور جمعہ کی برکات کا احترام کریں۔"
       }
+    },
+    "STARTS": "Starts",
+    "ENDS": "Ends",
+    "NATIVE": {
+      "SUMMARY": "{{total}} in total · {{fard}} Fard"
     }
   },
   "HIJRI_MONTHS": {
@@ -457,7 +468,23 @@
     "TEST_NOTIFICATION": "ٹیسٹ اطلاع",
     "NOTIFICATIONS_OFF": "اطلاعات بند کریں",
     "PAUSE_DURING_SLEEP": "نیند کے دوران روکیں (عشاء سے فجر تک)",
-    "PAUSE_DURING_SLEEP_HELP": "آپ کے مقام کے نماز کے اوقات کے مطابق، عشاء سے فجر تک کوئی یاد دہانی نہیں ہوگی۔"
+    "PAUSE_DURING_SLEEP_HELP": "آپ کے مقام کے نماز کے اوقات کے مطابق، عشاء سے فجر تک کوئی یاد دہانی نہیں ہوگی۔",
+    "NATIVE": {
+      "OF_TARGET": "of {{target}}",
+      "ROUND": "Round {{count}}",
+      "TARGET": "Target {{target}}",
+      "UNDO": "Undo",
+      "TAP_TO_COUNT": "Tap to count",
+      "SHEET_TITLE": "Zikar reminders",
+      "SHEET_SUBTITLE": "A gentle reminder to do zikr through the day.",
+      "EVERY": "Every",
+      "ZIKR_SET": "Zikr set",
+      "NO_NIGHT": "No reminders at night",
+      "TEST": "Test",
+      "TURN_OFF": "Turn off",
+      "DECREASE": "Decrease interval",
+      "INCREASE": "Increase interval"
+    }
   },
   "TASBIH": {
     "TITLE": "تسبیح",
@@ -590,7 +617,13 @@
     "PAGE_TITLE": "رمضان کیلنڈر",
     "PAGE_SUBTITLE": "{{location}} کے لیے روزانہ سحری اور افطار کے اوقات۔",
     "MONTHLY_TITLE": "ماہانہ سحری اور افطار",
-    "MONTHLY_SUBTITLE": "اوقات {{location}} کے لیے دکھائے گئے ہیں۔"
+    "MONTHLY_SUBTITLE": "اوقات {{location}} کے لیے دکھائے گئے ہیں۔",
+    "NATIVE": {
+      "TITLE": "Sehri & Iftar",
+      "CHANGE": "Change in Times",
+      "SEHRI_ENDS_TODAY": "Sehri ends today",
+      "IFTAR_TODAY": "Iftar today"
+    }
   },
   "NOTIFICATION_CHANNEL": {
     "NAME": "صلاح اطلاعات",
@@ -655,7 +688,26 @@
     "TEST_NOTIFICATION_PERMISSION": "ٹیسٹ چلانے کے لیے اطلاع کی اجازت درکار ہے۔",
     "TEST_NOTIFICATION_ERROR": "ٹیسٹ کی اطلاع کو شیڈول کرنے سے قاصر ہے۔",
     "TEST_IN_10S": "10 سیکنڈ میں ٹیسٹ",
-    "TEST_IN_10S_SET": "اذان 10 سیکنڈ میں بجے گی۔ ابھی فون لاک کریں (اسکرین بند)۔"
+    "TEST_IN_10S_SET": "اذان 10 سیکنڈ میں بجے گی۔ ابھی فون لاک کریں (اسکرین بند)۔",
+    "NATIVE": {
+      "GROUP_PRAYER": "Prayer times",
+      "GROUP_AZAN": "Azan & reminders",
+      "GROUP_APP": "App",
+      "ADJUST_TIMES": "Adjust times",
+      "PRAYER_REMINDERS": "Prayer reminders",
+      "LOCK_SCREEN_ALARM": "Alarm on lock screen",
+      "ALLOWED": "Allowed",
+      "ALLOW": "Allow",
+      "TEST_NOW": "Test now",
+      "LANGUAGE": "Language",
+      "SCHEDULED_REMINDERS": "Scheduled reminders",
+      "RESET_TO_DEFAULTS": "Reset to defaults",
+      "METHOD_SHEET_TITLE": "Calculation method",
+      "ANGLES": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "ANGLES_MINUTES": "Fajr {{fajr}}° · Isha {{minutes}} min",
+      "HOUR_12": "12 h",
+      "HOUR_24": "24 h"
+    }
   },
   "CALENDAR_PAGE": {
     "TITLE": "کیلنڈر",
@@ -693,7 +745,8 @@
       "THU": "ٹی",
       "FRI": "ایف",
       "SAT": "ایس"
-    }
+    },
+    "SELECTED": "Selected"
   },
   "AREA_PAGE": {
     "TITLE": "حلقہ",
@@ -852,6 +905,10 @@
       "BOTH": "بھائی اور بہنیں",
       "M": "صرف بھائی",
       "F": "صرف بہنیں"
+    },
+    "NATIVE": {
+      "ACTIVE": "Active",
+      "MINE": "My programs"
     }
   },
   "MASJID_PAGE": {
@@ -1033,6 +1090,10 @@
       "CARD": "جدولیں",
       "ACCENT": "نمایاں رنگ",
       "RESET": "ڈیفالٹ رنگ استعمال کریں"
+    },
+    "NATIVE": {
+      "NEAR_ME": "Near me",
+      "FAVOURITES": "Favourites"
     }
   },
   "LOCATION_DIALOG": {
@@ -1052,7 +1113,11 @@
     "OR": "یا",
     "SEARCH_MANUALLY": "دستی طور پر تلاش کریں۔",
     "FIND_CITY_OR_ADDRESS": "کوئی بھی شہر یا پتہ تلاش کریں۔",
-    "SEARCH_LOCATION": "مقام تلاش کریں۔"
+    "SEARCH_LOCATION": "مقام تلاش کریں۔",
+    "CHANGE_CITY": "Change city",
+    "NOW": "Now",
+    "USE_CURRENT_LOCATION_GPS": "Use current location (GPS)",
+    "SEARCH_CITY_OR_ADDRESS": "Search city or address"
   },
   "DUA_PAGE": {
     "TITLE": "دعا",
@@ -1111,7 +1176,10 @@
       "tahajjud": "تہجد",
       "exams": "امتحانات",
       "ramadan": "رمضان"
-    }
+    },
+    "ACTION_COMPLETED": "Completed",
+    "ACTION_FAVOURITE": "Favourite",
+    "CHAPTER_ONE": "1 Chapter"
   },
   "ONBOARDING": {
     "LANGUAGE_TITLE": "اپنی زبان کا انتخاب کریں۔",
@@ -1138,7 +1206,30 @@
     "PERM_ALLOW": "اجازت دیں",
     "PERM_ALLOWED": "اجازت ہے",
     "ALLOW_ALL": "سب کی اجازت دیں",
-    "CONTINUE": "جاری رکھیں"
+    "CONTINUE": "جاری رکھیں",
+    "STEP_OF": "Step {{step}} of {{total}}",
+    "GREETING": "Assalamu Alaikum",
+    "YOUR_LANGUAGE": "Your language",
+    "TAKEN_FROM_PHONE": "Taken from your phone",
+    "CONTINUE_IN": "Continue in {{language}}",
+    "CHOOSE_ANOTHER_LANGUAGE": "Choose another language",
+    "BACK_TO_LANGUAGE": "Back to your language",
+    "WHERE_ARE_YOU": "Where are you?",
+    "PRAYER_TIMES_DEPEND": "Prayer times depend on your city.",
+    "LOCATION_OFF_HINT": "Location is off. Allow it, or search your city.",
+    "ASR_MADHAB": "Asr (madhab)",
+    "TIMES_RIGHT": "These times are right",
+    "CHANGE_CITY": "Change city",
+    "CHANGE": "Change",
+    "GET_AZAN_REMINDERS": "Get azan reminders?",
+    "REMIND_BODY": "We'll remind you at each prayer time. Your phone will ask once — tap Allow.",
+    "YES_REMIND_ME": "Yes, remind me",
+    "EXACT_TITLE": "Azan exactly on time",
+    "EXACT_BODY": "Your phone needs one switch. On the next screen, turn on SalahTime, then press Back.",
+    "OPEN_SWITCH": "Open the switch",
+    "SKIP_EXACT": "Skip (azan may be late)",
+    "SEARCH_TITLE": "Search location",
+    "SEARCH_NO_RESULTS": "No more results · try another spelling"
   },
   "SHORTS": {
     "TITLE": "شارٹس",
@@ -1442,6 +1533,14 @@
         "RESTORED": "پچھلا ورژن بحال کیا گیا",
         "MILESTONE": "ویوز کا سنگ میل عبور ہوا"
       }
+    },
+    "NATIVE": {
+      "PUBLISHED": "Published",
+      "TOTAL_VIEWS": "Total views",
+      "YOUR_AUTHOR_PAGE": "Your author page",
+      "ARTICLES": "Articles",
+      "VIEWS": "Views",
+      "ARTICLE": "Article"
     }
   },
   "GENDER": {
@@ -1609,7 +1708,10 @@
     "EMPTY": "ابھی کوئی اعلان نہیں۔",
     "LOAD_ERROR": "اعلانات لوڈ نہیں ہو سکے۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔",
     "OFF_PROMPT": "اطلاعات بند ہیں۔ نئے اعلانات فوراً حاصل کرنے کے لیے انہیں آن کریں۔",
-    "OFF_DENIED": "SalahTime کی اطلاعات بلاک ہیں۔ فون کی ترتیبات > ایپس > SalahTime > اطلاعات میں اجازت دیں۔"
+    "OFF_DENIED": "SalahTime کی اطلاعات بلاک ہیں۔ فون کی ترتیبات > ایپس > SalahTime > اطلاعات میں اجازت دیں۔",
+    "TODAY": "Today",
+    "THIS_WEEK": "This week",
+    "EARLIER": "Earlier"
   },
   "APP_BANNER": {
     "LABEL": "SalahTime ایپ حاصل کریں",
@@ -1771,5 +1873,14 @@
     "MESSAGE": "السلام علیکم! میں درست نماز کے اوقات، اذان الارم، قبلہ اور رمضان کے اوقات کے لیے SalahTime استعمال کرتا ہوں۔ مفت آزمائیں:",
     "COPIED": "دعوت کاپی ہو گئی۔ کسی بھی چیٹ میں پیسٹ کریں۔",
     "FAILED": "ابھی شیئر نہیں ہو سکا۔"
+  },
+  "MORE": {
+    "GUEST_TITLE": "السلام علیکم",
+    "GUEST_SUB": "اپنی مسجد اور پروگراموں سے جڑنے کے لیے لاگ اِن کریں",
+    "WORSHIP": "عبادت",
+    "COMMUNITY": "کمیونٹی",
+    "SETTINGS_REMINDERS": "ترتیبات اور یاد دہانیاں",
+    "RATE": "ریٹ کریں",
+    "VERSION": "ورژن {{version}} · © {{year}} SalahTime"
   }
 }

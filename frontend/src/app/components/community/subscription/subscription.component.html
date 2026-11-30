@@ -1,4 +1,4 @@
-<div class="row gx-3">
+<div class="row gx-3" [class.cm-native]="isNativeApp">
 
   <div class="col-12">
     <app-screen-header
@@ -23,7 +23,7 @@
 
 
   <div class="col-12" *ngIf="programList.length > 0">
-    <div class="card adminuiux-card shadow-sm border-0 mb-3">
+    <div class="card adminuiux-card shadow-sm border-0 mb-3" [class.sub-native-search]="isNativeApp">
       <div class="card-body">
         <div class="input-group">
           <input
@@ -61,12 +61,13 @@
     <button type="button" class="card adminuiux-card shadow-sm overflow-hidden community-list-card subscription-card-button" (click)="openUser(member)">
       <div class="card-body">
         <div class="subscription-user-row">
-          <div class="subscription-user-avatar">
+          <div class="subscription-user-avatar" *ngIf="!isNativeApp">
             <figure class="user-list-avatar-md">
               <img *ngIf="member?.image" [src]="userImagePath + member.image" [alt]="member?.firstname">
               <i *ngIf="!member?.image" class="bi bi-person"></i>
             </figure>
           </div>
+          <span class="sub-native-initials" *ngIf="isNativeApp" aria-hidden="true">{{ (member?.firstname?.charAt(0) || '') + (member?.lastname?.charAt(0) || '') }}</span>
           <div class="subscription-user-content">
             <div class="subscription-user-head">
               <h6 class="mb-0">{{ member?.firstname }} {{ member?.lastname }}</h6>

@@ -10,7 +10,7 @@ import { environment } from 'src/environments/environment';
  *   source   – 'website', or 'app' when the link is made inside the Android app (NF-031 shares)
  */
 export function playStoreLink(
-  medium: 'banner' | 'header' | 'home' | 'card' | 'share',
+  medium: 'banner' | 'header' | 'home' | 'card' | 'share' | 'more',
   path: string,
   source: 'website' | 'app' = 'website'
 ): string {

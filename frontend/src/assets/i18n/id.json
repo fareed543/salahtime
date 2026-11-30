@@ -3,7 +3,8 @@
     "FARZ_TITLE": "Waktu salat fardu hari ini",
     "FARZ_DESCRIPTION": "Waktu salat Subuh, Zuhur, Asar, Magrib dan Isya",
     "OTHER_TITLE": "Waktu ibadah Islam lainnya",
-    "OTHER_DESCRIPTION": "Waktu matahari terbit, Isyraq, Duha, Zawal, Awwabin dan Tahajud"
+    "OTHER_DESCRIPTION": "Waktu matahari terbit, Isyraq, Duha, Zawal, Awwabin dan Tahajud",
+    "NATIVE_TITLE": "Prayer times"
   },
   "APP_TITLE": "Waktu Salat",
   "CURRENT_SALAH": "Salat saat ini",
@@ -108,13 +109,16 @@
     "TOGGLE_PRAYED_FOR": "Toggle mendoakan {{name}}",
     "DOWNLOAD": "Unduh",
     "SHARE": "Bagikan",
-    "RELOAD": "Muat ulang"
+    "RELOAD": "Muat ulang",
+    "BACK": "Back"
   },
   "NAV": {
     "TAGLINE": "Teman salat Anda",
     "SALAH": "Waktu Salat",
     "QIBLA": "Kiblat",
-    "CALENDAR": "Kalender"
+    "CALENDAR": "Kalender",
+    "TIMES": "Waktu",
+    "MORE": "Lainnya"
   },
   "MENU": {
     "SHARE_APP": "Bagikan SalahTime",
@@ -233,7 +237,9 @@
       "HELP_TITLE": "Bantuan",
       "HELP_SUBTITLE": "Baca panduan dan informasi aplikasi",
       "REPORT_ISSUE_TITLE": "Laporkan Masalah",
-      "REPORT_ISSUE_SUBTITLE": "Beri tahu kami masalah atau ide Anda"
+      "REPORT_ISSUE_SUBTITLE": "Beri tahu kami masalah atau ide Anda",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "Gagal menghitung waktu sholat.",
@@ -355,6 +361,11 @@
         "REMINDER_TITLE": "Pengingat Jumu'ah",
         "REMINDER_BODY": "Mempersiapkan diri sejak dini untuk khutbah dan shalat berjamaah, serta menjunjung keberkahan hari Jumat."
       }
+    },
+    "STARTS": "Starts",
+    "ENDS": "Ends",
+    "NATIVE": {
+      "SUMMARY": "{{total}} in total · {{fard}} Fard"
     }
   },
   "HIJRI_MONTHS": {
@@ -457,7 +468,23 @@
     "TEST_NOTIFICATION": "Uji notifikasi",
     "NOTIFICATIONS_OFF": "Matikan notifikasi",
     "PAUSE_DURING_SLEEP": "Jeda saat tidur (Isya hingga Subuh)",
-    "PAUSE_DURING_SLEEP_HELP": "Tanpa pengingat dari Isya hingga Subuh, sesuai waktu salat di lokasi Anda."
+    "PAUSE_DURING_SLEEP_HELP": "Tanpa pengingat dari Isya hingga Subuh, sesuai waktu salat di lokasi Anda.",
+    "NATIVE": {
+      "OF_TARGET": "of {{target}}",
+      "ROUND": "Round {{count}}",
+      "TARGET": "Target {{target}}",
+      "UNDO": "Undo",
+      "TAP_TO_COUNT": "Tap to count",
+      "SHEET_TITLE": "Zikar reminders",
+      "SHEET_SUBTITLE": "A gentle reminder to do zikr through the day.",
+      "EVERY": "Every",
+      "ZIKR_SET": "Zikr set",
+      "NO_NIGHT": "No reminders at night",
+      "TEST": "Test",
+      "TURN_OFF": "Turn off",
+      "DECREASE": "Decrease interval",
+      "INCREASE": "Increase interval"
+    }
   },
   "TASBIH": {
     "TITLE": "Penghitung tasbih",
@@ -590,7 +617,13 @@
     "PAGE_TITLE": "Kalender Ramzan",
     "PAGE_SUBTITLE": "Waktu Sehri dan Buka Puasa harian untuk {{location}}.",
     "MONTHLY_TITLE": "Sehri dan Buka Puasa Bulanan",
-    "MONTHLY_SUBTITLE": "Waktu ditampilkan untuk {{location}}."
+    "MONTHLY_SUBTITLE": "Waktu ditampilkan untuk {{location}}.",
+    "NATIVE": {
+      "TITLE": "Sehri & Iftar",
+      "CHANGE": "Change in Times",
+      "SEHRI_ENDS_TODAY": "Sehri ends today",
+      "IFTAR_TODAY": "Iftar today"
+    }
   },
   "NOTIFICATION_CHANNEL": {
     "NAME": "Pemberitahuan Salah",
@@ -655,7 +688,26 @@
     "TEST_NOTIFICATION_PERMISSION": "Izin pemberitahuan diperlukan untuk menjalankan tes.",
     "TEST_NOTIFICATION_ERROR": "Tidak dapat menjadwalkan pemberitahuan ujian.",
     "TEST_IN_10S": "Uji dalam 10 detik",
-    "TEST_IN_10S_SET": "Azan akan berbunyi dalam 10 detik. Kunci ponsel sekarang (layar mati)."
+    "TEST_IN_10S_SET": "Azan akan berbunyi dalam 10 detik. Kunci ponsel sekarang (layar mati).",
+    "NATIVE": {
+      "GROUP_PRAYER": "Prayer times",
+      "GROUP_AZAN": "Azan & reminders",
+      "GROUP_APP": "App",
+      "ADJUST_TIMES": "Adjust times",
+      "PRAYER_REMINDERS": "Prayer reminders",
+      "LOCK_SCREEN_ALARM": "Alarm on lock screen",
+      "ALLOWED": "Allowed",
+      "ALLOW": "Allow",
+      "TEST_NOW": "Test now",
+      "LANGUAGE": "Language",
+      "SCHEDULED_REMINDERS": "Scheduled reminders",
+      "RESET_TO_DEFAULTS": "Reset to defaults",
+      "METHOD_SHEET_TITLE": "Calculation method",
+      "ANGLES": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "ANGLES_MINUTES": "Fajr {{fajr}}° · Isha {{minutes}} min",
+      "HOUR_12": "12 h",
+      "HOUR_24": "24 h"
+    }
   },
   "CALENDAR_PAGE": {
     "TITLE": "Kalender",
@@ -693,7 +745,8 @@
       "THU": "Kam",
       "FRI": "Jum",
       "SAT": "Sab"
-    }
+    },
+    "SELECTED": "Selected"
   },
   "AREA_PAGE": {
     "TITLE": "Daerah",
@@ -852,6 +905,10 @@
       "BOTH": "Ikhwan dan akhwat",
       "M": "Hanya ikhwan",
       "F": "Hanya akhwat"
+    },
+    "NATIVE": {
+      "ACTIVE": "Active",
+      "MINE": "My programs"
     }
   },
   "MASJID_PAGE": {
@@ -1033,6 +1090,10 @@
       "CARD": "Tabel",
       "ACCENT": "Sorotan",
       "RESET": "Pakai warna bawaan"
+    },
+    "NATIVE": {
+      "NEAR_ME": "Near me",
+      "FAVOURITES": "Favourites"
     }
   },
   "LOCATION_DIALOG": {
@@ -1052,7 +1113,11 @@
     "OR": "Atau",
     "SEARCH_MANUALLY": "Cari Secara Manual",
     "FIND_CITY_OR_ADDRESS": "Temukan kota atau alamat mana pun",
-    "SEARCH_LOCATION": "Cari Lokasi"
+    "SEARCH_LOCATION": "Cari Lokasi",
+    "CHANGE_CITY": "Change city",
+    "NOW": "Now",
+    "USE_CURRENT_LOCATION_GPS": "Use current location (GPS)",
+    "SEARCH_CITY_OR_ADDRESS": "Search city or address"
   },
   "DUA_PAGE": {
     "TITLE": "Doa-doa",
@@ -1111,7 +1176,10 @@
       "tahajjud": "Tahajud",
       "exams": "Ujian",
       "ramadan": "Ramadhan"
-    }
+    },
+    "ACTION_COMPLETED": "Completed",
+    "ACTION_FAVOURITE": "Favourite",
+    "CHAPTER_ONE": "1 Chapter"
   },
   "ONBOARDING": {
     "LANGUAGE_TITLE": "Pilih bahasa Anda",
@@ -1138,7 +1206,30 @@
     "PERM_ALLOW": "Izinkan",
     "PERM_ALLOWED": "Diizinkan",
     "ALLOW_ALL": "Izinkan semua",
-    "CONTINUE": "Lanjutkan"
+    "CONTINUE": "Lanjutkan",
+    "STEP_OF": "Step {{step}} of {{total}}",
+    "GREETING": "Assalamu Alaikum",
+    "YOUR_LANGUAGE": "Your language",
+    "TAKEN_FROM_PHONE": "Taken from your phone",
+    "CONTINUE_IN": "Continue in {{language}}",
+    "CHOOSE_ANOTHER_LANGUAGE": "Choose another language",
+    "BACK_TO_LANGUAGE": "Back to your language",
+    "WHERE_ARE_YOU": "Where are you?",
+    "PRAYER_TIMES_DEPEND": "Prayer times depend on your city.",
+    "LOCATION_OFF_HINT": "Location is off. Allow it, or search your city.",
+    "ASR_MADHAB": "Asr (madhab)",
+    "TIMES_RIGHT": "These times are right",
+    "CHANGE_CITY": "Change city",
+    "CHANGE": "Change",
+    "GET_AZAN_REMINDERS": "Get azan reminders?",
+    "REMIND_BODY": "We'll remind you at each prayer time. Your phone will ask once — tap Allow.",
+    "YES_REMIND_ME": "Yes, remind me",
+    "EXACT_TITLE": "Azan exactly on time",
+    "EXACT_BODY": "Your phone needs one switch. On the next screen, turn on SalahTime, then press Back.",
+    "OPEN_SWITCH": "Open the switch",
+    "SKIP_EXACT": "Skip (azan may be late)",
+    "SEARCH_TITLE": "Search location",
+    "SEARCH_NO_RESULTS": "No more results · try another spelling"
   },
   "SHORTS": {
     "TITLE": "Shorts",
@@ -1442,6 +1533,14 @@
         "RESTORED": "Versi sebelumnya dipulihkan",
         "MILESTONE": "Tonggak jumlah tayangan tercapai"
       }
+    },
+    "NATIVE": {
+      "PUBLISHED": "Published",
+      "TOTAL_VIEWS": "Total views",
+      "YOUR_AUTHOR_PAGE": "Your author page",
+      "ARTICLES": "Articles",
+      "VIEWS": "Views",
+      "ARTICLE": "Article"
     }
   },
   "GENDER": {
@@ -1609,7 +1708,10 @@
     "EMPTY": "Belum ada pengumuman.",
     "LOAD_ERROR": "Pengumuman tidak dapat dimuat. Periksa koneksi dan coba lagi.",
     "OFF_PROMPT": "Notifikasi nonaktif. Aktifkan agar pengumuman baru langsung sampai.",
-    "OFF_DENIED": "Notifikasi SalahTime diblokir. Izinkan di Setelan > Aplikasi > SalahTime > Notifikasi."
+    "OFF_DENIED": "Notifikasi SalahTime diblokir. Izinkan di Setelan > Aplikasi > SalahTime > Notifikasi.",
+    "TODAY": "Today",
+    "THIS_WEEK": "This week",
+    "EARLIER": "Earlier"
   },
   "APP_BANNER": {
     "LABEL": "Dapatkan aplikasi SalahTime",
@@ -1771,5 +1873,14 @@
     "MESSAGE": "Assalamu'alaikum! Saya pakai SalahTime untuk jadwal salat akurat, alarm azan, arah kiblat, dan jadwal Ramadan. Coba gratis:",
     "COPIED": "Undangan disalin. Tempel di obrolan mana pun.",
     "FAILED": "Tidak dapat membagikan sekarang."
+  },
+  "MORE": {
+    "GUEST_TITLE": "Assalamu Alaikum",
+    "GUEST_SUB": "Masuk untuk bergabung dengan masjid dan program Anda",
+    "WORSHIP": "Ibadah",
+    "COMMUNITY": "Komunitas",
+    "SETTINGS_REMINDERS": "Pengaturan & pengingat",
+    "RATE": "Nilai",
+    "VERSION": "Versi {{version}} · © {{year}} SalahTime"
   }
 }

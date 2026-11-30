@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, OnDestroy } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -9,9 +10,11 @@ import { AUTH_LIMITS, matchFieldValidator, newPasswordValidators } from '../auth
 @Component({
   selector: 'app-reset-password',
   templateUrl: './reset-password.component.html',
-  styleUrls: ['./reset-password.component.scss']
+  styleUrls: ['./reset-password.component.scss', '../auth-native.scss']
 })
 export class ResetPasswordComponent implements OnDestroy {
+  /** CR-032: the Android app shows the prototype wording on the auth screens. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   readonly limits = AUTH_LIMITS;
   showPassword = false;
   showConfirmPassword = false;

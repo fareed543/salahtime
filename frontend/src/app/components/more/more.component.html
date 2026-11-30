@@ -1,0 +1,95 @@
+<div class="more-page">
+  <h1 class="visually-hidden">{{ 'NAV.MORE' | translate }}</h1>
+
+  <section class="more-card more-profile">
+    <ng-container *ngIf="isLoggedIn; else guestProfile">
+      <button type="button" class="more-profile-btn" (click)="open('/profile')" [attr.aria-label]="'MENU.OPEN_PROFILE' | translate">
+        <span class="more-avatar">{{ userInitial }}</span>
+        <span class="more-profile-copy">
+          <b>{{ userName || ('COMMON.USER' | translate) }}</b>
+        </span>
+        <i class="bi bi-chevron-right more-chev" aria-hidden="true"></i>
+      </button>
+    </ng-container>
+    <ng-template #guestProfile>
+      <span class="more-avatar more-avatar-guest" aria-hidden="true"><i class="bi bi-person"></i></span>
+      <span class="more-profile-copy">
+        <b>{{ 'MORE.GUEST_TITLE' | translate }}</b>
+        <small>{{ 'MORE.GUEST_SUB' | translate }}</small>
+      </span>
+      <button type="button" class="btn btn-theme btn-sm more-login" (click)="open('/login')">{{ 'MENU.LOGIN' | translate }}</button>
+    </ng-template>
+  </section>
+
+  <h2 class="more-section">{{ 'MORE.WORSHIP' | translate }}</h2>
+  <div class="more-tiles more-tiles-4">
+    <button type="button" class="more-tile" (click)="open('/salah-calendar')">
+      <span class="more-tile-ic more-c1"><i class="bi bi-calendar2-week"></i></span>{{ 'MENU.CALENDAR' | translate }}
+    </button>
+    <button type="button" class="more-tile" (click)="open('/sehri-iftar')">
+      <span class="more-tile-ic more-c3"><i class="bi bi-moon-stars"></i></span>{{ 'DASHBOARD.QUICK_ACTIONS.SAHRI_IFTAR' | translate }}
+    </button>
+    <button type="button" class="more-tile" (click)="open('/duas')">
+      <span class="more-tile-ic more-c2"><i class="bi bi-journal-richtext"></i></span>{{ 'MENU.DUAS' | translate }}
+    </button>
+    <button type="button" class="more-tile" (click)="open('/shorts')">
+      <span class="more-tile-ic more-c5"><i class="bi bi-collection-play"></i></span>{{ 'MENU.SHORTS' | translate }}
+    </button>
+  </div>
+
+  <h2 class="more-section">{{ 'MORE.COMMUNITY' | translate }}</h2>
+  <div class="more-tiles more-tiles-3">
+    <button type="button" class="more-tile" (click)="openProtected('/masjid')">
+      <span class="more-tile-ic more-c4"><i class="bi bi-building"></i></span>{{ 'MENU.MASJID' | translate }}
+      <small *ngIf="!isLoggedIn" class="more-lock"><i class="bi bi-lock-fill"></i> {{ 'MENU.LOGIN' | translate }}</small>
+    </button>
+    <button type="button" class="more-tile" (click)="openProtected('/programs')">
+      <span class="more-tile-ic more-c3"><i class="bi bi-calendar-event"></i></span>{{ 'MENU.PROGRAMS' | translate }}
+      <small *ngIf="!isLoggedIn" class="more-lock"><i class="bi bi-lock-fill"></i> {{ 'MENU.LOGIN' | translate }}</small>
+    </button>
+    <button type="button" class="more-tile" (click)="open('/blog')">
+      <span class="more-tile-ic more-c2"><i class="bi bi-journal-text"></i></span>{{ 'MENU.BLOG' | translate }}
+    </button>
+  </div>
+
+  <div class="more-card more-rows">
+    <button type="button" class="more-row" (click)="open('/settings')">
+      <i class="bi bi-gear more-row-ic" aria-hidden="true"></i>
+      <span class="more-row-label">{{ 'MORE.SETTINGS_REMINDERS' | translate }}</span>
+      <i class="bi bi-chevron-right more-chev" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="more-row" (click)="open('/notifications')">
+      <i class="bi bi-bell more-row-ic" aria-hidden="true"></i>
+      <span class="more-row-label">{{ 'MENU.NOTIFICATIONS' | translate }}</span>
+      <i class="bi bi-chevron-right more-chev" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="more-row" (click)="open('/report-issue')">
+      <i class="bi bi-flag more-row-ic" aria-hidden="true"></i>
+      <span class="more-row-label">{{ 'MENU.REPORT_ISSUE' | translate }}</span>
+      <i class="bi bi-chevron-right more-chev" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="more-row" (click)="open('/about')">
+      <i class="bi bi-info-circle more-row-ic" aria-hidden="true"></i>
+      <span class="more-row-label">{{ 'MENU.ABOUT' | translate }}</span>
+      <i class="bi bi-chevron-right more-chev" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="more-row more-row-out" *ngIf="isLoggedIn" (click)="logout()">
+      <i class="bi bi-box-arrow-right more-row-ic" aria-hidden="true"></i>
+      <span class="more-row-label">{{ 'MENU.LOGOUT' | translate }}</span>
+    </button>
+  </div>
+
+  <div class="more-card more-links">
+    <button type="button" class="more-link" (click)="rate()">
+      <i class="bi bi-star-fill more-star" aria-hidden="true"></i>{{ 'MORE.RATE' | translate }}
+    </button>
+    <button type="button" class="more-link" (click)="share()">
+      <i class="bi bi-share" aria-hidden="true"></i>{{ 'MENU.SHARE_APP' | translate }}
+    </button>
+    <button type="button" class="more-link" (click)="open('/privacy-policy')">
+      <i class="bi bi-shield-check" aria-hidden="true"></i>{{ 'MENU.PRIVACY_POLICY' | translate }}
+    </button>
+  </div>
+
+  <p class="more-foot">{{ 'MORE.VERSION' | translate:{ version: appVersion, year: year } }}</p>
+</div>

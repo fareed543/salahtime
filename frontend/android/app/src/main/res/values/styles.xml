@@ -31,6 +31,8 @@
 
     <!-- The splash goes on the window only. android:background would apply to every view and popup. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <!-- CR-032: the app theme the activity switches to after the splash (AppCompat). -->
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
         <item name="android:windowBackground">@drawable/splash</item>
     </style>
 </resources>

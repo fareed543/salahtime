@@ -8,9 +8,11 @@ import { NotifyService } from 'src/app/services/notify.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  styleUrls: ['./login.component.scss', '../auth-native.scss']
 })
 export class LoginComponent {
+  /** CR-032: the Android app shows the prototype sign-in layout. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   showPassword = false;
   submitting = false;
   errorMessage = '';

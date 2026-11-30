@@ -37,8 +37,8 @@
   <div class="card adminuiux-card bg-theme-1-subtle mb-3">
     <div class="card-body pb-0 web-salah-timing-grid">
       <div class="web-salah-section-heading web-salah-section-heading--farz">
-        <span>Farz prayer times today</span>
-        <small>Fajr, Dhuhr, Asr, Maghrib and Isha namaz timings</small>
+        <span>{{ isNativeApp ? 'Farz prayers' : 'Farz prayer times today' }}</span>
+        <small *ngIf="!isNativeApp">Fajr, Dhuhr, Asr, Maghrib and Isha namaz timings</small>
       </div>
 
       <div class="web-salah-card-group">
@@ -48,8 +48,8 @@
       </div>
 
       <div class="web-salah-section-heading web-salah-section-heading--other" *ngIf="otherPrayerCards.length">
-        <span>Other Islamic timings</span>
-        <small>Sunrise, Ishraq, Chasht, Zawal, Awabin and Tahajjud windows</small>
+        <span>{{ isNativeApp ? 'Other timings' : 'Other Islamic timings' }}</span>
+        <small *ngIf="!isNativeApp">Sunrise, Ishraq, Chasht, Zawal, Awabin and Tahajjud windows</small>
       </div>
 
       <div class="web-salah-card-group" *ngIf="otherPrayerCards.length">
@@ -98,7 +98,14 @@
   </div>
 </ng-template>
 
-<section class="card adminuiux-card shadow-sm border-0 web-prayer-table-card mb-3" *ngIf="!loading && prayerTableRows.length">
+<!-- CR-032 app: the month table is one row that opens the calendar (prototype s-times). -->
+<a *ngIf="isNativeApp && !loading && !errorMessage" class="times-month-link card mb-3" routerLink="/salah-calendar">
+  <i class="bi bi-table" aria-hidden="true"></i>
+  <span><b>Month timetable</b><small>View · Print</small></span>
+  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+</a>
+
+<section class="card adminuiux-card shadow-sm border-0 web-prayer-table-card mb-3" *ngIf="!isNativeApp && !loading && prayerTableRows.length">
   <div class="card-body">
 
     <div class="web-prayer-table-header">

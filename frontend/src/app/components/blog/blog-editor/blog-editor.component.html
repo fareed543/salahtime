@@ -1,11 +1,11 @@
 <app-screen-header
   [title]="(articleId ? 'BLOG.EDITOR.EDIT_TITLE' : 'BLOG.EDITOR.NEW_TITLE') | translate"
-  [subtitle]="'BLOG.EDITOR.SUBTITLE' | translate"
+  [subtitle]="isNativeApp ? '' : ('BLOG.EDITOR.SUBTITLE' | translate)"
   [showBack]="true"
   [backFallback]="articleId ? ['/blog/my-articles', articleId] : '/blog'">
 </app-screen-header>
 
-<section class="blog-page">
+<section class="blog-page" [class.blog-native]="isNativeApp">
   <app-loading-spinner *ngIf="loading" [label]="'BLOG.LOADING' | translate"></app-loading-spinner>
 
   <div class="alert alert-warning" *ngIf="hasProposal" role="status">

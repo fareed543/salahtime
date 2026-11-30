@@ -1,11 +1,11 @@
 <app-screen-header
-  [title]="article?.title || ('BLOG.LIST_TITLE' | translate)"
-  [subtitle]="article?.categoryLabel || ''"
+  [title]="isNativeApp ? ('BLOG.NATIVE.ARTICLE' | translate) : (article?.title || ('BLOG.LIST_TITLE' | translate))"
+  [subtitle]="isNativeApp ? '' : (article?.categoryLabel || '')"
   [showBack]="true"
   backFallback="/blog">
 </app-screen-header>
 
-<section class="blog-page">
+<section class="blog-page" [class.blog-native]="isNativeApp">
   <app-loading-spinner *ngIf="loading" [label]="'BLOG.LOADING' | translate"></app-loading-spinner>
 
   <div *ngIf="failed" class="blog-state" role="alert">
@@ -20,6 +20,10 @@
   </div>
 
   <article class="blog-article" *ngIf="!loading && article" [attr.lang]="article.language || null">
+    <!-- App: category badge and title in the body (prototype s-blog-article). -->
+    <span *ngIf="isNativeApp && article.categoryLabel" class="blog-native-badge">{{ article.categoryLabel }}</span>
+    <h1 *ngIf="isNativeApp" class="blog-native-title">{{ article.title }}</h1>
+
     <p class="blog-meta">
       <a *ngIf="article.author.path" [routerLink]="article.author.path">{{ 'BLOG.BY' | translate:{ name: article.author.name } }}</a>
       <span aria-hidden="true">·</span>

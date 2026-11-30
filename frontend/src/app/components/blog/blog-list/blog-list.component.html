@@ -1,24 +1,26 @@
 <app-screen-header
   [title]="'BLOG.LIST_TITLE' | translate"
-  [subtitle]="'BLOG.LIST_SUBTITLE' | translate"
+  [subtitle]="isNativeApp ? '' : ('BLOG.LIST_SUBTITLE' | translate)"
   [showBack]="true"
   backFallback="/">
 </app-screen-header>
 
-<section class="blog-page">
+<section class="blog-page" [class.blog-native]="isNativeApp">
   <!-- SEO text is for the website; the app goes straight to the articles. -->
   <p class="blog-intro" *ngIf="!isNativeApp">{{ intro }}</p>
 
-  <div class="blog-actions">
+  <!-- Website: Write and My articles buttons. App: floating Write button and My articles link (prototype s-blog). -->
+  <div class="blog-actions" *ngIf="!isNativeApp">
     <a class="btn btn-success" routerLink="/blog/write"><i class="bi bi-pencil-square" aria-hidden="true"></i> {{ 'BLOG.WRITE' | translate }}</a>
     <a class="btn btn-outline-success" *ngIf="loggedIn" routerLink="/blog/my-articles">{{ 'BLOG.MY_ARTICLES' | translate }}</a>
   </div>
 
   <form class="blog-search" role="search" (ngSubmit)="submitSearch()">
     <label class="visually-hidden" for="blog-search">{{ 'BLOG.SEARCH' | translate }}</label>
+    <i *ngIf="isNativeApp" class="bi bi-search blog-search-icon" aria-hidden="true"></i>
     <input id="blog-search" class="form-control" type="search" name="search" [(ngModel)]="search"
       [placeholder]="'BLOG.SEARCH' | translate" maxlength="100">
-    <button class="btn btn-outline-success" type="submit">{{ 'BLOG.SEARCH_BUTTON' | translate }}</button>
+    <button *ngIf="!isNativeApp" class="btn btn-outline-success" type="submit">{{ 'BLOG.SEARCH_BUTTON' | translate }}</button>
   </form>
 
   <nav class="blog-filters" *ngIf="categories.length" [attr.aria-label]="'BLOG.CATEGORIES_LABEL' | translate">
@@ -48,9 +50,18 @@
     </nav>
   </ng-container>
 
-  <aside class="blog-cta">
+  <a *ngIf="isNativeApp && loggedIn" class="blog-mine-link" routerLink="/blog/my-articles">
+    <i class="bi bi-person" aria-hidden="true"></i>{{ 'BLOG.MY_ARTICLES' | translate }}
+    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+  </a>
+
+  <aside class="blog-cta" *ngIf="!isNativeApp">
     <h2>{{ 'BLOG.CTA_TITLE' | translate }}</h2>
     <p>{{ 'BLOG.CTA_TEXT' | translate }}</p>
     <a class="btn btn-success" routerLink="/blog/write">{{ 'BLOG.WRITE' | translate }}</a>
   </aside>
 </section>
+
+<a *ngIf="isNativeApp" class="blog-fab" routerLink="/blog/write" [attr.aria-label]="'BLOG.WRITE' | translate">
+  <i class="bi bi-pencil" aria-hidden="true"></i>
+</a>

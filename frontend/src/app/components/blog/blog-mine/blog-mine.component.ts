@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { BlogApiService, BlogMine, BlogMyRow } from 'src/app/services/blog-api.service';
 
@@ -5,9 +6,12 @@ import { BlogApiService, BlogMine, BlogMyRow } from 'src/app/services/blog-api.s
 @Component({
   selector: 'app-blog-mine',
   templateUrl: './blog-mine.component.html',
+  styleUrls: ['../blog-native.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlogMineComponent implements OnInit {
+  /** CR-032: the Android app shows the prototype layout for this page. */
+  readonly isNativeApp = Capacitor.isNativePlatform();
   data: BlogMine | null = null;
   loading = true;
   failed = false;
