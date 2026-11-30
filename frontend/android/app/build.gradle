@@ -31,6 +31,19 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Play: upload native debug symbols so crashes in native code can be read (zip under outputs/native-debug-symbols).
+            ndk {
+                debugSymbolLevel 'FULL'
+            }
+        }
+    }
+}
+
+// The Android app must not ship website-only files (sitemaps, the stray website script).
+android.applicationVariants.all { variant ->
+    variant.mergeAssetsProvider.configure {
+        doLast {
+            delete fileTree(dir: outputDir, include: ['**/sitemap*.xml', '**/assets/js/app.js'])
         }
     }
 }
