@@ -221,7 +221,9 @@
       "HELP_TITLE": "Sahayam",
       "HELP_SUBTITLE": "App margadarshakam mariyu samachaaram chadavandi",
       "REPORT_ISSUE_TITLE": "Samasyanu nivedinchandi",
-      "REPORT_ISSUE_SUBTITLE": "Samasya leda suchananu maaku teliyajeyandi"
+      "REPORT_ISSUE_SUBTITLE": "Samasya leda suchananu maaku teliyajeyandi",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "Namaz samayaalanu lekkinchalekapoyaam.",

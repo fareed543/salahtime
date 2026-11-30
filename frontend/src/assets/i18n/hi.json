@@ -221,7 +221,9 @@
       "HELP_TITLE": "मदद",
       "HELP_SUBTITLE": "ऐप मार्गदर्शन और जानकारी पढ़ें",
       "REPORT_ISSUE_TITLE": "समस्या बताएं",
-      "REPORT_ISSUE_SUBTITLE": "कोई समस्या या सुझाव हमें बताएं"
+      "REPORT_ISSUE_SUBTITLE": "कोई समस्या या सुझाव हमें बताएं",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "नमाज़ के समय की गणना विफल रही।",

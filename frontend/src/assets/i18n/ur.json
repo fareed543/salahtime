@@ -221,7 +221,9 @@
       "HELP_TITLE": "مدد",
       "HELP_SUBTITLE": "ایپ کی رہنمائی اور معلومات پڑھیں",
       "REPORT_ISSUE_TITLE": "مسئلہ رپورٹ کریں",
-      "REPORT_ISSUE_SUBTITLE": "کسی مسئلے یا تجویز کے بارے میں ہمیں بتائیں"
+      "REPORT_ISSUE_SUBTITLE": "کسی مسئلے یا تجویز کے بارے میں ہمیں بتائیں",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "نماز کے اوقات کا حساب نہیں ہو سکا۔",

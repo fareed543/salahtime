@@ -14,6 +14,7 @@ import { LocationService } from 'src/app/services/location.service';
 import { AppTranslateService } from 'src/app/services/translate.service';
 import { DialogService } from 'src/app/services/dialog.service';
 import { MatDialog } from '@angular/material/dialog';
+import { ShareAppService } from 'src/app/services/share-app.service';
 import { SettingsDialogComponent, SETTINGS_DIALOG_CONFIG } from 'src/app/shared/dialogs/settings-dialog/settings-dialog.component';
 import { AzanReminderDialogComponent } from 'src/app/shared/azan-reminder-dialog/azan-reminder-dialog.component';
 import { locationNow, locationOffsetHours } from '../../utils/location-timezone';
@@ -82,6 +83,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
       subtitleKey: 'DASHBOARD.SETTINGS_LINKS.REPORT_ISSUE_SUBTITLE',
       icon: 'bi-flag',
       route: '/report-issue'
+    },
+    {
+      titleKey: 'DASHBOARD.SETTINGS_LINKS.SHARE_TITLE',
+      subtitleKey: 'DASHBOARD.SETTINGS_LINKS.SHARE_SUBTITLE',
+      icon: 'bi-share',
+      route: 'share'
     }
   ] as const;
 
@@ -119,6 +126,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly hijriCalendarService: HijriCalendarService,
+    private readonly shareAppService: ShareAppService,
     private waqtService: WaqtService,
     private ngZone: NgZone,
     private settingsService: SettingsService,
@@ -690,6 +698,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   openRoute(route: string): void {
     void this.router.navigate([route]);
+  }
+
+  /** Settings & More: the share row opens the system share sheet; other rows navigate. */
+  openSettingsLink(route: string): void {
+    if (route === 'share') {
+      void this.shareAppService.share('home');
+      return;
+    }
+    this.openRoute(route);
   }
 
   openSettingsDialog(): void {

@@ -221,7 +221,9 @@
       "HELP_TITLE": "Bantuan",
       "HELP_SUBTITLE": "Baca panduan dan informasi aplikasi",
       "REPORT_ISSUE_TITLE": "Laporkan Masalah",
-      "REPORT_ISSUE_SUBTITLE": "Beri tahu kami masalah atau ide Anda"
+      "REPORT_ISSUE_SUBTITLE": "Beri tahu kami masalah atau ide Anda",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "Gagal menghitung waktu sholat.",

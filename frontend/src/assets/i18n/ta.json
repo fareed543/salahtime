@@ -221,7 +221,9 @@
       "HELP_TITLE": "உதவி",
       "HELP_SUBTITLE": "பயன்பாட்டு வழிகாட்டி மற்றும் தகவலைப் படிக்க",
       "REPORT_ISSUE_TITLE": "சிக்கலைப் புகாரளி",
-      "REPORT_ISSUE_SUBTITLE": "சிக்கல் அல்லது யோசனையை எங்களிடம் சொல்லுங்கள்"
+      "REPORT_ISSUE_SUBTITLE": "சிக்கல் அல்லது யோசனையை எங்களிடம் சொல்லுங்கள்",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "தொழுகை நேரங்களை கணக்கிட முடியவில்லை.",

@@ -259,7 +259,7 @@
       *ngFor="let item of settingsLinks"
       type="button"
       class="dashboard-settings-item"
-      (click)="openRoute(item.route)"
+      (click)="openSettingsLink(item.route)"
     >
       <span class="dashboard-settings-copy">
         <span class="dashboard-settings-title">{{ item.titleKey | translate }}</span>

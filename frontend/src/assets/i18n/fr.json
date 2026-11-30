@@ -221,7 +221,9 @@
       "HELP_TITLE": "Aide",
       "HELP_SUBTITLE": "Lire les conseils et informations sur l'application",
       "REPORT_ISSUE_TITLE": "Signaler un problème",
-      "REPORT_ISSUE_SUBTITLE": "Faites-nous part d’un problème ou d’une idée"
+      "REPORT_ISSUE_SUBTITLE": "Faites-nous part d’un problème ou d’une idée",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "Échec du calcul des heures de prière.",

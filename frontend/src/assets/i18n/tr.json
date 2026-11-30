@@ -221,7 +221,9 @@
       "HELP_TITLE": "Yardım",
       "HELP_SUBTITLE": "Uygulama kılavuzunu ve bilgilerini okuyun",
       "REPORT_ISSUE_TITLE": "Sorun Bildir",
-      "REPORT_ISSUE_SUBTITLE": "Bir sorunu veya öneriyi bize iletin"
+      "REPORT_ISSUE_SUBTITLE": "Bir sorunu veya öneriyi bize iletin",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "Namaz vakitleri hesaplanamadı.",

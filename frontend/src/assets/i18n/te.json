@@ -221,7 +221,9 @@
       "HELP_TITLE": "సహాయం",
       "HELP_SUBTITLE": "యాప్ మార్గదర్శకం మరియు సమాచారం చదవండి",
       "REPORT_ISSUE_TITLE": "సమస్యను నివేదించండి",
-      "REPORT_ISSUE_SUBTITLE": "సమస్య లేదా సూచనను మాకు తెలియజేయండి"
+      "REPORT_ISSUE_SUBTITLE": "సమస్య లేదా సూచనను మాకు తెలియజేయండి",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "నమాజ్ సమయాలను లెక్కించలేకపోయాం.",

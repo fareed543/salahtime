@@ -221,7 +221,9 @@
       "HELP_TITLE": "مساعدة",
       "HELP_SUBTITLE": "اقرأ إرشادات ومعلومات التطبيق",
       "REPORT_ISSUE_TITLE": "الإبلاغ عن مشكلة",
-      "REPORT_ISSUE_SUBTITLE": "أخبرنا عن مشكلة أو اقتراح"
+      "REPORT_ISSUE_SUBTITLE": "أخبرنا عن مشكلة أو اقتراح",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "فشل في حساب أوقات الصلاة.",

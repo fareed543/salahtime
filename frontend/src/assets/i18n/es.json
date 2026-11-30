@@ -221,7 +221,9 @@
       "HELP_TITLE": "Ayuda",
       "HELP_SUBTITLE": "Leer orientación e información sobre la aplicación",
       "REPORT_ISSUE_TITLE": "Informar de un problema",
-      "REPORT_ISSUE_SUBTITLE": "Cuéntanos un problema o una idea"
+      "REPORT_ISSUE_SUBTITLE": "Cuéntanos un problema o una idea",
+      "SHARE_TITLE": "Share with friends",
+      "SHARE_SUBTITLE": "Invite family and friends to SalahTime"
     },
     "ERRORS": {
       "FAILED_TO_CALCULATE": "No se pudieron calcular los tiempos de oración.",
