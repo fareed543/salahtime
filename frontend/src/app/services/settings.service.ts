@@ -7,6 +7,8 @@ import { countryDefaults, countryKey } from "../config/country-defaults";
 export class SettingsService {
 
   private readonly STORAGE_KEY = 'salahSettings';
+  /** 2 = Dhuhr starts at the calculated time (no extra +5 minutes, offset 0 by default). */
+  private readonly SETTINGS_VERSION = 2;
   private settingsSubject = new BehaviorSubject<SalahSettings | null>(null);
   settings$ = this.settingsSubject.asObservable();
 
@@ -87,12 +89,24 @@ export class SettingsService {
       hijriOffset: settings.hijriOffset ?? 0,
       sahriOffset: settings.sahriOffset ?? 0,
       fajrOffset: settings.fajrOffset ?? 0,
-      dhuhrOffset: settings.dhuhrOffset ?? 0,
+      dhuhrOffset: this.migrateDhuhrOffset(settings),
+      settingsVersion: this.SETTINGS_VERSION,
       asrOffset: settings.asrOffset ?? 0,
       iftarOffset: settings.iftarOffset ?? 0,
       maghribOffset: settings.maghribOffset ?? 0,
       ishaOffset: settings.ishaOffset ?? 0
     };
+  }
+
+  /**
+   * Settings saved before version 2 carried the old default offset of 5 (on top of a hard-coded +5),
+   * which made Dhuhr about 10 minutes late. Move that value to 0 once; a visitor who chose another
+   * value keeps it.
+   */
+  private migrateDhuhrOffset(settings: Partial<SalahSettings>): number {
+    const stored = settings.dhuhrOffset ?? 0;
+    const beforeVersion2 = (settings.settingsVersion ?? 1) < this.SETTINGS_VERSION;
+    return beforeVersion2 && stored === 5 ? 0 : stored;
   }
 
   private normalizeLocationSelection(settings: Partial<SalahSettings>): SalahSettings['location'] {

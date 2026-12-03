@@ -95,3 +95,23 @@ describe('WaqtService high latitudes', () => {
     });
   });
 });
+
+describe('WaqtService Dhuhr and Zawal (SEO item 1)', () => {
+  const service = new WaqtService();
+  const at = (date: Date, dhuhrOffset = 0) =>
+    service.getTimes(date, 26.4499, 74.6399, 5.5, 'karachi', 'Hanafi', { dhuhrOffset });
+
+  it('starts Dhuhr exactly where Zawal ends, with no extra minutes at offset 0', () => {
+    for (const date of [new Date(2026, 11, 3), new Date(2026, 5, 21)]) {
+      const times = at(date);
+      expect(times.zawal.end.getTime()).toBe(times.dhuhr.start.getTime());
+      expect(times.zawal.start.getTime()).toBeLessThan(times.zawal.end.getTime());
+    }
+  });
+
+  it('adds the visitor Dhuhr offset on top of that', () => {
+    const date = new Date(2026, 11, 3);
+    const times = at(date, 3);
+    expect(times.dhuhr.start.getTime()).toBe(times.zawal.end.getTime() + 3 * 60000);
+  });
+});

@@ -296,6 +296,17 @@ const buildLocalRamadan = (lang, city) => {
 const prayerLinksSection = city =>
   `<section><h2>Each prayer time today</h2>${linkList(seo.prayerPageLinks(city).map(item => link(item.link, item.name)))}</section>`;
 
+// Item 2: today's times in the body (crawlers and non-JS readers see them; the meta description alone is not enough).
+const cityTodaySection = city => {
+  const rows = seo.cityTodayRows(timesFor(city));
+  const dateText = cityToday(city).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  return `<section><h2>Prayer times today in ${escapeHtml(city.city)}</h2>`
+    + `<p>${escapeHtml(dateText)} · ${escapeHtml(seo.cityMethodNote(city))}</p>`
+    + `<table class="table table-sm"><thead><tr><th>Prayer</th><th>Starts</th><th>Ends</th></tr></thead><tbody>`
+    + rows.map(row => `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.start)}</td><td>${escapeHtml(row.end)}</td></tr>`).join('')
+    + `</tbody></table></section>`;
+};
+
 const buildCity = city => {
   const meta = seo.cityPageMeta(city, farzText(timesFor(city)));
   const countrySlug = seo.citySlug(city.country ?? '');
@@ -306,6 +317,7 @@ const buildCity = city => {
     langSwitch(city, 'city', 'en'),
     `<h1>${escapeHtml(translate(en.SALAHTIME.SEO_TITLE_CITY, { city: city.city, country: city.country }))}</h1>`,
     `<p>${escapeHtml(translate(en.SALAHTIME.SEO_DESC_CITY, { city: city.city, country: city.country }))}</p>`,
+    cityTodaySection(city),
     cityContentSection(city),
     prayerLinksSection(city),
     // NF-009 / NF-010: the city's monthly timetables and Ramadan timetable (same links as the app).

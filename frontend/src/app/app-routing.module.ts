@@ -74,8 +74,8 @@ const routes: Routes = [
         loadChildren: () => import('./components/salahtime/salahtime.module').then(m => m.SalahtimeModule),
         data: {
           seo: {
-            title: 'Prayer Times Today, Namaz Timing & Azan Time in India | SalahTime',
-            description: 'Find prayer times today, namaz timing and azan time across Indian cities including Fajr, Dhuhr, Asr, Maghrib, Isha, Ishraq, Chasht and Zawal.',
+            title: 'Prayer Times Today: Namaz and Azan Timings | SalahTime',
+            description: 'Today\'s Fajr, Dhuhr, Asr, Maghrib and Isha prayer times in India, plus Ishraq, Chasht, Zawal and Tahajjud. Choose your city for exact times.',
             canonicalPath: '/prayer-times'
           }
         }

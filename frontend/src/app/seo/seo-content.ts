@@ -184,12 +184,12 @@ export function cityPageMeta(city: SeoCity | null, times?: Partial<Record<FarzKe
     url: city ? `${SITE_URL}${cityRoute(city).join('/')}` : `${SITE_URL}/prayer-times`,
     title: city
       ? `Prayer Times in ${city.city} Today: Fajr, Dhuhr, Asr, Maghrib, Isha | SalahTime`
-      : 'Prayer Times Today, Namaz Timing & Azan Time in India | SalahTime',
+      : 'Prayer Times Today: Namaz and Azan Timings | SalahTime',
     description: city
       ? timesText
         ? `Prayer times today in ${where}: ${timesText}. Plus Ishraq, Chasht, Zawal and Tahajjud timings.`
         : `Check today's Fajr, Dhuhr, Asr, Maghrib and Isha prayer times in ${where}, plus Ishraq, Chasht, Zawal and Tahajjud timings.`
-      : 'Find today\'s prayer times, namaz timing and azan time across Indian cities including Fajr, Dhuhr, Asr, Maghrib and Isha.'
+      : 'Today\'s Fajr, Dhuhr, Asr, Maghrib and Isha prayer times in India, plus Ishraq, Chasht, Zawal and Tahajjud. Choose your city for exact times.'
   };
 }
 
@@ -555,6 +555,8 @@ export interface PrayerPage {
   kind: 'farz' | 'nafil' | 'makruh';
   /** Title of the page without a city, at most 60 characters with the suffix. */
   genericTitle: string;
+  /** Item 3 (CTR proposals): meta description without a city, 120-160 characters. Optional, so pages without one keep the summary text. */
+  genericDescription?: string;
   summary: string;
   about: string[];
 }
@@ -572,7 +574,8 @@ export const PRAYER_PAGES: PrayerPage[] = [
     name: 'Fajr',
     alsoCalled: 'Fajr namaz, Subah Sadiq and Fajar',
     kind: 'farz',
-    genericTitle: 'Fajr Time Today: Fajr Namaz Timing in India | SalahTime',
+    genericTitle: 'Fajr Time Today: Subah Sadiq and Namaz Timing | SalahTime',
+    genericDescription: `Today's Fajr time in India starts at Subah Sadiq and ends at sunrise. Choose your city to see the exact Fajr start and end for today.`,
     summary: 'Fajr is the dawn prayer: 2 Sunnah and 2 Fard rakat, prayed between true dawn (Subah Sadiq) and sunrise.',
     about: [
       'Fajr is the first of the five daily farz prayers. Its time begins at true dawn, called Subah Sadiq, when '
@@ -606,7 +609,8 @@ export const PRAYER_PAGES: PrayerPage[] = [
     name: 'Asr',
     alsoCalled: 'Asar and Asr namaz',
     kind: 'farz',
-    genericTitle: 'Asr Time Today: Asar Namaz Timing in India | SalahTime',
+    genericTitle: 'Asr Time Today: Asar Namaz and Shadow Length | SalahTime',
+    genericDescription: `Asr namaz time today in India: the afternoon prayer of 4 Fard rakat, from mid-afternoon until shortly before sunset. Choose your city for exact times.`,
     summary: 'Asr is the afternoon prayer of 4 Fard rakat, from mid-afternoon until shortly before sunset.',
     about: [
       'Asr is the afternoon farz prayer of 4 rakat. Its start depends on the length of shadows: in the Hanafi '
@@ -624,7 +628,8 @@ export const PRAYER_PAGES: PrayerPage[] = [
     name: 'Maghrib',
     alsoCalled: 'Magrib and Maghrib namaz',
     kind: 'farz',
-    genericTitle: 'Maghrib Time Today: Magrib Namaz Timing in India | SalahTime',
+    genericTitle: 'Maghrib Time Today: Sunset Azan and Magrib Namaz | SalahTime',
+    genericDescription: `Maghrib begins as soon as the sun has set. Choose your city to see today's Maghrib time and Magrib namaz timing across Indian cities.`,
     summary: 'Maghrib is the sunset prayer: 3 Fard and 2 Sunnah rakat, starting right after sunset.',
     about: [
       'Maghrib begins as soon as the sun has completely set and lasts until the red twilight leaves the sky. '
@@ -640,7 +645,8 @@ export const PRAYER_PAGES: PrayerPage[] = [
     name: 'Isha',
     alsoCalled: 'Esha and Isha namaz',
     kind: 'farz',
-    genericTitle: 'Isha Time Today: Isha Namaz Timing in India | SalahTime',
+    genericTitle: 'Isha Time Today: Isha Namaz Timing and Azan | SalahTime',
+    genericDescription: `Isha namaz time today in India: the night prayer that starts after twilight ends and lasts until Fajr. Choose your city for today's exact Isha time.`,
     summary: 'Isha is the night prayer: 4 Fard, 2 Sunnah and 3 Witr rakat, from nightfall until Fajr.',
     about: [
       'Isha is the last farz prayer of the day. It begins when twilight has disappeared from the sky and '
@@ -656,7 +662,8 @@ export const PRAYER_PAGES: PrayerPage[] = [
     name: 'Ishraq',
     alsoCalled: 'Ishraq namaz and Ishraq nafl',
     kind: 'nafil',
-    genericTitle: 'Ishraq Time Today: Ishraq Namaz Timing in India | SalahTime',
+    genericTitle: 'Ishraq Time Today: Ishraq Namaz Timing and Nafl | SalahTime',
+    genericDescription: `Ishraq namaz time today in India: a voluntary prayer of 2 or 4 rakat, about 20 minutes after sunrise. Choose your city for today's Ishraq time.`,
     summary: 'Ishraq is a voluntary prayer of 2 or 4 rakat, prayed about 20 minutes after sunrise.',
     about: [
       'Ishraq is a nafl (voluntary) prayer offered after the sun has fully risen. Praying at the exact moment '
@@ -687,7 +694,8 @@ export const PRAYER_PAGES: PrayerPage[] = [
     name: 'Zawal',
     alsoCalled: 'Zawaal, Zawal waqt and solar noon',
     kind: 'makruh',
-    genericTitle: 'Zawal Time Today: Makruh Time Before Zuhr | SalahTime',
+    genericTitle: 'Zawal Time Today: Makruh Time Before Dhuhr | SalahTime',
+    genericDescription: `Zawal is the short time at solar noon when no prayer should be offered. Choose your city to see today's Zawal window before Dhuhr begins.`,
     summary: 'Zawal is the short time at solar noon when no prayer should be offered; Dhuhr starts right after it.',
     about: [
       'Zawal is the moment the sun reaches its highest point in the sky (solar noon). Offering any prayer during '
@@ -703,7 +711,8 @@ export const PRAYER_PAGES: PrayerPage[] = [
     name: 'Tahajjud',
     alsoCalled: 'Tahajjud namaz and Qiyam al-Layl',
     kind: 'nafil',
-    genericTitle: 'Tahajjud Time Today: Tahajjud Namaz Timing | SalahTime',
+    genericTitle: 'Tahajjud Time Today: Namaz in the Last Third | SalahTime',
+    genericDescription: `Tahajjud namaz time today: the voluntary night prayer in the last third of the night before Fajr. Choose your city to see its start and end.`,
     summary: 'Tahajjud is the voluntary night prayer, best in the last third of the night before Fajr.',
     about: [
       'Tahajjud is a nafl prayer offered at night after waking from sleep. It can be prayed any time after Isha, '
@@ -775,6 +784,27 @@ export function clockTime(date: Date): string {
   return `${hours % 12 || 12}:${minutes} ${hours < 12 ? 'AM' : 'PM'}`;
 }
 
+/** Today's prayer and makruh/nafl windows for a city, in the order a visitor reads them (item 2, CR-006 AC-1). */
+const CITY_TODAY_ROWS: Array<{ key: string; name: string }> = [
+  { key: 'fajr', name: 'Fajr' },
+  { key: 'tulu', name: 'Sunrise' },
+  { key: 'dhuhr', name: 'Dhuhr' },
+  { key: 'asr', name: 'Asr' },
+  { key: 'maghrib', name: 'Maghrib' },
+  { key: 'isha', name: 'Isha' },
+  { key: 'ishraq', name: 'Ishraq' },
+  { key: 'chast', name: 'Chasht' },
+  { key: 'zawal', name: 'Zawal' },
+  { key: 'tahajjud', name: 'Tahajjud' }
+];
+
+/** Rows of the 'Prayer times today' table: each window's start and end, as the visitor sees them. */
+export function cityTodayRows(times: Partial<Record<string, { start: Date; end: Date }>>): Array<{ name: string; start: string; end: string }> {
+  return CITY_TODAY_ROWS
+    .filter(row => times[row.key])
+    .map(row => ({ name: row.name, start: clockTime(times[row.key]!.start), end: clockTime(times[row.key]!.end) }));
+}
+
 /** Links to every prayer page, in the given city's version when it has one. */
 export function prayerPageLinks(city?: SeoCity | null): Array<{ name: string; link: string }> {
   const own = city ? prayerPageCity(citySlug(city.country ?? ''), citySlug(city.city)) : undefined;
@@ -788,6 +818,19 @@ export function prayerPageHeading(page: PrayerPage, city: SeoCity | null): strin
   return city ? `${page.name} Time Today in ${city.city}` : `${page.name} Time Today`;
 }
 
+/**
+ * Lead text (e.g. today's times) followed by the page's description, within 160 characters (SEO-01).
+ * Tries the full text, then the first sentence of the description, then truncates at a word.
+ */
+function fitDescription(lead: string, rest: string): string {
+  const firstSentence = rest.split('. ')[0];
+  const candidates = [lead + rest, lead + (firstSentence.endsWith('.') ? firstSentence : firstSentence + '.')];
+  const fit = candidates.find(text => text.length <= 160);
+  if (fit) return fit;
+  const cut = (candidates[1]).slice(0, 157);
+  return cut.slice(0, cut.lastIndexOf(' ')) + '...';
+}
+
 export function prayerPageMeta(
   page: PrayerPage,
   city: SeoCity | null,
@@ -799,12 +842,13 @@ export function prayerPageMeta(
     const where = cityLocationContext(city);
     return {
       url,
+      // Item 4: the city title carries today's time for the prayer (CR-006 AC-3).
       title: window
-        ? `${prayerPageHeading(page, city)} – ${window.start} | SalahTime`
+        ? `${page.name} Time Today in ${city.city}: ${window.start} | SalahTime`
         : `${prayerPageHeading(page, city)} | SalahTime`,
       description: window
-        ? `${page.name} time today in ${where}: ${window.start} to ${window.end}. ${page.summary}`
-        : `Check today's ${page.name} time in ${where}. ${page.summary}`
+        ? fitDescription(`${page.name} time today in ${where}: ${window.start} to ${window.end}. `, page.summary)
+        : fitDescription(`Check today's ${page.name} time in ${where}. `, page.summary)
     };
   }
   const sampleText = samples.length
@@ -813,7 +857,9 @@ export function prayerPageMeta(
   return {
     url,
     title: page.genericTitle,
-    description: `${sampleText}${page.summary} See ${page.name} time for your location.`
+    description: page.genericDescription
+      ? fitDescription(sampleText, page.genericDescription)
+      : fitDescription(sampleText, `${page.summary} See ${page.name} time for your location.`)
   };
 }
 

@@ -11,6 +11,7 @@ import {
   ramadanDays,
   ramadanRange,
   ramadanToday,
+  cityTodayRows,
   clockTime,
   duaCategoriesFromData,
   duaCategoryMeta,
@@ -184,5 +185,42 @@ describe('seo-content city lists and duas (SEO audit 2026-11-08)', () => {
     expect(long.title.length).withContext(long.title).toBeLessThanOrEqual(62);
     expect(long.title).withContext(long.title).not.toMatch(/(\band|,)\s*\| SalahTime$/);
     expect(long.title).toMatch(/\| SalahTime$/);
+  });
+});
+
+describe('seo-content items 2-4 (today times, CTR titles and descriptions)', () => {
+  const at = (hours: number, minutes: number) => ({
+    start: new Date(2026, 11, 3, hours, minutes),
+    end: new Date(2026, 11, 3, hours, minutes + 1)
+  });
+
+  it('lists today\'s windows in reading order, with Sunrise shown as the Tulu start', () => {
+    const rows = cityTodayRows({
+      fajr: at(5, 12), tulu: at(6, 40), dhuhr: at(11, 43), asr: at(15, 4), maghrib: at(17, 30),
+      isha: at(18, 50), zawal: at(11, 38), tahajjud: at(3, 40)
+    });
+    expect(rows.map(row => row.name)).toEqual(['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha', 'Zawal', 'Tahajjud']);
+    expect(rows[2]).toEqual({ name: 'Dhuhr', start: '11:43 AM', end: '11:44 AM' });
+  });
+
+  it('keeps every prayer-page description within 160 characters, with and without times', () => {
+    const longest = PRAYER_PAGE_CITIES.reduce((a, b) => (b.city.length > a.city.length ? b : a));
+    const samples = [{ city: 'New Delhi', start: '5:12 AM' }, { city: 'Mumbai', start: '5:20 AM' }, { city: 'Hyderabad', start: '5:15 AM' }];
+    for (const page of PRAYER_PAGES) {
+      const metas = [
+        prayerPageMeta(page, null),
+        prayerPageMeta(page, null, null, samples),
+        prayerPageMeta(page, longest, { start: '12:45 PM', end: '12:55 PM' })
+      ];
+      for (const meta of metas) {
+        expect(meta.description.length).withContext(page.slug + ': ' + meta.description).toBeLessThanOrEqual(160);
+      }
+    }
+  });
+
+  it('keeps today\'s sample times in the generic description when the page has the proposed text', () => {
+    const samples = [{ city: 'New Delhi', start: '5:12 AM' }];
+    const description = prayerPageMeta(prayerPageBySlug('fajr-time')!, null, null, samples).description;
+    expect(description).toContain('New Delhi 5:12 AM');
   });
 });

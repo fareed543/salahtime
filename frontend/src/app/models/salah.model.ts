@@ -142,6 +142,8 @@ export interface SalahSettings {
   iftarOffset: number;
   maghribOffset: number;
   ishaOffset: number;
+  /** Absent in settings saved before version 2 (see SettingsService.migrateDhuhrOffset). */
+  settingsVersion?: number;
 }
 export const SALAH_DETAILS: Record<SalahKey, SalahDetailContent> = {
   sahri: {
