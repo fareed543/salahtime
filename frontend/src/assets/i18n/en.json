@@ -1602,10 +1602,10 @@
   },
   "APP_BANNER": {
     "LABEL": "Get the SalahTime app",
-    "TITLE": "Get azan alerts on your phone",
-    "TITLE_CITY": "Get {{city}} azan alerts on your phone",
-    "SUBTITLE": "Free · works offline",
-    "INSTALL": "Install",
+    "TITLE": "Never miss a prayer: azan alarm in your pocket",
+    "TITLE_CITY": "Never miss {{city}} prayers: azan alarm on your phone",
+    "SUBTITLE": "Free · Qibla · Sehri & Iftar · works offline",
+    "INSTALL": "Get the free app",
     "DISMISS": "Close"
   },
   "AZAN_ALARM": {
