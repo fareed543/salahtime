@@ -54,7 +54,7 @@ describe('seo-content prayer pages (CR-006)', () => {
 
   it('links to the city version only for cities that have one', () => {
     expect(prayerPageLinks({ city: 'Pune', state: 'Maharashtra', country: 'India' })[0].link).toBe('/fajr-time/india/pune');
-    expect(prayerPageLinks({ city: 'Agra', state: 'Uttar Pradesh', country: 'India' })[0].link).toBe('/fajr-time');
+    expect(prayerPageLinks({ city: 'Zzyzx', state: 'California', country: 'United States' })[0].link).toBe('/fajr-time');
     expect(prayerPageLinks().length).toBe(PRAYER_PAGES.length);
   });
 
@@ -242,5 +242,15 @@ describe('seo-content CR-035 state titles (US and UK city pages)', () => {
 
   it('leaves other countries on the existing title', () => {
     expect(cityPageTitle(city('Indore', 'Madhya Pradesh', 'India'))).toBe('Prayer Times in Indore Today: Fajr, Dhuhr, Asr, Maghrib, Isha | SalahTime');
+  });
+});
+
+describe('seo-content CR-036 prayer city coverage', () => {
+  it('lists each prayer city once and adds the top 300 Muslim-populated cities', () => {
+    const keys = PRAYER_PAGE_CITIES.map(city => `${city.country}/${city.city}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(PRAYER_PAGE_CITIES.length).toBeGreaterThanOrEqual(300);
+    expect(keys).toContain('Pakistan/Lahore');
+    expect(keys).toContain('Nigeria/Lagos');
   });
 });
