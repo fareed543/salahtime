@@ -183,7 +183,7 @@ export function cityPageMeta(city: SeoCity | null, times?: Partial<Record<FarzKe
   return {
     url: city ? `${SITE_URL}${cityRoute(city).join('/')}` : `${SITE_URL}/prayer-times`,
     title: city
-      ? `Prayer Times in ${city.city} Today: Fajr, Dhuhr, Asr, Maghrib, Isha | SalahTime`
+      ? cityPageTitle(city)
       : 'Prayer Times Today: Namaz and Azan Timings | SalahTime',
     description: city
       ? timesText
@@ -191,6 +191,17 @@ export function cityPageMeta(city: SeoCity | null, times?: Partial<Record<FarzKe
         : `Check today's Fajr, Dhuhr, Asr, Maghrib and Isha prayer times in ${where}, plus Ishraq, Chasht, Zawal and Tahajjud timings.`
       : 'Today\'s Fajr, Dhuhr, Asr, Maghrib and Isha prayer times in India, plus Ishraq, Chasht, Zawal and Tahajjud. Choose your city for exact times.'
   };
+}
+
+/**
+ * CR-035: US and UK city titles name the state, as searchers type "dallas texas" or "silver spring md".
+ * Falls back to the city alone when the state would push the title past 60 characters.
+ */
+export function cityPageTitle(city: SeoCity): string {
+  const withState = city.state && (city.country === 'United States' || city.country === 'United Kingdom');
+  const candidate = `Prayer Times in ${city.city}${withState ? `, ${city.state}` : ''} Today | SalahTime`;
+  if (withState) return candidate.length <= 60 ? candidate : `Prayer Times in ${city.city} Today | SalahTime`;
+  return `Prayer Times in ${city.city} Today: Fajr, Dhuhr, Asr, Maghrib, Isha | SalahTime`;
 }
 
 export function cityPageSchema(city: SeoCity | null): object {

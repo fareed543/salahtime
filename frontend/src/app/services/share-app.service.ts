@@ -22,11 +22,12 @@ export class ShareAppService {
 
   /** The Play Store link for an invite started at `placement`. */
   inviteUrl(placement: ShareAppPlacement, native = Capacitor.isNativePlatform()): string {
-    // The Android app shares the plain Play link (app id only); website links keep the campaign referrer.
+    // NF-031 AC-4: both app and website invites are tagged utm_medium=share, campaign = placement.
+    const referrer = `utm_source=${native ? 'app' : 'website'}&utm_medium=share&utm_campaign=${placement}`;
     if (native) {
-      return environment.playStoreUrl;
+      return `${environment.playStoreUrl}&referrer=${encodeURIComponent(referrer)}`;
     }
-    return playStoreLink('home', `/${placement}`);
+    return playStoreLink('share', `/${placement}`);
   }
 
   /** Resolves true when the invite was handed to a share target or copied. */

@@ -3,6 +3,7 @@ import {
   cityMonthMeta,
   cityMonthRows,
   cityPageMeta,
+  cityPageTitle,
   cityPageMonths,
   monthSlug,
   parseMonthSlug,
@@ -222,5 +223,24 @@ describe('seo-content items 2-4 (today times, CTR titles and descriptions)', () 
     const samples = [{ city: 'New Delhi', start: '5:12 AM' }];
     const description = prayerPageMeta(prayerPageBySlug('fajr-time')!, null, null, samples).description;
     expect(description).toContain('New Delhi 5:12 AM');
+  });
+});
+
+describe('seo-content CR-035 state titles (US and UK city pages)', () => {
+  const city = (name: string, state: string, country: string) => ({ city: name, state, country } as any);
+
+  it('names the state in US and UK city titles when it fits', () => {
+    expect(cityPageTitle(city('Dallas', 'Texas', 'United States'))).toBe('Prayer Times in Dallas, Texas Today | SalahTime');
+    expect(cityPageTitle(city('Leeds', 'England', 'United Kingdom'))).toBe('Prayer Times in Leeds, England Today | SalahTime');
+  });
+
+  it('keeps US and UK titles within 60 characters, dropping the state when it does not fit', () => {
+    const title = cityPageTitle(city('Winston-Salem', 'North Carolina', 'United States'));
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(title).toBe('Prayer Times in Winston-Salem Today | SalahTime');
+  });
+
+  it('leaves other countries on the existing title', () => {
+    expect(cityPageTitle(city('Indore', 'Madhya Pradesh', 'India'))).toBe('Prayer Times in Indore Today: Fajr, Dhuhr, Asr, Maghrib, Isha | SalahTime');
   });
 });
