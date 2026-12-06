@@ -87,7 +87,6 @@ const pageEntries = staticPages.map(([url, changefreq, priority, sources]) =>
 // Prayer pages' titles carry today's times (refreshed by the daily deploy), so they change every day.
 // Noindex (see prerender-seo.js), so only prerender reads this list; it is not in the sitemap index.
 const prayerEntries = seo.PRAYER_PAGES.flatMap(page => [
-  urlEntry(seo.prayerPageRoute(page), today, 'daily', '0.9'),
   // Consolidated cities (CITY_URL_REDIRECTS) get redirects from prerender-seo.js instead.
   ...seo.PRAYER_PAGE_CITIES.filter(city => !seo.isStateNameEntry(city)).map(city => urlEntry(seo.prayerPageRoute(page, city), today, 'daily', '0.7'))
 ]);

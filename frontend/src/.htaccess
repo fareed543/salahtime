@@ -532,8 +532,10 @@ RewriteRule ^(ur|ar)/(prayer-times|sehri-iftar)/[^/]+/[^/]+$ index.html [L]
 # Blog (NF-003): /blog, /blog/<slug>, /blog/author/<id>
 RewriteRule ^blog(/[^/]+){0,2}$ index.html [L]
 RewriteRule ^duas(/[^/]+){0,2}$ index.html [L]
-# Prayer pages (CR-006): /asr-time and /asr-time/<country>/<city>
-RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time(/[^/]+/[^/]+)?$ index.html [L]
+# Prayer pages (CR-006): only city versions exist, /<slug>/<country>/<city>. A bare /<slug> (e.g. /ishraq-time)
+# goes to /prayer-times to pick a city, so no page shows a default city.
+RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time/?$ https://salah-times.in/prayer-times [R=301,L,NE]
+RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time/[^/]+/[^/]+$ index.html [L]
 # Public masjid pages: /masjid/<city>/<masjid-name>
 RewriteRule ^masjid/[^/]+/[^/]+$ index.html [L]
 RewriteRule ^ - [R=404,L]
