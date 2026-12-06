@@ -424,7 +424,7 @@ const buildPrayerPage = (page, city) => {
     linkList(seo.PRAYER_PAGES.filter(other => other !== page).map(other => link(seo.prayerPageRoute(other, city), `${other.name} time`))),
     `</section>`
   ].join('');
-  return renderPage({ ...meta, noindex: true, schemas: [['prayer-page-schema', seo.prayerPageSchema(page, city, meta)]], body });
+  return renderPage({ ...meta, schemas: [['prayer-page-schema', seo.prayerPageSchema(page, city, meta)]], body });
 };
 
 const masjidLabel = masjid => [masjid.name, masjid.area, masjid.city]

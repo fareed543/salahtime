@@ -1,6 +1,6 @@
 export const environment = {
   appName: 'Salah Time',
-  appVersion: '1.0.122',
+  appVersion: '1.0.124',
   production: false,
   offline: true,
   apiUrl: 'http://localhost/salah-time/api/',

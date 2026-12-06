@@ -85,7 +85,7 @@ const pageEntries = staticPages.map(([url, changefreq, priority, sources]) =>
 
 
 // Prayer pages' titles carry today's times (refreshed by the daily deploy), so they change every day.
-// Noindex (see prerender-seo.js), so only prerender reads this list; it is not in the sitemap index.
+// City-level time-of-day pages (/<slug>-time/<country>/<city>), restored 2026-12-06 (owner decision).
 const prayerEntries = seo.PRAYER_PAGES.flatMap(page => [
   // Consolidated cities (CITY_URL_REDIRECTS) get redirects from prerender-seo.js instead.
   ...seo.PRAYER_PAGE_CITIES.filter(city => !seo.isStateNameEntry(city)).map(city => urlEntry(seo.prayerPageRoute(page, city), today, 'daily', '0.7'))
@@ -122,11 +122,6 @@ const ummAlQuraRamadan = (() => {
 })();
 const ramadanLastmod = today >= ummAlQuraRamadan.start && today <= ummAlQuraRamadan.end ? today : lastModified(ramadanSources);
 const ramadanEntries = timetableCities.map(city => urlEntry(seo.ramadanCityPath(city), ramadanLastmod, 'weekly', '0.7'));
-// CR-028: the same city and Ramadan pages in Urdu / Arabic for the cities that have them.
-const langCityEntries = timetableCities.flatMap(city => seoI18n.cityLangs(city, indiaPopular).map(lang =>
-  urlEntry(seoI18n.langPath(lang, `/prayer-times/${slugify(city.country)}/${slugify(city.city)}`), citiesLastmod, 'daily', '0.8')));
-const langRamadanEntries = timetableCities.flatMap(city => seoI18n.cityLangs(city, indiaPopular).map(lang =>
-  urlEntry(seoI18n.langPath(lang, seo.ramadanCityPath(city)), ramadanLastmod, 'weekly', '0.7')));
 
 // NF-010: current and next month timetable per city (CR-027: all countries); they change only when the month changes.
 const monthSources = ['src/app/components/salahtime/city-month', 'src/app/seo', 'src/assets/locations.json'];
@@ -250,16 +245,16 @@ const main = async () => {
 
   const sitemaps = [
     ['sitemap-pages.xml', pageEntries, lastModified(staticPages.flatMap(page => page[3]))],
-    // Only country pages (per-city URLs were removed, 2026-12-06): city, month and Ramadan URLs 301 to /prayer-times.
-    ['sitemap-cities.xml', [...countryEntries], citiesLastmod],
-    // Not in the sitemap index (see below): prayer-time pages are noindex, and the masjid list is still
-    // beta, so only the prerender step reads this file.
+    // Country pages and city pages (/prayer-times/<country>/<city>), restored 2026-12-06. Monthly and Ramadan URLs 301 to /prayer-times.
+    ['sitemap-cities.xml', [...countryEntries, ...cityEntries], citiesLastmod],
+    ['sitemap-time-pages.xml', prayerEntries, today],
+    // Not in the sitemap index (see below): the masjid list is still beta, so only the prerender step reads this file.
     ['sitemap-noindex.xml', [urlEntry('/masjid', today, 'daily', '0.7'), ...masjidEntries], today],
     ['sitemap-blog.xml', blogEntries, articles.map(articleLastmod).sort().pop() || today],
     ['sitemap-duas.xml', duaEntries, lastModified(duaSources)],
     ...(shortsPages ? [['sitemap-shorts.xml', shortsEntries, today]] : []),
-    ['sitemap-sehri-iftar.xml', [], ramadanLastmod],
-    ['sitemap-months.xml', [], pageMonths.map(monthLastmod).sort().pop()]
+    ['sitemap-sehri-iftar.xml', ramadanEntries, ramadanLastmod],
+    ['sitemap-months.xml', monthEntries, pageMonths.map(monthLastmod).sort().pop()]
   ];
   // Without the Shorts module its old sitemap must go, or prerender-seo.js would look for its pages.
   if (!shortsPages) fs.rmSync(path.join(root, 'src/sitemap-shorts.xml'), { force: true });
@@ -270,8 +265,8 @@ const main = async () => {
     fs.writeFileSync(path.join(root, 'src', file), urlset(entries), 'utf8');
   }
 
-  // Time-of-day pages are noindex (Google manual action, 2026-12-05): their file is still written,
-  // because prerender-seo.js builds every sitemap-*.xml URL, but it is left out of the index Google reads.
+  // sitemap-noindex.xml (masjid list) is written because prerender-seo.js builds every sitemap-*.xml URL,
+  // but it is left out of the index Google reads.
   const sitemapIndex = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

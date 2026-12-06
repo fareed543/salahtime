@@ -15,11 +15,12 @@ RewriteRule ^ %1 [R=301,L,NE]
 RewriteRule ^all-prayer-times(/.*)?$ https://salah-times.in/prayer-times$1 [R=301,L,NE]
 # Old paths the app only redirects client-side: answer them with a real 301 instead of an indexable shell.
 RewriteRule ^salahtime(/.*)?$ https://salah-times.in/prayer-times$1 [R=301,L,NE]
-# 2026-12-06: only /prayer-times and the country pages (/prayer-times/<country>) remain. Every other prayer URL
-# (bare or city-level time pages, city and month pages, Ramadan and Urdu/Arabic pages) 301s to /prayer-times.
-RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time(/.*)?$ https://salah-times.in/prayer-times [R=301,L,NE]
-RewriteRule ^prayer-times/[^/]+/[^/]+(/.*)?$ https://salah-times.in/prayer-times [R=301,L,NE]
-RewriteRule ^sehri-iftar/.+$ https://salah-times.in/prayer-times [R=301,L,NE]
+# Urdu / Arabic pages were dropped (2026-12-06): every /ur/ and /ar/ prayer or Ramadan URL 301s to /prayer-times.
+# Time-of-day URLs that are not a city page (bare /<slug>-time, /<slug>-time/<x>, deeper paths) 301 to the home page.
+# City-level time pages (/<slug>-time/<country>/<city>) are served by the rules further down.
+RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time(/?)$ https://salah-times.in/ [R=301,L,NE]
+RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time/[^/]+$ https://salah-times.in/ [R=301,L,NE]
+RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time/[^/]+/[^/]+/.+$ https://salah-times.in/ [R=301,L,NE]
 RewriteRule ^(ur|ar)/(prayer-times|sehri-iftar)/.+$ https://salah-times.in/prayer-times [R=301,L,NE]
 RewriteRule ^dashboard$ https://salah-times.in/ [R=301,L]
 RewriteRule ^tasbih$ https://salah-times.in/zikar [R=301,L]

@@ -5,7 +5,9 @@
 // JavaScript. Times come in as English clock text ("5:31 AM") from the same calculation as the English page.
 
 export type SeoLang = 'ur' | 'ar';
-export const SEO_LANGS: SeoLang[] = ['ur', 'ar'];
+// Urdu and Arabic city / Ramadan pages dropped 2026-12-06 (owner decision): no language versions are generated,
+// so no sitemap entries, hreflang tags or language links. /ur/... and /ar/... 301 to /prayer-times in .htaccess.
+export const SEO_LANGS: SeoLang[] = [];
 
 /** Countries whose every city gets the language version. Urdu also gets India's popular cities (see cityLangs). */
 const LANG_COUNTRIES: Record<SeoLang, string[]> = {

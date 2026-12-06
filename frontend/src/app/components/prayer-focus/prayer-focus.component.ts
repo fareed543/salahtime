@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest, filter, firstValueFrom, Subscription } from 'rxjs';
 import { SalahKey, SalahLocationCity, SalahLocationSelection, SalahSettings, SalahTime } from 'src/app/models/salah.model';
 import {
@@ -80,6 +80,7 @@ export class PrayerFocusComponent implements OnInit, OnDestroy {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private waqtService: WaqtService,
     private settingsService: SettingsService,
     private locationService: LocationService,
@@ -126,6 +127,11 @@ export class PrayerFocusComponent implements OnInit, OnDestroy {
     this.page = page;
     this.routeCity = country && city ? prayerPageCity(country, city) ?? null : null;
     const unknownCity = !!(country && city) && !this.routeCity;
+    if (unknownCity) {
+      // Only the listed cities have a time page; any other city goes to the home page.
+      this.router.navigateByUrl('/', { replaceUrl: true });
+      return;
+    }
 
     [this.locations, this.settings] = await Promise.all([
       firstValueFrom(this.locationService.getOfflineLocationsList()),
