@@ -39,12 +39,12 @@ for (const [from, to] of Object.entries(seo.CITY_URL_REDIRECTS)) {
   const esc = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   lines.push(`# ${from} -> ${to}`);
   // City page and any month page (e.g. /prayer-times/india/berhampur/december-2026).
-  lines.push(`RewriteRule ^prayer-times/${esc(from)}(/[a-z]+-[0-9]{4})?/?$ ${SITE}/prayer-times/${to} [R=301,L,NE]`);
+  lines.push(`RewriteRule ^prayer-times/${esc(from)}(/[a-z]+-[0-9]{4})?/?$ ${SITE}/prayer-times/${to} [R=301,L,NE,E=NO_CACHE:1]`);
   // Time-of-day pages.
   if (prayerCityKeys.has(to)) {
-    lines.push(`RewriteRule ^(${timeAlternation})/${esc(from)}/?$ ${SITE}/$1/${to} [R=301,L,NE]`);
+    lines.push(`RewriteRule ^(${timeAlternation})/${esc(from)}/?$ ${SITE}/$1/${to} [R=301,L,NE,E=NO_CACHE:1]`);
   } else {
-    lines.push(`RewriteRule ^(${timeAlternation})/${esc(from)}/?$ ${SITE}/prayer-times/${to} [R=301,L,NE]`);
+    lines.push(`RewriteRule ^(${timeAlternation})/${esc(from)}/?$ ${SITE}/prayer-times/${to} [R=301,L,NE,E=NO_CACHE:1]`);
   }
 }
 lines.push(END);

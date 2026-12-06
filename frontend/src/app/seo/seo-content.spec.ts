@@ -144,14 +144,10 @@ describe('seo-content city lists and duas (SEO audit 2026-11-08)', () => {
     expect(CITY_URL_REDIRECTS['india/delhi']).toBe('india/new-delhi');
   });
 
-  it('CR-029: sends weak US place names to a kept city, never to another redirected URL', () => {
-    expect(CITY_URL_REDIRECTS['united-states/zee-zee-gardens']).toBe('united-states/baton-rouge');
-    expect(CITY_URL_REDIRECTS['united-states/wetsel']).toBe('united-states/mckinney');
-    expect(isStateNameEntry(at('Atrisco', 'New Mexico', 35.07, -106.66, 'United States'))).toBeTrue();
-    expect(isStateNameEntry(at('Dearborn Heights', 'Michigan', 42.34, -83.27, 'United States'))).toBeFalse();
+  it('redirects only state names and the Delhi duplicate; every other city URL is a valid page', () => {
+    expect(Object.keys(CITY_URL_REDIRECTS).sort()).toEqual(['india/arunachal-pradesh', 'india/delhi', 'india/manipur']);
     for (const [from, to] of Object.entries(CITY_URL_REDIRECTS)) {
       expect(to in CITY_URL_REDIRECTS).withContext(`${from} -> ${to}`).toBeFalse();
-      expect(from.split('/')[0]).withContext(from).toBe(to.split('/')[0]);
     }
   });
 
@@ -159,8 +155,7 @@ describe('seo-content city lists and duas (SEO audit 2026-11-08)', () => {
     const chennai = at('Chennai', 'Tamil Nadu', 13.08, 80.27);
     const all = [
       chennai,
-      // Madurai and Vellore are consolidated (CITY_URL_REDIRECTS), so they are not listed as nearby cities.
-      at('Coimbatore', 'Tamil Nadu', 11.0, 76.96),
+            at('Coimbatore', 'Tamil Nadu', 11.0, 76.96),
       at('Salem', 'Tamil Nadu', 11.66, 78.15),
       at('Delhi Cantt', 'Delhi', 28.6, 77.13),
       at('Manipur', 'Manipur', 24.66, 93.9),
