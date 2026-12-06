@@ -93,7 +93,10 @@ other backups are never touched. The zip holds the website's own files only (top
 website folder. Then delete `.deploy-manifest.json` there, so the next release re-sends every file.
 
 Optional settings (Global properties): `SALAHTIME_FO_BACKUP_DIR` (default `/Backup`),
-`SALAHTIME_FO_BACKUP_KEEP` (default `2`).
+`SALAHTIME_FO_BACKUP_KEEP` (default `2`), `SALAHTIME_SITE_URL` (default `https://salah-times.in`; the
+zip upload calls its one-time script there over HTTPS). The zip upload (`deploy/zip-deploy.js`) needs the
+backup folder inside `SALAHTIME_FO_FTP_DIR`; if that folder is not the FTP login root, set
+`SALAHTIME_FO_BACKUP_DIR` to a path inside it.
 
 ## Good to know
 

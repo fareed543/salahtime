@@ -1,4 +1,5 @@
-// SalahTime website (FO, frontend/): build and upload to Hostinger over FTP.
+// SalahTime website (FO, frontend/): build and upload to Hostinger. The upload is one zip plus a one-time
+// PHP script (deploy/zip-deploy.js, same as GitHub Actions), not one FTP upload per file.
 //
 // - Click "Build with Parameters" -> Build to release by hand.
 // - The nightly 00:05 IST refresh and the release on every merge into develop/<version> now run on
@@ -31,8 +32,8 @@ pipeline {
       description: 'Git branch to build.')
     booleanParam(name: 'DEPLOY', defaultValue: true,
       description: 'Untick to only build (no upload).')
-    // prerendered/ is ~4,500 of ~4,650 files and Hostinger drops FTP every few hundred, so a run with it
-    // takes ~30-45 min. Untick for a quick release of the app files only.
+    // prerendered/ is ~4,500 files. It goes up inside the one zip, so it no longer costs one FTP upload per
+    // file. Untick for a quick release of the app files only.
     booleanParam(name: 'UPLOAD_PRERENDERED', defaultValue: true,
       description: 'Also back up and upload prerendered/ (SEO pages for crawlers, with today\'s prayer times). Slow: ~4,500 files.')
   }
@@ -75,10 +76,13 @@ pipeline {
             // Zip of the live site taken before every upload; only the newest 2 FO backups are kept.
             "FTP_BACKUP_DIR=${env.SALAHTIME_FO_BACKUP_DIR ?: '/Backup'}",
             "FTP_BACKUP_KEEP=${env.SALAHTIME_FO_BACKUP_KEEP ?: '2'}",
-            "FTP_SKIP_DIRS=${params.UPLOAD_PRERENDERED ? '' : 'prerendered'}"
+            "FTP_SKIP_DIRS=${params.UPLOAD_PRERENDERED ? '' : 'prerendered'}",
+            // Public address of FTP_REMOTE_DIR; the one-time upload script is called there over HTTPS.
+            "SITE_URL=${env.SALAHTIME_SITE_URL ?: 'https://salah-times.in'}"
           ]) {
-            // Backs up the live site, then sends only files that changed since the last upload (deploy/ftp-deploy.js).
-            cmd('node deploy/ftp-deploy.js frontend/dist/salahtime')
+            // Backs up the live site, then sends only files that changed since the last upload, as one zip
+            // (deploy/zip-deploy.js). Uses the same .deploy-manifest.json as ftp-deploy.js.
+            cmd('node deploy/zip-deploy.js frontend/dist/salahtime')
           }
         }
       }
