@@ -250,15 +250,16 @@ const main = async () => {
 
   const sitemaps = [
     ['sitemap-pages.xml', pageEntries, lastModified(staticPages.flatMap(page => page[3]))],
-    ['sitemap-cities.xml', [...countryEntries, ...cityEntries, ...langCityEntries], citiesLastmod],
+    // Only country pages (per-city URLs were removed, 2026-12-06): city, month and Ramadan URLs 301 to /prayer-times.
+    ['sitemap-cities.xml', [...countryEntries], citiesLastmod],
     // Not in the sitemap index (see below): prayer-time pages are noindex, and the masjid list is still
     // beta, so only the prerender step reads this file.
-    ['sitemap-noindex.xml', [...prayerEntries, urlEntry('/masjid', today, 'daily', '0.7'), ...masjidEntries], today],
+    ['sitemap-noindex.xml', [urlEntry('/masjid', today, 'daily', '0.7'), ...masjidEntries], today],
     ['sitemap-blog.xml', blogEntries, articles.map(articleLastmod).sort().pop() || today],
     ['sitemap-duas.xml', duaEntries, lastModified(duaSources)],
     ...(shortsPages ? [['sitemap-shorts.xml', shortsEntries, today]] : []),
-    ['sitemap-sehri-iftar.xml', [...ramadanEntries, ...langRamadanEntries], ramadanLastmod],
-    ['sitemap-months.xml', monthEntries, pageMonths.map(monthLastmod).sort().pop()]
+    ['sitemap-sehri-iftar.xml', [], ramadanLastmod],
+    ['sitemap-months.xml', [], pageMonths.map(monthLastmod).sort().pop()]
   ];
   // Without the Shorts module its old sitemap must go, or prerender-seo.js would look for its pages.
   if (!shortsPages) fs.rmSync(path.join(root, 'src/sitemap-shorts.xml'), { force: true });
