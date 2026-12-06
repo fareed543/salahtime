@@ -66,7 +66,6 @@ const staticPages = [
   ['/qibla-direction', 'monthly', '0.7', ['src/app/components/qibla-direction']],
   ['/salah-calendar', 'monthly', '0.7', ['src/app/shared/calender']],
   ['/zakat-calculator', 'monthly', '0.7', ['src/app/components/community/zakat-calculator']],
-  ['/masjid', 'daily', '0.7', ['src/app/components/community/masjid']],
   ['/blog', 'daily', '0.7', ['src/app/components/blog']]
 ];
 
@@ -84,7 +83,9 @@ const urlset = (entries) => [
 const pageEntries = staticPages.map(([url, changefreq, priority, sources]) =>
   urlEntry(url, lastModified(sources), changefreq, priority));
 
+
 // Prayer pages' titles carry today's times (refreshed by the daily deploy), so they change every day.
+// Noindex (see prerender-seo.js), so only prerender reads this list; it is not in the sitemap index.
 const prayerEntries = seo.PRAYER_PAGES.flatMap(page => [
   urlEntry(seo.prayerPageRoute(page), today, 'daily', '0.9'),
   ...seo.PRAYER_PAGE_CITIES.map(city => urlEntry(seo.prayerPageRoute(page, city), today, 'daily', '0.7'))
@@ -250,8 +251,9 @@ const main = async () => {
   const sitemaps = [
     ['sitemap-pages.xml', pageEntries, lastModified(staticPages.flatMap(page => page[3]))],
     ['sitemap-cities.xml', [...countryEntries, ...cityEntries, ...langCityEntries], citiesLastmod],
-    ['sitemap-prayers.xml', prayerEntries, today],
-    ['sitemap-masjids.xml', masjidEntries, masjids.map(masjidLastmod).sort().pop() || today],
+    // Not in the sitemap index (see below): prayer-time pages are noindex, and the masjid list is still
+    // beta, so only the prerender step reads this file.
+    ['sitemap-noindex.xml', [...prayerEntries, urlEntry('/masjid', today, 'daily', '0.7'), ...masjidEntries], today],
     ['sitemap-blog.xml', blogEntries, articles.map(articleLastmod).sort().pop() || today],
     ['sitemap-duas.xml', duaEntries, lastModified(duaSources)],
     ...(shortsPages ? [['sitemap-shorts.xml', shortsEntries, today]] : []),
@@ -260,15 +262,19 @@ const main = async () => {
   ];
   // Without the Shorts module its old sitemap must go, or prerender-seo.js would look for its pages.
   if (!shortsPages) fs.rmSync(path.join(root, 'src/sitemap-shorts.xml'), { force: true });
+  // Replaced by sitemap-noindex.xml: a leftover file would be prerendered and double-counted.
+  for (const old of ['sitemap-prayers.xml', 'sitemap-masjids.xml']) fs.rmSync(path.join(root, 'src', old), { force: true });
 
   for (const [file, entries] of sitemaps) {
     fs.writeFileSync(path.join(root, 'src', file), urlset(entries), 'utf8');
   }
 
+  // Time-of-day pages are noindex (Google manual action, 2026-12-05): their file is still written,
+  // because prerender-seo.js builds every sitemap-*.xml URL, but it is left out of the index Google reads.
   const sitemapIndex = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...sitemaps.map(([file, , lastmod]) => `  <sitemap>\n    <loc>${siteUrl}/${file}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`),
+    ...sitemaps.filter(([file]) => file !== 'sitemap-noindex.xml').map(([file, , lastmod]) => `  <sitemap>\n    <loc>${siteUrl}/${file}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`),
     '</sitemapindex>',
     ''
   ].join('\n');

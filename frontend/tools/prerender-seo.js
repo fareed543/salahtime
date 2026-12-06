@@ -175,7 +175,7 @@ const setMeta = (html, attr, key, value) => {
   return html.replace(pattern, `$1${escapeHtml(value)}$2`);
 };
 
-const renderPage = ({ title, description, url, schemas = [], body, image = null, blogStyles = false, lang = null, alternates = [] }) => {
+const renderPage = ({ title, description, url, schemas = [], body, image = null, blogStyles = false, lang = null, alternates = [], noindex = false }) => {
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
   // CR-028: Urdu / Arabic pages are right-to-left.
   if (lang) html = html.replace('<html lang="en">', `<html lang="${lang}" dir="rtl">`);
@@ -188,7 +188,9 @@ const renderPage = ({ title, description, url, schemas = [], body, image = null,
     html = setMeta(html, 'name', 'twitter:image', image.url);
   }
   html = setMeta(html, 'name', 'description', description);
-  html = setMeta(html, 'name', 'robots', 'index, follow');
+  // Time-of-day pages are noindex (Google manual action "thin content", 2026-12-05): they stay
+  // reachable for users, but are kept out of the index and the sitemap.
+  html = setMeta(html, 'name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
   html = setMeta(html, 'property', 'og:title', title);
   html = setMeta(html, 'property', 'og:description', description);
   html = setMeta(html, 'name', 'twitter:title', title);
@@ -422,7 +424,7 @@ const buildPrayerPage = (page, city) => {
     linkList(seo.PRAYER_PAGES.filter(other => other !== page).map(other => link(seo.prayerPageRoute(other, city), `${other.name} time`))),
     `</section>`
   ].join('');
-  return renderPage({ ...meta, schemas: [['prayer-page-schema', seo.prayerPageSchema(page, city, meta)]], body });
+  return renderPage({ ...meta, noindex: true, schemas: [['prayer-page-schema', seo.prayerPageSchema(page, city, meta)]], body });
 };
 
 const masjidLabel = masjid => [masjid.name, masjid.area, masjid.city]
