@@ -12,11 +12,11 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ %1 [R=301,L,NE,E=NO_CACHE:1]
 
 # Urdu / Arabic pages were dropped (2026-12-06): every /ur/ and /ar/ prayer or Ramadan URL is a 404 (rule below).
-# Bare time-of-day URLs (/<slug>-time, /<slug>-time/<x>, deeper paths) 301 to the home page; no city means no page.
+# Time-of-day URLs without a city (/<slug>-time, /<slug>-time/<x>, deeper paths) 301 to /prayer-times, where the user picks a location.
 # City-level time pages (/<slug>-time/<country>/<city>) are served by the rules further down.
-RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time(/?)$ https://salah-times.in/ [R=301,L,NE,E=NO_CACHE:1]
-RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time/[^/]+$ https://salah-times.in/ [R=301,L,NE,E=NO_CACHE:1]
-RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time/[^/]+/[^/]+/.+$ https://salah-times.in/ [R=301,L,NE,E=NO_CACHE:1]
+RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time(/?)$ https://salah-times.in/prayer-times [R=301,L,NE,E=NO_CACHE:1]
+RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time/[^/]+$ https://salah-times.in/prayer-times [R=301,L,NE,E=NO_CACHE:1]
+RewriteRule ^(fajr|dhuhr|asr|maghrib|isha|ishraq|chasht|zawal|tahajjud)-time/[^/]+/[^/]+/.+$ https://salah-times.in/prayer-times [R=301,L,NE,E=NO_CACHE:1]
 RewriteRule ^dashboard$ https://salah-times.in/ [R=301,L,E=NO_CACHE:1]
 RewriteRule ^tasbih$ https://salah-times.in/zikar [R=301,L,E=NO_CACHE:1]
 # NF-015: the Learn lessons were replaced by Sunnah Shorts; every old /learn URL goes to /shorts.
