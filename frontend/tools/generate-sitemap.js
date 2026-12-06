@@ -88,7 +88,8 @@ const pageEntries = staticPages.map(([url, changefreq, priority, sources]) =>
 // Noindex (see prerender-seo.js), so only prerender reads this list; it is not in the sitemap index.
 const prayerEntries = seo.PRAYER_PAGES.flatMap(page => [
   urlEntry(seo.prayerPageRoute(page), today, 'daily', '0.9'),
-  ...seo.PRAYER_PAGE_CITIES.map(city => urlEntry(seo.prayerPageRoute(page, city), today, 'daily', '0.7'))
+  // Consolidated cities (CITY_URL_REDIRECTS) get redirects from prerender-seo.js instead.
+  ...seo.PRAYER_PAGE_CITIES.filter(city => !seo.isStateNameEntry(city)).map(city => urlEntry(seo.prayerPageRoute(page, city), today, 'daily', '0.7'))
 ]);
 
 const citiesLastmod = lastModified([...prayerTimesSources, 'src/assets/locations.json']);

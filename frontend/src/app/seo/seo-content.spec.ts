@@ -159,13 +159,14 @@ describe('seo-content city lists and duas (SEO audit 2026-11-08)', () => {
     const chennai = at('Chennai', 'Tamil Nadu', 13.08, 80.27);
     const all = [
       chennai,
-      at('Madurai', 'Tamil Nadu', 9.93, 78.12),
-      at('Vellore', 'Tamil Nadu', 12.92, 79.13),
+      // Madurai and Vellore are consolidated (CITY_URL_REDIRECTS), so they are not listed as nearby cities.
+      at('Coimbatore', 'Tamil Nadu', 11.0, 76.96),
+      at('Salem', 'Tamil Nadu', 11.66, 78.15),
       at('Delhi Cantt', 'Delhi', 28.6, 77.13),
       at('Manipur', 'Manipur', 24.66, 93.9),
       at('Colombo', 'Western', 6.93, 79.85, 'Sri Lanka')
     ];
-    expect(nearbyCities(chennai, all, 3).map(city => city.city)).toEqual(['Vellore', 'Madurai', 'Delhi Cantt']);
+    expect(nearbyCities(chennai, all, 3).map(city => city.city)).toEqual(['Salem', 'Coimbatore', 'Delhi Cantt']);
   });
 
   it('resolves dua ids in categories against the "all" category', () => {

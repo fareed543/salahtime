@@ -807,6 +807,32 @@ for (const [from, to] of Object.entries(seo.CITY_URL_REDIRECTS)) {
   counts.cityRedirect = (counts.cityRedirect ?? 0) + 1;
 }
 
+// Time-of-day pages of a consolidated city (CITY_URL_REDIRECTS) are left out of the sitemap, so they
+// get a redirect to the same time page for the target city, or to the target's city page when the
+// target has no time pages of its own.
+const prayerCityKeys = new Set(seo.PRAYER_PAGE_CITIES.map(city => `${seo.citySlug(city.country ?? '')}/${seo.citySlug(city.city)}`));
+const buildPathRedirect = targetPath => [
+  '<!doctype html><html lang="en"><head><meta charset="utf-8">',
+  '<title>Prayer times</title>',
+  `<link rel="canonical" href="${escapeHtml(seo.SITE_URL + targetPath)}">`,
+  '<meta name="robots" content="noindex, follow">',
+  `<meta http-equiv="refresh" content="0; url=${escapeHtml(targetPath)}">`,
+  `<script>location.replace(${JSON.stringify(targetPath).replace(/</g, '\\u003c')} + location.search + location.hash);</script>`,
+  '</head><body>',
+  `<p>This page has moved to ${link(targetPath, 'prayer times')}.</p>`,
+  '</body></html>'
+].join('');
+for (const [from, to] of Object.entries(seo.CITY_URL_REDIRECTS)) {
+  const [countrySlug, slug] = from.split('/');
+  const targetHasPages = prayerCityKeys.has(to);
+  for (const page of seo.PRAYER_PAGES) {
+    const file = path.join(outDir, page.slug, countrySlug, `${slug}.html`);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, buildPathRedirect(targetHasPages ? `/${page.slug}/${to}` : `/prayer-times/${to}`), 'utf8');
+    counts.prayerRedirect = (counts.prayerRedirect ?? 0) + 1;
+  }
+}
+
 // A single dua is shown on top of its category page: same HTML and canonical as the parent, and
 // src/.htaccess can 404 any /duas URL that has no file here.
 const copyPage = (fromUrl, toUrl) => {
