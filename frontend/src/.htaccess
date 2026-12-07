@@ -138,7 +138,7 @@ RewriteRule ^blog/(write|my-articles)(/[^/]+)?$ noindex.html [L]
 
 # Only URLs the Angular router knows are served by index.html; everything else is a real 404.
 # Keep in sync with the routes (tools/check-spa-routes.js runs on prebuild and fails if a route is missing).
-RewriteRule ^(about|privacy-policy|sehri-iftar|zikar|qibla-direction|salah-calendar|zakat-calculator|masjid)$ index.html [L]
+RewriteRule ^(about|about/methodology|about/contact|privacy-policy|sehri-iftar|zikar|qibla-direction|salah-calendar|zakat-calculator|masjid)$ index.html [L]
 # Prayer times: /prayer-times, /<country>, /<country>/<city>, /<country>/<city>/<month>-<year> (NF-010)
 RewriteRule ^prayer-times(/[^/]+){0,3}$ index.html [L]
 # Sunnah Shorts (NF-015): /shorts and /shorts/<card>. Published cards are prerendered (served above);
