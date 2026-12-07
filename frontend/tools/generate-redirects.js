@@ -59,7 +59,19 @@ const notIndexed = [...new Set(locationsFile
   .filter(key => !seo.INDEXED_CITY_KEYS.has(key) && !(key in seo.CITY_URL_REDIRECTS)))].sort();
 const ramadanSlug = seo.RAMADAN_LIST_PATH.replace(/^\//, '');
 lines.push(`# ${notIndexed.length} cities not indexed (no clicks in the 3-month export): noindex shell.`);
-lines.push(`RewriteRule ^(prayer-times|${ramadanSlug})/(?:${notIndexed.join('|')})/?$ noindex.html [L]`);
+// One rule per chunk: a single very long line is dropped silently by Apache's config parser.
+const chunks = [];
+let chunk = [];
+let length = 0;
+for (const key of notIndexed) {
+  if (length + key.length > 3000 && chunk.length) { chunks.push(chunk); chunk = []; length = 0; }
+  chunk.push(key);
+  length += key.length + 1;
+}
+if (chunk.length) chunks.push(chunk);
+for (const part of chunks) {
+  lines.push(`RewriteRule ^(prayer-times|${ramadanSlug})/(?:${part.join('|')})/?$ noindex.html [L]`);
+}
 lines.push(END);
 const block = lines.join('\n');
 
