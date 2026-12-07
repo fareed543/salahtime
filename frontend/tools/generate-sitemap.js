@@ -58,6 +58,8 @@ const staticPages = [
   ['/', 'daily', '1.0', ['src/app/components/dashboard']],
   ['/prayer-times', 'daily', '0.9', prayerTimesSources],
   ['/about', 'monthly', '0.8', ['src/app/components/about']],
+  ['/about/methodology', 'monthly', '0.7', ['src/app/components/about']],
+  ['/about/contact', 'yearly', '0.5', ['src/app/components/about']],
   ['/privacy-policy', 'monthly', '0.6', ['src/app/components/privacy-policy']],
   ['/sehri-iftar', 'weekly', '0.7', ['src/app/components/ramzan']],
   ['/zikar', 'monthly', '0.7', ['src/app/components/tasbih']],
@@ -84,13 +86,6 @@ const pageEntries = staticPages.map(([url, changefreq, priority, sources]) =>
   urlEntry(url, lastModified(sources), changefreq, priority));
 
 
-// Prayer pages' titles carry today's times (refreshed by the daily deploy), so they change every day.
-// City-level time-of-day pages (/<slug>-time/<country>/<city>), restored 2026-12-06 (owner decision).
-const prayerEntries = seo.PRAYER_PAGES.flatMap(page => [
-  // Consolidated cities (CITY_URL_REDIRECTS) get redirects from prerender-seo.js instead.
-  ...seo.PRAYER_PAGE_CITIES.filter(city => !seo.isStateNameEntry(city)).map(city => urlEntry(seo.prayerPageRoute(page, city), today, 'daily', '0.7'))
-]);
-
 const citiesLastmod = lastModified([...prayerTimesSources, 'src/assets/locations.json']);
 // Country pages (/prayer-times/india ...) list every city in that country.
 const countryEntries = [...new Set(locations.map(location => location.country).filter(Boolean).map(slugify))]
@@ -99,10 +94,10 @@ const countryEntries = [...new Set(locations.map(location => location.country).f
 
 // States listed as cities ("Manipur") get no page; tools/prerender-seo.js redirects their old URL.
 const cityEntries = [...new Set(locations
-  .filter(location => !seo.isStateNameEntry(location, locations))
+  .filter(location => !seo.isStateNameEntry(location, locations) && seo.isIndexedCity(location))
   .map(location => [location.country, location.city].filter(Boolean).map(slugify).join('/')))]
   .sort()
-  .map(slug => urlEntry(`/prayer-times/${slug}`, citiesLastmod, 'daily', '0.9'));
+  .map(slug => urlEntry(`/prayer-times/${slug}`, citiesLastmod, 'weekly', '0.7'));
 
 // City pages with a Ramadan timetable (NF-009) and monthly timetables (NF-010). CR-027: every country —
 // the prerender works out each city's own time zone and its country's method (config/country-defaults.ts).
@@ -121,19 +116,7 @@ const ummAlQuraRamadan = (() => {
   return { start: start.format('YYYY-MM-DD'), end: end.format('YYYY-MM-DD') };
 })();
 const ramadanLastmod = today >= ummAlQuraRamadan.start && today <= ummAlQuraRamadan.end ? today : lastModified(ramadanSources);
-const ramadanEntries = timetableCities.map(city => urlEntry(seo.ramadanCityPath(city), ramadanLastmod, 'weekly', '0.7'));
-
-// NF-010: current and next month timetable per city (CR-027: all countries); they change only when the month changes.
-const monthSources = ['src/app/components/salahtime/city-month', 'src/app/seo', 'src/assets/locations.json'];
-const pageMonths = seo.cityPageMonths(new Date());
-const monthSourceDate = lastModified(monthSources);
-// A month page changes when its sources change, or on the 1st of the month it was first published.
-const monthLastmod = month => {
-  const firstOfMonth = `${month.year}-${String(month.month + 1).padStart(2, '0')}-01`;
-  return firstOfMonth > monthSourceDate && firstOfMonth <= today ? firstOfMonth : monthSourceDate;
-};
-const monthEntries = timetableCities.flatMap(city => pageMonths.map(month =>
-  urlEntry(seo.cityMonthPath(city, month), monthLastmod(month), 'monthly', '0.7')));
+const ramadanEntries = timetableCities.filter(city => seo.isIndexedCity(city)).map(city => urlEntry(seo.ramadanCityPath(city), ramadanLastmod, 'weekly', '0.7'));
 
 // Duas: one page per category (each lists all its duas). A single dua (/duas/<category>/<id>) opens
 // as a dialog over that page and canonicalises to it, so it is not listed.
@@ -245,21 +228,19 @@ const main = async () => {
 
   const sitemaps = [
     ['sitemap-pages.xml', pageEntries, lastModified(staticPages.flatMap(page => page[3]))],
-    // Country pages and city pages (/prayer-times/<country>/<city>), restored 2026-12-06. Monthly and Ramadan URLs 301 to /prayer-times.
+    // Country pages and city pages (/prayer-times/<country>/<city>). Time-of-day and monthly URLs 301 to the city page (manual-action fix 2026-12-07).
     ['sitemap-cities.xml', [...countryEntries, ...cityEntries], citiesLastmod],
-    ['sitemap-time-pages.xml', prayerEntries, today],
     // Not in the sitemap index (see below): the masjid list is still beta, so only the prerender step reads this file.
     ['sitemap-noindex.xml', [urlEntry('/masjid', today, 'daily', '0.7'), ...masjidEntries], today],
     ['sitemap-blog.xml', blogEntries, articles.map(articleLastmod).sort().pop() || today],
     ['sitemap-duas.xml', duaEntries, lastModified(duaSources)],
     ...(shortsPages ? [['sitemap-shorts.xml', shortsEntries, today]] : []),
-    ['sitemap-sehri-iftar.xml', ramadanEntries, ramadanLastmod],
-    ['sitemap-months.xml', monthEntries, pageMonths.map(monthLastmod).sort().pop()]
+    ['sitemap-sehri-iftar.xml', ramadanEntries, ramadanLastmod]
   ];
   // Without the Shorts module its old sitemap must go, or prerender-seo.js would look for its pages.
   if (!shortsPages) fs.rmSync(path.join(root, 'src/sitemap-shorts.xml'), { force: true });
   // Replaced by sitemap-noindex.xml: a leftover file would be prerendered and double-counted.
-  for (const old of ['sitemap-prayers.xml', 'sitemap-masjids.xml']) fs.rmSync(path.join(root, 'src', old), { force: true });
+  for (const old of ['sitemap-prayers.xml', 'sitemap-masjids.xml', 'sitemap-time-pages.xml', 'sitemap-months.xml']) fs.rmSync(path.join(root, 'src', old), { force: true });
 
   for (const [file, entries] of sitemaps) {
     fs.writeFileSync(path.join(root, 'src', file), urlset(entries), 'utf8');
@@ -276,7 +257,7 @@ const main = async () => {
   ].join('\n');
   fs.writeFileSync(path.join(root, 'src/sitemap.xml'), sitemapIndex, 'utf8');
 
-  console.log(`Generated sitemap index with ${pageEntries.length} pages, ${countryEntries.length} country pages, ${cityEntries.length} city URLs, ${masjidEntries.length} masjid pages, ${blogEntries.length} blog pages, ${duaEntries.length} dua categories, ${shortsEntries.length} Sunnah cards, ${ramadanEntries.length} Ramadan city pages and ${monthEntries.length} monthly timetables.`);
+  console.log(`Generated sitemap index with ${pageEntries.length} pages, ${countryEntries.length} country pages, ${cityEntries.length} city URLs, ${masjidEntries.length} masjid pages, ${blogEntries.length} blog pages, ${duaEntries.length} dua categories, ${shortsEntries.length} Sunnah cards, ${ramadanEntries.length} Ramadan city pages.`);
 };
 
 main().catch(error => {

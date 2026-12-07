@@ -47,6 +47,19 @@ for (const [from, to] of Object.entries(seo.CITY_URL_REDIRECTS)) {
     lines.push(`RewriteRule ^(${timeAlternation})/${esc(from)}/?$ ${SITE}/prayer-times/${to} [R=301,L,NE,E=NO_CACHE:1]`);
   }
 }
+// Manual-action fix (2026-12-07): time-of-day pages for a city and monthly timetables 301 to the city page,
+// so only /prayer-times and city/country pages stay indexable. Covers every city, not only CITY_URL_REDIRECTS.
+lines.push(`RewriteRule ^(${timeAlternation})/([a-z0-9-]+)/([a-z0-9-]+)/?$ ${SITE}/prayer-times/$2/$3 [R=301,L,NE,E=NO_CACHE:1]`);
+lines.push(`RewriteRule ^prayer-times/([a-z0-9-]+)/([a-z0-9-]+)/[a-z]+-[0-9]{4}/?$ ${SITE}/prayer-times/$1/$2 [R=301,L,NE,E=NO_CACHE:1]`);
+// 2026-12-07 manual-action fix: cities with no clicks in the Search Console 3-month export (INDEXED_CITY_KEYS)
+// keep their URLs but are served the noindex shell, so they say noindex before any JavaScript runs.
+const locationsFile = JSON.parse(fs.readFileSync(path.join(root, 'src/assets/locations.json'), 'utf8'));
+const notIndexed = [...new Set(locationsFile
+  .map(location => `${seo.citySlug(location.country ?? '')}/${seo.citySlug(location.city)}`)
+  .filter(key => !seo.INDEXED_CITY_KEYS.has(key) && !(key in seo.CITY_URL_REDIRECTS)))].sort();
+const ramadanSlug = seo.RAMADAN_LIST_PATH.replace(/^\//, '');
+lines.push(`# ${notIndexed.length} cities not indexed (no clicks in the 3-month export): noindex shell.`);
+lines.push(`RewriteRule ^(prayer-times|${ramadanSlug})/(?:${notIndexed.join('|')})/?$ noindex.html [L]`);
 lines.push(END);
 const block = lines.join('\n');
 

@@ -24,7 +24,8 @@ import {
   ramadanCitySchema,
   ramadanDays,
   ramadanRange,
-  ramadanToday
+  ramadanToday,
+  isIndexedCity
 } from 'src/app/seo/seo-content';
 import { HijriCalendarService } from 'src/app/services/hijri-calendar.service';
 import { SeoService } from 'src/app/services/seo.service';
@@ -152,7 +153,7 @@ export class RamadanCityComponent implements OnInit, OnDestroy {
       await this.localise(lang, city, range, alternates);
     } else {
       const meta = ramadanCityMeta(city, this.rows, this.today);
-      this.seo.apply({ title: meta.title, description: meta.description, canonicalPath: enPath });
+      this.seo.apply({ title: meta.title, description: meta.description, canonicalPath: enPath, robots: isIndexedCity(city) ? 'index, follow' : 'noindex, follow' });
       this.seo.setSchema(SCHEMA_ID, ramadanCitySchema(city, meta, this.faq));
       this.seo.setAlternates(alternates);
     }
@@ -192,7 +193,7 @@ export class RamadanCityComponent implements OnInit, OnDestroy {
       otherCities: lang === 'ur' ? 'دوسرے شہروں میں سحری و افطار' : 'إمساكية رمضان في مدن أخرى',
     };
 
-    this.seo.apply({ title: meta.title, description: meta.description, canonicalPath: langPath(lang, ramadanCityPath(city)) });
+    this.seo.apply({ title: meta.title, description: meta.description, canonicalPath: langPath(lang, ramadanCityPath(city)), robots: isIndexedCity(city) ? 'index, follow' : 'noindex, follow' });
     this.seo.setSchema(SCHEMA_ID, { '@context': 'https://schema.org', ...faqPageSchema(page.faq) });
     this.seo.setAlternates(alternates);
   }

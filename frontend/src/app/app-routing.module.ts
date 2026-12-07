@@ -104,6 +104,28 @@ const routes: Routes = [
         redirectTo: 'prayer-times/:city'
       },
       {
+        path: 'about/methodology',
+        loadChildren: () => import('./components/about/methodology/methodology.module').then(m => m.MethodologyModule),
+        data: {
+          seo: {
+            title: 'How SalahTime Calculates Prayer Times | SalahTime',
+            description: 'How SalahTime works out Fajr, Dhuhr, Asr, Maghrib and Isha times on your device: calculation methods, Hanafi and Shafi Asr, and sources.',
+            canonicalPath: '/about/methodology'
+          }
+        }
+      },
+      {
+        path: 'about/contact',
+        loadChildren: () => import('./components/about/contact/contact.module').then(m => m.ContactModule),
+        data: {
+          seo: {
+            title: 'Contact SalahTime | SalahTime',
+            description: 'Contact the SalahTime team with questions, corrections or feedback about prayer times, the website or the app.',
+            canonicalPath: '/about/contact'
+          }
+        }
+      },
+      {
         path: 'about',
         loadChildren: () => import('./components/about/about.module').then(m => m.AboutModule),
         data: {

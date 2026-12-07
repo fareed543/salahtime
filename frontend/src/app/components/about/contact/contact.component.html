@@ -1,0 +1,14 @@
+<app-screen-header
+    [title]="'aboutUs.contact.TITLE' | translate"
+    [showBack]="true"
+    backFallback="/about">
+</app-screen-header>
+
+<section class="card shadow-sm mb-3">
+    <div class="card-body">
+        <p>{{ 'aboutUs.contact.TEXT' | translate }}</p>
+        <p class="mb-3"><strong>{{ 'aboutUs.contact.EMAIL_LABEL' | translate }}:</strong>
+            <a class="fixed-ltr" [href]="'mailto:' + email">{{ email }}</a></p>
+        <p class="small text-muted mb-0">{{ 'aboutUs.contact.REPORT_TEXT' | translate }}</p>
+    </div>
+</section>

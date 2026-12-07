@@ -625,6 +625,29 @@
       "ACCURACY_TITLE": "ما مدى دقة الأوقات؟",
       "ACCURACY": "للطريقة نفسها، تطابق الأوقات المحسوبة عادةً الجداول المنشورة في حدود دقائق قليلة. تضيف مساجد كثيرة بضع دقائق احتياطًا، فإن اختلف مسجدك فاستخدم تعديلات الصلاة في الإعدادات لمطابقته.",
       "CHANGE_SETTINGS": "تغيير الطريقة والمذهب"
+    },
+    "trust": {
+      "WHO_TITLE": "Who runs SalahTime",
+      "WHO_TEXT": "SalahTime is operated by Mohammad Abdul Fareed. It was built to give Muslims accurate prayer times for their own location, and to keep them working without internet.",
+      "PURPOSE_TITLE": "Our purpose",
+      "PURPOSE_TEXT": "Our goal is simple: prayer times you can rely on, wherever you are. Once your city is set, SalahTime calculates the times on your device, so they still show when the connection drops.",
+      "METHOD_LINK": "How the times are calculated (methodology)",
+      "CONTACT_LINK": "Contact us",
+      "BYLINE": "By the SalahTime editorial team"
+    },
+    "method": {
+      "TITLE": "How SalahTime calculates prayer times",
+      "INTRO": "Times are calculated on your device from the sun's position at your city's coordinates. SalahTime does not use an external prayer-time service.",
+      "MADHAB_TITLE": "Hanafi and Shafi Asr",
+      "MADHAB_TEXT": "Asr begins when an object's shadow reaches a set length. Hanafi uses twice the object's length, which makes Asr later. Shafi, Maliki and Hanbali use the object's own length. You choose the madhab in Settings.",
+      "SOURCES_TITLE": "Sources",
+      "SOURCES_TEXT": "Each method's Fajr and Isha angles are the published values listed in the table above. The sun's position and solar noon come from standard solar-position formulas, computed in the app. Times are shown in the city's own time zone."
+    },
+    "contact": {
+      "TITLE": "Contact SalahTime",
+      "TEXT": "Send questions, corrections or feedback to:",
+      "EMAIL_LABEL": "Email",
+      "REPORT_TEXT": "To report a problem inside the app, use Report Issue in the app menu."
     }
   },
   "salahAdjustments": "تعديلات فرز صلاح (دقائق)",

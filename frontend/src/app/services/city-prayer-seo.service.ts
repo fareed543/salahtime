@@ -9,21 +9,19 @@ import {
   SeoLang, cityLangs, langOfPath, langPath, localCityMeta, localCityName, localCountryName
 } from '../seo/seo-content-i18n';
 import {
-  cityFaqItems,
-  cityFocusHeading,
-  cityFocusItems,
   cityIntroDescription,
   cityIntroTitle,
   cityPageMeta,
   cityPageSchema,
   clockTime,
-  FaqItem,
   FarzKey,
   HOME_POPULAR_CITIES,
   SITE_URL,
   citySlug as slugOfCity,
   cityRoute as routeOfCity,
-  prayerPageLinks
+  prayerPageLinks,
+  isIndexedCity,
+  qiblaSummary
 } from '../seo/seo-content';
 
 export { citySlug, cityRoute } from '../seo/seo-content';
@@ -72,16 +70,8 @@ export class CityPrayerSeoService {
     return cityIntroDescription(this.city);
   }
 
-  get focusHeading(): string {
-    return cityFocusHeading(this.city);
-  }
-
-  get focusItems(): Array<{ title: string; body: string }> {
-    return cityFocusItems(this.city);
-  }
-
-  get faqItems(): FaqItem[] {
-    return cityFaqItems(this.city);
+  get qiblaLine(): string | null {
+    return qiblaSummary(this.city);
   }
 
   /** CR-006: links to the per-prayer pages, using the city version when the city has one. */
@@ -130,7 +120,7 @@ export class CityPrayerSeoService {
       : english;
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
-    this.meta.updateTag({ name: 'robots', content: 'index, follow' });
+    this.meta.updateTag({ name: 'robots', content: this.city && !isIndexedCity(this.city) ? 'noindex, follow' : 'index, follow' });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: url });

@@ -214,12 +214,8 @@ const renderPage = ({ title, description, url, schemas = [], body, image = null,
 
 // ---------------------------------------------------------------- page builders
 
-const cityContentSection = city => [
-  `<section><h2>${escapeHtml(seo.cityIntroTitle(city))}</h2><p>${escapeHtml(seo.cityIntroDescription(city))}</p>`,
-  `<h3>${escapeHtml(seo.cityFocusHeading(city))}</h3>`,
-  seo.cityFocusItems(city).map(item => `<h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.body)}</p>`).join(''),
-  `<h3>Prayer Times FAQ</h3>${faqHtml(seo.cityFaqItems(city), 'h4')}</section>`
-].join('');
+const cityContentSection = city =>
+  `<section><h2>${escapeHtml(seo.cityIntroTitle(city))}</h2><p>${escapeHtml(seo.cityIntroDescription(city))}</p>${seo.qiblaSummary(city) ? `<p>${escapeHtml(seo.qiblaSummary(city))}</p>` : ''}</section>`;
 
 // ---------------------------------------------------------------- CR-028 Urdu / Arabic
 const langsOf = city => seoI18n.cityLangs(city, indiaPopular);
@@ -261,7 +257,7 @@ const buildLocalCity = (lang, city) => {
     `<section><p>${link(seoI18n.langPath(lang, seo.ramadanCityPath(city)), page.ramadanLink)} · ${link(cityHref(city), page.englishLink)}</p>`,
     `<h2>${escapeHtml(page.nearbyTitle)}</h2>${linkList(sameLangNearby(lang, city).map(other => link(seoI18n.langPath(lang, cityHref(other)), seoI18n.localCityName(lang, other, localNames))))}</section>`,
   ].join('');
-  return renderPage({ ...meta, url, lang, alternates: alternatesFor(city, 'city'),
+  return renderPage({ ...meta, url, lang, alternates: alternatesFor(city, 'city'), noindex: !seo.isIndexedCity(city),
     schemas: [['city-prayer-times-schema', { '@context': 'https://schema.org', ...seo.faqPageSchema(page.faq) }]], body });
 };
 
@@ -291,7 +287,7 @@ const buildLocalRamadan = (lang, city) => {
     `<section><p>${link(seoI18n.langPath(lang, cityHref(city)), page.prayerLink)}</p>`,
     `<h2>${escapeHtml(page.nearbyTitle)}</h2>${linkList(sameLangNearby(lang, city).map(other => link(seoI18n.langPath(lang, seo.ramadanCityPath(other)), seoI18n.localCityName(lang, other, localNames))))}</section>`,
   ].join('');
-  return renderPage({ ...meta, url, lang, alternates: alternatesFor(city, 'ramadan'),
+  return renderPage({ ...meta, url, lang, alternates: alternatesFor(city, 'ramadan'), noindex: !seo.isIndexedCity(city),
     schemas: [['ramadan-city-schema', { '@context': 'https://schema.org', ...seo.faqPageSchema(page.faq) }]], body });
 };
 
@@ -332,7 +328,7 @@ const buildCity = city => {
     linkList(nearby.map(other => link(cityHref(other), other.city))),
     `<p>${link(`/prayer-times/${countrySlug}`, `All cities in ${city.country}`)}</p></section>`
   ].join('');
-  return renderPage({ ...meta, alternates: alternatesFor(city, 'city'), schemas: [['city-prayer-times-schema', seo.cityPageSchema(city)]], body });
+  return renderPage({ ...meta, alternates: alternatesFor(city, 'city'), noindex: !seo.isIndexedCity(city), schemas: [['city-prayer-times-schema', seo.cityPageSchema(city)]], body });
 };
 
 const buildPrayerTimesIndex = () => {
@@ -556,6 +552,7 @@ const buildDuaCategory = category => {
   const body = [
     `<nav aria-label="Breadcrumb">${link('/', 'Home')} › ${link(seo.DUA_LIST_PATH, 'Duas')}</nav>`,
     `<h1>${escapeHtml(meta.heading)}</h1>`,
+    '<p>By the SalahTime editorial team</p>',
     category.description ? `<p>${escapeHtml(category.description)}</p>` : '',
     ...category.duas.map(dua => [
       `<section><h2>${escapeHtml(dua.title)}</h2>`,
@@ -655,7 +652,7 @@ const buildRamadanCity = city => {
     `<section><h2>Sehri and Iftar in cities near ${escapeHtml(city.city)}</h2>${linkList(nearby.map(other => link(seo.ramadanCityPath(other), other.city)))}</section>`,
     `<p>${link(cityHref(city), `Prayer times in ${city.city} today`)} · ${link(seo.RAMADAN_LIST_PATH, 'Sehri and Iftar in other cities')}</p>`
   ].join('');
-  return renderPage({ ...meta, alternates: alternatesFor(city, 'ramadan'), schemas: [['ramadan-city-schema', seo.ramadanCitySchema(city, meta, faq)]], body });
+  return renderPage({ ...meta, alternates: alternatesFor(city, 'ramadan'), noindex: !seo.isIndexedCity(city), schemas: [['ramadan-city-schema', seo.ramadanCitySchema(city, meta, faq)]], body });
 };
 
 // ---------------------------------------------------------------- monthly timetables (NF-010)
