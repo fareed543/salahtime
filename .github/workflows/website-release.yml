@@ -19,6 +19,7 @@
 # .deploy-manifest.json as Jenkins' deploy/ftp-deploy.js, so both can release.
 
 name: Website release
+run-name: Website release - build ${{ github.event_name == 'push' && github.ref_name || inputs.branch || vars.WEBSITE_BRANCH }} (${{ github.event_name }})
 
 on:
   push:
