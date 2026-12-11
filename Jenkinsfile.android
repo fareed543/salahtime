@@ -26,7 +26,7 @@ pipeline {
   agent any
 
   parameters {
-    string(name: 'BRANCH', defaultValue: 'feature-dev/1.0.54', description: 'Git branch to build.')
+    string(name: 'BRANCH', defaultValue: 'feature-dev/1.0.55', description: 'Git branch to build.')
     booleanParam(name: 'UPLOAD', defaultValue: true,
       description: 'Untick to only build the signed .aab/.apk (kept with this build in Jenkins) without sending it to Play.')
     choice(name: 'TRACK', choices: ['production', 'internal', 'alpha', 'beta'],
