@@ -1,6 +1,5 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, Inject, NgZone, OnDestroy, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { firstValueFrom, Subscription } from 'rxjs';
 import { SalahKey, SalahLocationSelection, SalahSettings } from 'src/app/models/salah.model';
@@ -23,7 +22,6 @@ import { LocationService } from 'src/app/services/location.service';
 import { RamadanApiService } from 'src/app/services/ramadan-api.service';
 import { SettingsService } from 'src/app/services/settings.service';
 import { WaqtService } from 'src/app/services/waqt.service';
-import { SettingsDialogComponent, SETTINGS_DIALOG_CONFIG } from 'src/app/shared/dialogs/settings-dialog/settings-dialog.component';
 import { defaultPrayerLocation } from 'src/app/utils/default-prayer-location';
 import { locationNow, locationOffsetHours } from 'src/app/utils/location-timezone';
 import { nextPrayer, timeUntil } from 'src/app/utils/next-prayer';
@@ -94,7 +92,6 @@ export class WebHomeComponent implements OnInit, OnDestroy {
     private readonly hijriCalendar: HijriCalendarService,
     private readonly ramadanApi: RamadanApiService,
     private readonly blogApi: BlogApiService,
-    private readonly matDialog: MatDialog,
     private readonly router: Router,
     private readonly zone: NgZone,
     @Inject(DOCUMENT) private readonly document: Document
@@ -126,10 +123,6 @@ export class WebHomeComponent implements OnInit, OnDestroy {
 
   get hasCountdownHours(): boolean {
     return this.countdown.hours > 0;
-  }
-
-  openCityPicker(): void {
-    this.matDialog.open(SettingsDialogComponent, SETTINGS_DIALOG_CONFIG);
   }
 
   masjidLink(masjid: any): string {

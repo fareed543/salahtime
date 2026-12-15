@@ -11,9 +11,11 @@
         </p>
         <h1 id="whTitle" class="wh-hero-title">{{ 'WEB_HOME.HERO_TITLE' | translate:{ city: cityName } }}</h1>
         <div class="wh-hero-actions">
-          <button type="button" class="wh-chip-button" (click)="openCityPicker()">
+          <button type="button" class="wh-chip-button" (click)="cityControl.openLocationDialog()">
             <i class="bi bi-geo-alt" aria-hidden="true"></i>{{ 'WEB_HOME.CHANGE_CITY' | translate }}
           </button>
+          <!-- Location selection dialog (same as the prayer-times page). Its search bar is hidden here: the button opens the dialog. -->
+          <app-autocomplete-control #cityControl class="wh-location-control"></app-autocomplete-control>
           <span class="wh-hero-hint" *ngIf="usingDefaultCity">{{ 'WEB_HOME.DEFAULT_CITY_HINT' | translate }}</span>
         </div>
 
