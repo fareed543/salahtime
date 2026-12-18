@@ -128,7 +128,7 @@ describe('seo-content Ramadan city pages (NF-009) and monthly timetables (NF-010
     const meta = cityMonthMeta(longCity, month, rows);
     expect(meta.title.length).withContext(meta.title).toBeLessThanOrEqual(62);
     expect(meta.description).toContain('on the 31st');
-    expect(meta.url).toBe('https://salah-times.in/prayer-times/india/thiruvananthapuram/december-2026');
+    expect(meta.url).toBe('https://salah-times.in/namaz-timings/india/thiruvananthapuram/december-2026');
   });
 });
 
