@@ -34,7 +34,7 @@
       </div>
 
       <div class="ms-auto header-actions">
-        <button class="btn btn-link btn-square btn-link-header p-1 p-md-2" [attr.aria-label]="'COMMON.RATE_ON_PLAY_STORE' | translate"
+        <button *ngIf="isNativeApp" class="btn btn-link btn-square btn-link-header p-1 p-md-2" [attr.aria-label]="'COMMON.RATE_ON_PLAY_STORE' | translate"
           (click)="openPlayStore()">
           <i class="bi bi-google-play fs-5"></i>
         </button>
@@ -49,12 +49,25 @@
           <span class="update-badge badge rounded-pill bg-danger">1</span>
         </button>
 
-        <button class="btn btn-link btn-square btn-link-header p-1 p-md-2"
+        <button *ngIf="isNativeApp" class="btn btn-link btn-square btn-link-header p-1 p-md-2"
           type="button"
           [attr.aria-label]="'COMMON.OPEN_LANGUAGE_SELECTION' | translate"
           (click)="openLanguageDialog()">
           <i class="bi bi-translate fs-5"></i>
         </button>
+
+        <!-- Website header: language (current name), Login, Download App. -->
+        <ng-container *ngIf="!isNativeApp">
+          <button class="header-lang-btn" type="button"
+            [attr.aria-label]="'COMMON.OPEN_LANGUAGE_SELECTION' | translate"
+            (click)="openLanguageDialog()">
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span>{{ languageLabel }}</span>
+            <i class="bi bi-caret-down-fill header-lang-caret" aria-hidden="true"></i>
+          </button>
+          <a *ngIf="!isLoggedIn" class="header-login-link" [routerLink]="['/login']">{{ 'MENU.LOGIN' | translate }}</a>
+          <a class="header-download-btn" [href]="downloadAppUrl" target="_blank" rel="noopener noreferrer">{{ 'COMMON.DOWNLOAD_APP' | translate }}</a>
+        </ng-container>
 
       </div>
     </div>

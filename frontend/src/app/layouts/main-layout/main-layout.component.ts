@@ -164,6 +164,16 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
     return animation || parts.join('/');
   }
 
+  /** Website header: the current language's own name (e.g. "English", "हिन्दी"). */
+  get languageLabel(): string {
+    return this.i18n.getLangName(this.i18n.current());
+  }
+
+  /** Website header: Play Store link with the install referrer for this section. */
+  get downloadAppUrl(): string {
+    return playStoreLink('header', this.router.url);
+  }
+
   openPlayStore(): void {
     this.document.defaultView?.open(playStoreLink('header', this.router.url), '_blank', 'noopener,noreferrer');
   }
