@@ -38,19 +38,19 @@ for (const [from, to] of Object.entries(seo.CITY_URL_REDIRECTS)) {
   if (!fromCountry || !fromCity || !toCountry || !toCity) throw new Error(`Bad redirect ${from} -> ${to}`);
   const esc = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   lines.push(`# ${from} -> ${to}`);
-  // City page and any month page (e.g. /prayer-times/india/berhampur/december-2026).
-  lines.push(`RewriteRule ^prayer-times/${esc(from)}(/[a-z]+-[0-9]{4})?/?$ ${SITE}/prayer-times/${to} [R=301,L,NE,E=NO_CACHE:1]`);
+  // City page and any month page (e.g. /namaz-timings/india/berhampur/december-2026).
+  lines.push(`RewriteRule ^(?:prayer-times|namaz-timings)/${esc(from)}(/[a-z]+-[0-9]{4})?/?$ ${SITE}/namaz-timings/${to} [R=301,L,NE,E=NO_CACHE:1]`);
   // Time-of-day pages.
   if (prayerCityKeys.has(to)) {
     lines.push(`RewriteRule ^(${timeAlternation})/${esc(from)}/?$ ${SITE}/$1/${to} [R=301,L,NE,E=NO_CACHE:1]`);
   } else {
-    lines.push(`RewriteRule ^(${timeAlternation})/${esc(from)}/?$ ${SITE}/prayer-times/${to} [R=301,L,NE,E=NO_CACHE:1]`);
+    lines.push(`RewriteRule ^(${timeAlternation})/${esc(from)}/?$ ${SITE}/namaz-timings/${to} [R=301,L,NE,E=NO_CACHE:1]`);
   }
 }
 // Manual-action fix (2026-12-07): time-of-day pages for a city and monthly timetables 301 to the city page,
-// so only /prayer-times and city/country pages stay indexable. Covers every city, not only CITY_URL_REDIRECTS.
-lines.push(`RewriteRule ^(${timeAlternation})/([a-z0-9-]+)/([a-z0-9-]+)/?$ ${SITE}/prayer-times/$2/$3 [R=301,L,NE,E=NO_CACHE:1]`);
-lines.push(`RewriteRule ^prayer-times/([a-z0-9-]+)/([a-z0-9-]+)/[a-z]+-[0-9]{4}/?$ ${SITE}/prayer-times/$1/$2 [R=301,L,NE,E=NO_CACHE:1]`);
+// so only /namaz-timings and city/country pages stay indexable. Covers every city, not only CITY_URL_REDIRECTS.
+lines.push(`RewriteRule ^(${timeAlternation})/([a-z0-9-]+)/([a-z0-9-]+)/?$ ${SITE}/namaz-timings/$2/$3 [R=301,L,NE,E=NO_CACHE:1]`);
+lines.push(`RewriteRule ^(?:prayer-times|namaz-timings)/([a-z0-9-]+)/([a-z0-9-]+)/[a-z]+-[0-9]{4}/?$ ${SITE}/namaz-timings/$1/$2 [R=301,L,NE,E=NO_CACHE:1]`);
 // 2026-12-07 manual-action fix: cities with no clicks in the Search Console 3-month export (INDEXED_CITY_KEYS)
 // keep their URLs but are served the noindex shell, so they say noindex before any JavaScript runs.
 const locationsFile = JSON.parse(fs.readFileSync(path.join(root, 'src/assets/locations.json'), 'utf8'));
@@ -70,7 +70,7 @@ for (const key of notIndexed) {
 }
 if (chunk.length) chunks.push(chunk);
 for (const part of chunks) {
-  lines.push(`RewriteRule ^(prayer-times|${ramadanSlug})/(?:${part.join('|')})/?$ noindex.html [L]`);
+  lines.push(`RewriteRule ^(prayer-times|namaz-timings|${ramadanSlug})/(?:${part.join('|')})/?$ noindex.html [L]`);
 }
 lines.push(END);
 const block = lines.join('\n');
