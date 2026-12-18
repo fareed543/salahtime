@@ -525,6 +525,9 @@ export class SalahtimeComponent implements OnInit, OnDestroy {
       }
       .sheet {
         width: 100%;
+        min-height: 276mm;
+        display: flex;
+        flex-direction: column;
       }
       .topbar {
         display: flex;
@@ -592,7 +595,7 @@ export class SalahtimeComponent implements OnInit, OnDestroy {
         color: #111827;
       }
       tbody td {
-        padding: 4px 5px;
+        padding: 6px 5px;
         vertical-align: middle;
         line-height: 1.15;
       }
@@ -620,7 +623,7 @@ export class SalahtimeComponent implements OnInit, OnDestroy {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-top: 10px;
+        margin-top: auto;
         padding-top: 8px;
         border-top: 1px solid #d1d5db;
         font-size: 10px;
