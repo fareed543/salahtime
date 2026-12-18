@@ -22,8 +22,19 @@
         </div>
       </a>
 
+      <!-- Website only: current city, opens the location picker. The control's own search bar is hidden. -->
+      <div class="header-location" *ngIf="!isNativeApp">
+        <button class="btn btn-link header-location-chip" type="button" (click)="headerCity.openLocationDialog()"
+          [attr.aria-label]="'LOCATION_DIALOG.CHANGE_CITY' | translate">
+          <i class="bi bi-geo-alt" aria-hidden="true"></i>
+          <span class="header-location-name">{{ headerCity?.selectedLocationLabel }}</span>
+          <i class="bi bi-chevron-down header-location-caret" aria-hidden="true"></i>
+        </button>
+        <app-autocomplete-control #headerCity class="header-location-control"></app-autocomplete-control>
+      </div>
+
       <div class="ms-auto header-actions">
-        <button class="btn btn-link btn-square btn-link-header p-1 p-md-2" [attr.aria-label]="'COMMON.RATE_ON_PLAY_STORE' | translate"
+        <button *ngIf="isNativeApp" class="btn btn-link btn-square btn-link-header p-1 p-md-2" [attr.aria-label]="'COMMON.RATE_ON_PLAY_STORE' | translate"
           (click)="openPlayStore()">
           <i class="bi bi-google-play fs-5"></i>
         </button>
@@ -38,12 +49,25 @@
           <span class="update-badge badge rounded-pill bg-danger">1</span>
         </button>
 
-        <button class="btn btn-link btn-square btn-link-header p-1 p-md-2"
+        <button *ngIf="isNativeApp" class="btn btn-link btn-square btn-link-header p-1 p-md-2"
           type="button"
           [attr.aria-label]="'COMMON.OPEN_LANGUAGE_SELECTION' | translate"
           (click)="openLanguageDialog()">
           <i class="bi bi-translate fs-5"></i>
         </button>
+
+        <!-- Website header: language (current name), Login, Download App. -->
+        <ng-container *ngIf="!isNativeApp">
+          <button class="header-lang-btn" type="button"
+            [attr.aria-label]="'COMMON.OPEN_LANGUAGE_SELECTION' | translate"
+            (click)="openLanguageDialog()">
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span>{{ languageLabel }}</span>
+            <i class="bi bi-caret-down-fill header-lang-caret" aria-hidden="true"></i>
+          </button>
+          <a *ngIf="!isLoggedIn" class="header-login-link" [routerLink]="['/login']">{{ 'MENU.LOGIN' | translate }}</a>
+          <a class="header-download-btn" [href]="downloadAppUrl" target="_blank" rel="noopener noreferrer">{{ 'COMMON.DOWNLOAD_APP' | translate }}</a>
+        </ng-container>
 
       </div>
     </div>
@@ -143,7 +167,7 @@
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" [routerLink]="['/prayer-times']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link" [routerLink]="['/namaz-timings']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
             <i class="nav-icon bi bi-clock-history" aria-hidden="true"></i>
             <span class="nav-text">{{ 'NAV.SALAH' | translate }}</span>
           </a>

@@ -10,7 +10,7 @@ export interface WebHomeFeature {
 }
 
 export const WEB_HOME_FEATURES: WebHomeFeature[] = [
-  { key: 'PRAYER_TIMES', icon: 'bi-clock', route: '/prayer-times' },
+  { key: 'PRAYER_TIMES', icon: 'bi-clock', route: '/namaz-timings' },
   { key: 'TIMETABLE', icon: 'bi-calendar3', route: '/salah-calendar' },
   { key: 'AZAN_ALARM', icon: 'bi-alarm', route: '/settings', appOnly: true },
   { key: 'QIBLA', icon: 'bi-compass', route: '/qibla-direction' },

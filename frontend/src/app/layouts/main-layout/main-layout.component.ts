@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { animate, query, style, transition, trigger } from '@angular/animations';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { environment } from 'src/environments/environment';
@@ -41,6 +41,8 @@ export function isHiddenOnWebsite(item: MenuConfigItem, native = Capacitor.isNat
   ]
 })
 export class MainLayoutComponent implements OnInit, OnDestroy {
+  readonly isNativeApp = Capacitor.isNativePlatform();
+  @ViewChild('headerCity') headerCity: any;
   private readonly menuLabelFallbacks: Record<string, string> = {
     'MENU.DUAS': 'Duas',
     'MENU.DUAS_SHORTCUT': 'Duas shortcut',
@@ -160,6 +162,16 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
     }
 
     return animation || parts.join('/');
+  }
+
+  /** Website header: the current language's own name (e.g. "English", "हिन्दी"). */
+  get languageLabel(): string {
+    return this.i18n.getLangName(this.i18n.current());
+  }
+
+  /** Website header: Play Store link with the install referrer for this section. */
+  get downloadAppUrl(): string {
+    return playStoreLink('header', this.router.url);
   }
 
   openPlayStore(): void {

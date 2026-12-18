@@ -1,7 +1,7 @@
 <div class="dashboard-page">
   <!-- The SEO heading and text below are for the website; the app keeps the heading for screen readers only. -->
   <h1 class="dashboard-page-title mb-3" [class.visually-hidden]="isNativeApp">{{ 'DASHBOARD.PAGE_TITLE' | translate }}</h1>
-  <div class="row gx-3 align-items-center mb-3 dashboard-top-row">
+  <div class="row gx-3 align-items-center mb-3 dashboard-top-row" *ngIf="isNativeApp">
     <app-autocomplete-control
       (notificationSettingsClick)="openReminderDefaultsDialog()"
       (settingsClick)="openSettingsDialog()"></app-autocomplete-control>
@@ -302,7 +302,7 @@
       <h2 id="dashboard-cities-title" class="dashboard-section-title mb-2">Prayer times in popular cities</h2>
       <p class="text-secondary mb-3">Today's Fajr, Dhuhr, Asr, Maghrib and Isha times for cities across India.</p>
       <app-country-city-list [cities]="popularCities" countrySlug="india"></app-country-city-list>
-      <a routerLink="/prayer-times/india" class="d-inline-block mt-2">Browse all cities in India</a>
+      <a routerLink="/namaz-timings/india" class="d-inline-block mt-2">Browse all cities in India</a>
     </div>
   </section>
 

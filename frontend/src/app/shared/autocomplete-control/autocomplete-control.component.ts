@@ -6,6 +6,7 @@ import {
   OnInit,
   Output
 } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { LocationService } from 'src/app/services/location.service';
 import { PrayerNotificationSyncService } from 'src/app/services/prayer-notification-sync.service';
 import { SettingsService } from 'src/app/services/settings.service';
@@ -25,6 +26,8 @@ type LocationDialogStep = 'options' | 'search';
   styleUrls: ['./autocomplete-control.component.scss']
 })
 export class AutocompleteControlComponent implements OnInit, OnDestroy {
+  // Website: compact dialog so every option fits on one screen. Native app keeps the full layout.
+  readonly compactDialog = !Capacitor.isNativePlatform();
 
   locations: SalahLocationCity[] = [];
 

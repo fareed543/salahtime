@@ -56,7 +56,7 @@ const shortsPages = fs.existsSync(path.join(__dirname, 'shorts-pages.js')) ? req
 
 const staticPages = [
   ['/', 'daily', '1.0', ['src/app/components/dashboard']],
-  ['/prayer-times', 'daily', '0.9', prayerTimesSources],
+  ['/namaz-timings', 'daily', '0.9', prayerTimesSources],
   ['/about', 'monthly', '0.8', ['src/app/components/about']],
   ['/about/methodology', 'monthly', '0.7', ['src/app/components/about']],
   ['/about/contact', 'yearly', '0.5', ['src/app/components/about']],
@@ -87,17 +87,17 @@ const pageEntries = staticPages.map(([url, changefreq, priority, sources]) =>
 
 
 const citiesLastmod = lastModified([...prayerTimesSources, 'src/assets/locations.json']);
-// Country pages (/prayer-times/india ...) list every city in that country.
+// Country pages (/namaz-timings/india ...) list every city in that country.
 const countryEntries = [...new Set(locations.map(location => location.country).filter(Boolean).map(slugify))]
   .sort()
-  .map(slug => urlEntry(`/prayer-times/${slug}`, citiesLastmod, 'weekly', '0.8'));
+  .map(slug => urlEntry(`/namaz-timings/${slug}`, citiesLastmod, 'weekly', '0.8'));
 
 // States listed as cities ("Manipur") get no page; tools/prerender-seo.js redirects their old URL.
 const cityEntries = [...new Set(locations
   .filter(location => !seo.isStateNameEntry(location, locations) && seo.isIndexedCity(location))
   .map(location => [location.country, location.city].filter(Boolean).map(slugify).join('/')))]
   .sort()
-  .map(slug => urlEntry(`/prayer-times/${slug}`, citiesLastmod, 'weekly', '0.7'));
+  .map(slug => urlEntry(`/namaz-timings/${slug}`, citiesLastmod, 'weekly', '0.7'));
 
 // City pages with a Ramadan timetable (NF-009) and monthly timetables (NF-010). CR-027: every country —
 // the prerender works out each city's own time zone and its country's method (config/country-defaults.ts).
@@ -228,7 +228,7 @@ const main = async () => {
 
   const sitemaps = [
     ['sitemap-pages.xml', pageEntries, lastModified(staticPages.flatMap(page => page[3]))],
-    // Country pages and city pages (/prayer-times/<country>/<city>). Time-of-day and monthly URLs 301 to the city page (manual-action fix 2026-12-07).
+    // Country pages and city pages (/namaz-timings/<country>/<city>). Time-of-day and monthly URLs 301 to the city page (manual-action fix 2026-12-07).
     ['sitemap-cities.xml', [...countryEntries, ...cityEntries], citiesLastmod],
     // Not in the sitemap index (see below): the masjid list is still beta, so only the prerender step reads this file.
     ['sitemap-noindex.xml', [urlEntry('/masjid', today, 'daily', '0.7'), ...masjidEntries], today],

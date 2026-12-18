@@ -11,9 +11,6 @@
         </p>
         <h1 id="whTitle" class="wh-hero-title">{{ 'WEB_HOME.HERO_TITLE' | translate:{ city: cityName } }}</h1>
         <div class="wh-hero-actions">
-          <button type="button" class="wh-chip-button" (click)="openCityPicker()">
-            <i class="bi bi-geo-alt" aria-hidden="true"></i>{{ 'WEB_HOME.CHANGE_CITY' | translate }}
-          </button>
           <span class="wh-hero-hint" *ngIf="usingDefaultCity">{{ 'WEB_HOME.DEFAULT_CITY_HINT' | translate }}</span>
         </div>
 
@@ -45,7 +42,7 @@
 
           <div class="wh-times-links">
             <a routerLink="/salah-calendar">{{ 'WEB_HOME.MONTHLY_TIMETABLE' | translate }} →</a>
-            <a routerLink="/prayer-times">{{ 'WEB_HOME.ALL_PRAYER_TIMES' | translate }} →</a>
+            <a routerLink="/namaz-timings">{{ 'WEB_HOME.ALL_PRAYER_TIMES' | translate }} →</a>
             <a [routerLink]="ramadanLink">{{ 'WEB_HOME.RAMADAN_LINK' | translate }} →</a>
           </div>
         </div>
@@ -177,7 +174,7 @@
     </ul>
     <h3 class="wh-seo-sub">{{ 'WEB_HOME.CITIES_TITLE' | translate }}</h3>
     <app-country-city-list [cities]="popularCities" countrySlug="india"></app-country-city-list>
-    <a routerLink="/prayer-times/india" class="wh-link-strong">Browse all cities in India →</a>
+    <a routerLink="/namaz-timings/india" class="wh-link-strong">Browse all cities in India →</a>
   </section>
 
   <section class="wh-section wh-container wh-seo" aria-labelledby="whFaq">

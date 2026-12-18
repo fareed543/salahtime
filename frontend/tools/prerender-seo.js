@@ -247,7 +247,7 @@ const buildLocalCity = (lang, city) => {
   const page = seoI18n.localCityPage(lang, ctx, clocks, seoI18n.localDate(lang, cityToday(city)), method, madhab, seo.RAMADAN.gregorianYear);
   const url = `${seo.SITE_URL}${seoI18n.langPath(lang, cityHref(city))}`;
   const body = [
-    `<nav aria-label="Breadcrumb">${link('/', 'SalahTime')} › ${link(`/prayer-times/${seo.citySlug(city.country ?? '')}`, ctx.country)} › ${escapeHtml(ctx.city)}</nav>`,
+    `<nav aria-label="Breadcrumb">${link('/', 'SalahTime')} › ${link(`/namaz-timings/${seo.citySlug(city.country ?? '')}`, ctx.country)} › ${escapeHtml(ctx.city)}</nav>`,
     langSwitch(city, 'city', lang),
     `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.intro)}</p>`,
     `<section><h2>${escapeHtml(page.tableTitle)}</h2><table class="table table-sm"><tbody>`,
@@ -311,7 +311,7 @@ const buildCity = city => {
   // Nearest cities first (same list the app shows), so each city links its neighbours.
   const nearby = seo.nearbyCities(city, locations, 12);
   const body = [
-    `<nav aria-label="Breadcrumb">${link('/', 'Home')} › ${link('/prayer-times', 'Prayer Times')} › ${link(`/prayer-times/${countrySlug}`, city.country)}</nav>`,
+    `<nav aria-label="Breadcrumb">${link('/', 'Home')} › ${link('/namaz-timings', 'Prayer Times')} › ${link(`/namaz-timings/${countrySlug}`, city.country)}</nav>`,
     langSwitch(city, 'city', 'en'),
     `<h1>${escapeHtml(translate(en.SALAHTIME.SEO_TITLE_CITY, { city: city.city, country: city.country }))}</h1>`,
     `<p>${escapeHtml(translate(en.SALAHTIME.SEO_DESC_CITY, { city: city.city, country: city.country }))}</p>`,
@@ -326,7 +326,7 @@ const buildCity = city => {
     ])}</section>`,
     `<section><h2>${escapeHtml(seo.nearbyCitiesHeading(city))}</h2>`,
     linkList(nearby.map(other => link(cityHref(other), other.city))),
-    `<p>${link(`/prayer-times/${countrySlug}`, `All cities in ${city.country}`)}</p></section>`
+    `<p>${link(`/namaz-timings/${countrySlug}`, `All cities in ${city.country}`)}</p></section>`
   ].join('');
   return renderPage({ ...meta, alternates: alternatesFor(city, 'city'), noindex: !seo.isIndexedCity(city), schemas: [['city-prayer-times-schema', seo.cityPageSchema(city)]], body });
 };
@@ -338,7 +338,7 @@ const buildPrayerTimesIndex = () => {
     cityContentSection(null),
     prayerLinksSection(null),
     `<section><h2>Prayer times by country</h2>`,
-    linkList([...countries].sort((a, b) => a[1].localeCompare(b[1])).map(([slug, name]) => link(`/prayer-times/${slug}`, name))),
+    linkList([...countries].sort((a, b) => a[1].localeCompare(b[1])).map(([slug, name]) => link(`/namaz-timings/${slug}`, name))),
     `<h2>Popular cities</h2>`,
     linkList(seo.HOME_POPULAR_CITIES.map(city => link(cityHref({ ...city, country: 'India' }), cityLabel(city)))),
     `</section>`
@@ -350,7 +350,7 @@ const buildCountry = (slug, country) => {
   const meta = seo.countryPageMeta(country);
   const cities = citiesIn(country).sort((a, b) => a.city.localeCompare(b.city));
   const body = [
-    `<nav aria-label="Breadcrumb">${link('/', 'Home')} › ${link('/prayer-times', 'Prayer Times')}</nav>`,
+    `<nav aria-label="Breadcrumb">${link('/', 'Home')} › ${link('/namaz-timings', 'Prayer Times')}</nav>`,
     `<h1>${escapeHtml(meta.heading)}</h1><p>Choose a city to view its prayer times.</p>`,
     `<p>${cities.length} ${cities.length === 1 ? 'city' : 'cities'}</p>`,
     linkList(cities.map(city => link(cityHref(city), cityLabel(city))))
@@ -371,7 +371,7 @@ const buildHome = () => {
     `<section><h2>Prayer times in popular cities</h2>`,
     `<p>Today's Fajr, Dhuhr, Asr, Maghrib and Isha times for cities across India.</p>`,
     linkList(seo.HOME_POPULAR_CITIES.map(city => link(cityHref({ ...city, country: 'India' }), cityLabel(city)))),
-    `<p>${link('/prayer-times/india', 'Browse all cities in India')}</p></section>`,
+    `<p>${link('/namaz-timings/india', 'Browse all cities in India')}</p></section>`,
     `<section><h2>Salah FAQ</h2>${faqHtml(seo.HOME_FAQ_ITEMS)}</section>`
   ].join('');
   return renderPage({
@@ -669,7 +669,7 @@ const buildCityMonth = (city, month) => {
   const others = pageMonths.filter(other => other.year !== month.year || other.month !== month.month);
   const nearby = seo.nearbyCities(city, sameCountry(city), 12);
   const body = [
-    `<nav aria-label="Breadcrumb">${link('/', 'Home')} › ${link('/prayer-times', 'Prayer Times')} › ${link(cityHref(city), city.city)} › ${escapeHtml(label)}</nav>`,
+    `<nav aria-label="Breadcrumb">${link('/', 'Home')} › ${link('/namaz-timings', 'Prayer Times')} › ${link(cityHref(city), city.city)} › ${escapeHtml(label)}</nav>`,
     `<h1>${escapeHtml(seo.cityMonthHeading(city, month))}</h1><p>${escapeHtml(seo.cityMonthIntro(city, month))}</p>`,
     `<p>${[link(cityHref(city), `Today's prayer times in ${city.city}`), ...others.map(other => link(seo.cityMonthPath(city, other), `${seo.monthName(other)} timetable`))].join(' · ')}</p>`,
     `<section><h2>${escapeHtml(city.city)} namaz timetable for ${escapeHtml(label)}</h2>`,
@@ -691,7 +691,7 @@ for (const url of sitemapUrls) {
   let html;
   const pageLang = seoI18n.langOfPath(url);
   if (pageLang) {
-    // CR-028: /<lang>/prayer-times/<country>/<city> and /<lang>/sehri-iftar/<country>/<city>
+    // CR-028: /<lang>/namaz-timings/<country>/<city> and /<lang>/sehri-iftar/<country>/<city>
     const [, kind, countrySlug, citySlugPart] = parts;
     const city = citiesBySlug.get(`${countrySlug}/${citySlugPart}`);
     if (!city || !langsOf(city).includes(pageLang) || parts.length !== 4) throw new Error(`Sitemap ${pageLang} page ${url} has no ${pageLang} version`);
@@ -737,7 +737,7 @@ for (const url of sitemapUrls) {
     if (!city || !month) throw new Error(`Sitemap month page ${url} is not a city month`);
     html = buildCityMonth(city, month); counts.month++;
   }
-  else if (url === '/prayer-times') { html = buildPrayerTimesIndex(); counts.index++; }
+  else if (url === '/namaz-timings') { html = buildPrayerTimesIndex(); counts.index++; }
   else if (parts[0] === 'prayer-times' && parts.length === 2 && countries.has(parts[1])) { html = buildCountry(parts[1], countries.get(parts[1])); counts.country++; }
   else if (parts[0] === 'prayer-times' && parts.length === 3) {
     const city = citiesBySlug.get(`${parts[1]}/${parts[2]}`);
@@ -754,8 +754,8 @@ const total = Object.values(counts).reduce((a, b) => a + b, 0);
 if (total !== sitemapUrls.length) throw new Error(`Prerendered ${total} pages for ${sitemapUrls.length} sitemap URLs`);
 
 // ---------------------------------------------------------------- old city URLs
-// City pages used to live at /prayer-times/<city>; Google still has many of those indexed.
-// Each one gets a page that permanently redirects to /prayer-times/<country>/<city>
+// City pages used to live at /namaz-timings/<city>; Google still has many of those indexed.
+// Each one gets a page that permanently redirects to /namaz-timings/<country>/<city>
 // (Google treats an instant meta refresh as a 301) and carries the new canonical.
 // The target is the city the app itself picks for that URL: the first match in locations.json.
 // Slugs that are also country names stay country pages.
@@ -788,7 +788,7 @@ for (const [slug, city] of legacyTargets) {
 counts.legacyRedirect = legacyTargets.size;
 
 // City URLs that redirect to another city (states listed as cities, "delhi" → New Delhi), in both
-// URL shapes: /prayer-times/<country>/<city> and the old /prayer-times/<city>.
+// URL shapes: /namaz-timings/<country>/<city> and the old /namaz-timings/<city>.
 for (const [from, to] of Object.entries(seo.CITY_URL_REDIRECTS)) {
   const target = citiesBySlug.get(to);
   if (!target) throw new Error(`CITY_URL_REDIRECTS target ${to} is not in locations.json`);
@@ -825,7 +825,7 @@ for (const [from, to] of Object.entries(seo.CITY_URL_REDIRECTS)) {
   for (const page of seo.PRAYER_PAGES) {
     const file = path.join(outDir, page.slug, countrySlug, `${slug}.html`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, buildPathRedirect(targetHasPages ? `/${page.slug}/${to}` : `/prayer-times/${to}`), 'utf8');
+    fs.writeFileSync(file, buildPathRedirect(targetHasPages ? `/${page.slug}/${to}` : `/namaz-timings/${to}`), 'utf8');
     counts.prayerRedirect = (counts.prayerRedirect ?? 0) + 1;
   }
 }

@@ -6,7 +6,7 @@
     <div class="wp-container wp-hero-inner">
       <nav class="wp-breadcrumb" aria-label="Breadcrumb">
         <a routerLink="/">{{ 'MENU.HOME' | translate }}</a><span aria-hidden="true">›</span>
-        <a routerLink="/prayer-times">{{ 'WEB_PRAYER.BREADCRUMB' | translate }}</a>
+        <a routerLink="/namaz-timings">{{ 'WEB_PRAYER.BREADCRUMB' | translate }}</a>
         <ng-container *ngIf="seo.city && countryLink">
           <span aria-hidden="true">›</span><a [routerLink]="countryLink">{{ seo.localCountry || shownCity?.country }}</a>
           <span aria-hidden="true">›</span><span>{{ seo.localCity || shownCity?.city }}</span>
@@ -39,7 +39,7 @@
         </div>
       </div>
 
-      <div class="wp-search">
+      <div class="wp-search" *ngIf="isNativeApp">
         <app-autocomplete-control
           (notificationSettingsClick)="openReminderDefaultsDialog()"
           (settingsClick)="openSettingsDialog()"></app-autocomplete-control>
@@ -65,7 +65,6 @@
           </div>
           <div class="wp-day-nav">
             <button type="button" class="wp-icon-button" (click)="shiftActiveDate(-1)" [attr.aria-label]="'COMMON.PREVIOUS_DAY' | translate"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-            <a class="wp-today" routerLink="/salah-calendar">{{ (isToday ? 'WEB_PRAYER.TODAY' : 'WEB_PRAYER.CALENDAR') | translate }}</a>
             <button type="button" class="wp-icon-button" (click)="shiftActiveDate(1)" [attr.aria-label]="'COMMON.NEXT_DAY' | translate"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           </div>
         </div>
@@ -194,7 +193,7 @@
             <li *ngFor="let city of group.cities; trackBy: trackByCity" [hidden]="!isCityShown(city)"><a [routerLink]="cityLink(city)">{{ city.city }}</a></li>
           </ul>
         </div>
-        <a class="wp-link-strong" routerLink="/prayer-times/india">{{ 'WEB_PRAYER.BROWSE_ALL' | translate }} →</a>
+        <a class="wp-link-strong" routerLink="/namaz-timings/india">{{ 'WEB_PRAYER.BROWSE_ALL' | translate }} →</a>
       </div>
     </section>
     <!-- Prayer times around the world (same block as before) -->

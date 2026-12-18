@@ -45,40 +45,45 @@ const routes: Routes = [
         redirectTo: '',
         pathMatch: 'full'
       },
+      // Old /prayer-times URLs (bookmarks, links, menu config saved before the rename) go to /namaz-timings.
+      { path: 'prayer-times', redirectTo: 'namaz-timings', pathMatch: 'full' },
+      { path: 'prayer-times/:country', redirectTo: 'namaz-timings/:country', pathMatch: 'full' },
+      { path: 'prayer-times/:country/:city', redirectTo: 'namaz-timings/:country/:city', pathMatch: 'full' },
+      { path: 'prayer-times/:country/:city/:month', redirectTo: 'namaz-timings/:country/:city/:month', pathMatch: 'full' },
       {
-        path: 'prayer-times',
+        path: 'namaz-timings',
         canActivate: [savedLanguage],
         loadChildren: () => import('./components/salahtime/salahtime.module').then(m => m.SalahtimeModule),
         data: {
           seo: {
             title: 'Prayer Times Today: Namaz and Azan Timings | SalahTime',
             description: 'Today\'s Fajr, Dhuhr, Asr, Maghrib and Isha prayer times in India, plus Ishraq, Chasht, Zawal and Tahajjud. Choose your city for exact times.',
-            canonicalPath: '/prayer-times'
+            canonicalPath: '/namaz-timings'
           }
         }
       },
       {
-        // The mobile layout used to live here; it now shows at the /prayer-times URLs.
+        // The mobile layout used to live here; it now shows at the /namaz-timings URLs.
         path: 'all-prayer-times',
-        redirectTo: 'prayer-times',
+        redirectTo: 'namaz-timings',
         pathMatch: 'full'
       },
       {
         path: 'all-prayer-times/:country/:city',
-        redirectTo: 'prayer-times/:country/:city'
+        redirectTo: 'namaz-timings/:country/:city'
       },
       {
         path: 'all-prayer-times/:city',
-        redirectTo: 'prayer-times/:city'
+        redirectTo: 'namaz-timings/:city'
       },
       {
         path: 'salahtime',
-        redirectTo: 'prayer-times',
+        redirectTo: 'namaz-timings',
         pathMatch: 'full'
       },
       {
         path: 'salahtime/:city',
-        redirectTo: 'prayer-times/:city'
+        redirectTo: 'namaz-timings/:city'
       },
       {
         path: 'about/methodology',

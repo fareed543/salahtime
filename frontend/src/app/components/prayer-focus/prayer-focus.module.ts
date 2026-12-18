@@ -6,7 +6,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { PRAYER_PAGES } from 'src/app/seo/seo-content';
 import { PrayerFocusComponent } from './prayer-focus.component';
 
-// CR-006: /<slug>/<country>/<city> only. Bare /<slug> URLs (e.g. /ishraq-time) redirect to /prayer-times
+// CR-006: /<slug>/<country>/<city> only. Bare /<slug> URLs (e.g. /ishraq-time) redirect to /namaz-timings
 // in .htaccess, so no page ever shows a default city. The component sets the final title, description
 // and canonical once it knows the city; data.seo covers the first paint.
 const routes: Routes = PRAYER_PAGES.map(page => {

@@ -38,7 +38,7 @@ export class CityPrayerSeoService {
   // Same id as the prerendered page's schema, so the app replaces it instead of adding a duplicate.
   private readonly schemaId = 'city-prayer-times-schema';
 
-  /** City the page is about, or null for the generic /prayer-times page. */
+  /** City the page is about, or null for the generic /namaz-timings page. */
   city: any = null;
 
   /** CR-028: the language of the current address when this city has that version ("ur" / "ar"), else null. */
@@ -81,7 +81,7 @@ export class CityPrayerSeoService {
 
   /**
    * CR-006: after the page has worked out today's times, put them in the description, matching the
-   * prerendered page. Only for a city page; the generic /prayer-times page has no single city.
+   * prerendered page. Only for a city page; the generic /namaz-timings page has no single city.
    */
   setTimes(times: Partial<Record<FarzKey, { start: Date }>>): void {
     if (!this.city) {
@@ -107,7 +107,7 @@ export class CityPrayerSeoService {
       this.localCountry = null;
     }
     const english = cityPageMeta(this.city, times);
-    const enPath = this.city ? routeOfCity(this.city).join('/') : '/prayer-times';
+    const enPath = this.city ? routeOfCity(this.city).join('/') : '/namaz-timings';
     // CR-028: every language version lists the others; English is x-default.
     this.seo.setAlternates(langs.length
       ? [['en', SITE_URL + enPath], ...langs.map(code => [code, SITE_URL + langPath(code, enPath)] as [string, string]), ['x-default', SITE_URL + enPath]]

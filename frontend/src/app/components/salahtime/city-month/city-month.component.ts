@@ -24,7 +24,7 @@ import { SeoService } from 'src/app/services/seo.service';
 const SCHEMA_ID = 'city-month-schema';
 
 /**
- * NF-010: /prayer-times/<country>/<city>/<month>-<year> — one city's prayer timetable for a month.
+ * NF-010: /namaz-timings/<country>/<city>/<month>-<year> — one city's prayer timetable for a month.
  * Same table and text as the prerendered page (seo-content.ts + default settings), the same on every
  * screen size, and it does not change the visitor's saved city.
  */
@@ -72,7 +72,7 @@ export class CityMonthComponent implements OnInit, OnDestroy {
     const city = await this.pages.findCity(countrySlug, slug);
     const month = parseMonthSlug(monthParam ?? '');
     if (!city || !month) {
-      void this.router.navigate(city ? cityRoute(city) : ['/prayer-times'], { replaceUrl: true });
+      void this.router.navigate(city ? cityRoute(city) : ['/namaz-timings'], { replaceUrl: true });
       return;
     }
 

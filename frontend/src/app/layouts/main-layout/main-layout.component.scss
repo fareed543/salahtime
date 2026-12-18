@@ -278,3 +278,20 @@
 .main-content-shell {
   padding-top: 62px;
 }
+
+/* Website header location chip (main-layout.component.html). The native app never renders it. */
+.header-location{display:flex;align-items:center;min-width:0;margin-left:.75rem;margin-right:.5rem}
+.header-location-chip{display:inline-flex;align-items:center;gap:.4rem;max-width:16rem;padding:.3rem .65rem;border:1px solid rgba(15,80,70,.25);border-radius:999px;color:inherit;font-size:.9rem;line-height:1.2}
+.header-location-chip:hover,.header-location-chip:focus-visible{background:rgba(15,80,70,.08)}
+.header-location-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-location-caret{font-size:.7rem;opacity:.7}
+.header-location-control ::ng-deep .adminuiux-search-full{display:none}
+@media (max-width: 575.98px){.header-location-name,.header-location-caret{display:none}.header-location-chip{padding:.3rem .5rem}}
+
+/* Website header right side: language, Login, Download App (main-layout.component.html). Native app unchanged. */
+.header-lang-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .5rem;border:0;background:transparent;color:inherit;font-size:.95rem}
+.header-lang-caret{font-size:.6rem;opacity:.7}
+.header-login-link{padding:.35rem .6rem;color:inherit;text-decoration:none;font-size:.95rem;font-weight:500}
+.header-download-btn{display:inline-flex;align-items:center;margin-left:.5rem;padding:.45rem 1rem;border:2px solid #149566;border-radius:.6rem;color:#149566;font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.header-download-btn:hover,.header-download-btn:focus-visible{background:#149566;color:#fff}
+@media (max-width: 575.98px){.header-download-btn{padding:.3rem .6rem;font-size:.85rem}.header-lang-btn span{display:none}}

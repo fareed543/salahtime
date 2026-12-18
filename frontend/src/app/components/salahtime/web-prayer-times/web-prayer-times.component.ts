@@ -17,7 +17,7 @@ interface CityLetter {
 }
 
 /**
- * CR-021: the website's prayer-times page (/prayer-times, /prayer-times/<country>/<city>, /prayer-times/<city>).
+ * CR-021: the website's prayer-times page (/namaz-timings, /namaz-timings/<country>/<city>, /namaz-timings/<city>).
  * Same logic as SalahtimeComponent (location, SEO, month table, print); new layout in the NF-020 home style.
  * The Android app keeps its own screens (see PrayerTimesPageComponent). Colours come from the shared
  * seasonal theme file web-home-theme.scss.
@@ -73,7 +73,7 @@ export class WebPrayerTimesComponent extends SalahtimeComponent implements OnIni
 
   get countryLink(): string | null {
     const country = this.shownCity?.country;
-    return country ? `/prayer-times/${citySlug(country)}` : null;
+    return country ? `/namaz-timings/${citySlug(country)}` : null;
   }
 
   get isToday(): boolean {
@@ -150,7 +150,7 @@ export class WebPrayerTimesComponent extends SalahtimeComponent implements OnIni
   }
 
   get playLink(): string {
-    return playStoreLink('card', this.nav.url || '/prayer-times');
+    return playStoreLink('card', this.nav.url || '/namaz-timings');
   }
 
   /** Letters shown in the A–Z bar; with a filter, every letter that still has a match. */
