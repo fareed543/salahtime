@@ -1,11 +1,13 @@
 import {
   Component,
   EventEmitter,
+  Inject,
   Input,
   OnDestroy,
   OnInit,
   Output
 } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Capacitor } from '@capacitor/core';
 import { LocationService } from 'src/app/services/location.service';
 import { PrayerNotificationSyncService } from 'src/app/services/prayer-notification-sync.service';
@@ -62,7 +64,8 @@ export class AutocompleteControlComponent implements OnInit, OnDestroy {
     private locationService: LocationService,
     private settingsService: SettingsService,
     private prayerNotificationSyncService: PrayerNotificationSyncService,
-    private i18n: AppTranslateService
+    private i18n: AppTranslateService,
+    @Inject(DOCUMENT) private document: Document
   ) {}
 
   /* ---------------- INIT ---------------- */
@@ -82,6 +85,12 @@ export class AutocompleteControlComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.settingsSub?.unsubscribe();
     this.locationSearchSub?.unsubscribe();
+    this.setPageScrollLocked(false);
+  }
+
+  /* Keeps the page behind the location dialog from scrolling. */
+  private setPageScrollLocked(locked: boolean): void {
+    this.document.body.classList.toggle('location-dialog-open', locked);
   }
 
   /* ---------------- RESTORE ---------------- */
@@ -231,10 +240,12 @@ export class AutocompleteControlComponent implements OnInit, OnDestroy {
     this.dialogFilteredLocations = [];
     this.locationDialogStep = 'options';
     this.showLocationDialog = true;
+    this.setPageScrollLocked(true);
   }
 
   closeLocationDialog(): void {
     this.showLocationDialog = false;
+    this.setPageScrollLocked(false);
     this.locationDialogStep = 'options';
     this.dialogSearchQuery = '';
     this.dialogFilteredLocations = [];
