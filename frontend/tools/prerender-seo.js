@@ -695,7 +695,7 @@ for (const url of sitemapUrls) {
     const [, kind, countrySlug, citySlugPart] = parts;
     const city = citiesBySlug.get(`${countrySlug}/${citySlugPart}`);
     if (!city || !langsOf(city).includes(pageLang) || parts.length !== 4) throw new Error(`Sitemap ${pageLang} page ${url} has no ${pageLang} version`);
-    if (kind === 'prayer-times') { html = buildLocalCity(pageLang, city); counts.langCity = (counts.langCity ?? 0) + 1; }
+    if (kind === 'namaz-timings') { html = buildLocalCity(pageLang, city); counts.langCity = (counts.langCity ?? 0) + 1; }
     else if (kind === 'sehri-iftar') { html = buildLocalRamadan(pageLang, city); counts.langRamadan = (counts.langRamadan ?? 0) + 1; }
     else throw new Error(`Unknown ${pageLang} page ${url}`);
   }
@@ -731,15 +731,15 @@ for (const url of sitemapUrls) {
     if (!city) throw new Error(`Sitemap Ramadan page ${url} is not a city in locations.json`);
     html = buildRamadanCity(city); counts.ramadan++;
   }
-  else if (parts[0] === 'prayer-times' && parts.length === 4) {
+  else if (parts[0] === 'namaz-timings' && parts.length === 4) {
     const city = citiesBySlug.get(`${parts[1]}/${parts[2]}`);
     const month = seo.parseMonthSlug(parts[3]);
     if (!city || !month) throw new Error(`Sitemap month page ${url} is not a city month`);
     html = buildCityMonth(city, month); counts.month++;
   }
   else if (url === '/namaz-timings') { html = buildPrayerTimesIndex(); counts.index++; }
-  else if (parts[0] === 'prayer-times' && parts.length === 2 && countries.has(parts[1])) { html = buildCountry(parts[1], countries.get(parts[1])); counts.country++; }
-  else if (parts[0] === 'prayer-times' && parts.length === 3) {
+  else if (parts[0] === 'namaz-timings' && parts.length === 2 && countries.has(parts[1])) { html = buildCountry(parts[1], countries.get(parts[1])); counts.country++; }
+  else if (parts[0] === 'namaz-timings' && parts.length === 3) {
     const city = citiesBySlug.get(`${parts[1]}/${parts[2]}`);
     if (!city) throw new Error(`Sitemap city ${url} is not in locations.json`);
     html = buildCity(city); counts.city++;
@@ -781,6 +781,7 @@ const buildLegacyRedirect = city => {
   ].join('');
 };
 
+fs.mkdirSync(path.join(outDir, 'prayer-times'), { recursive: true });
 for (const [slug, city] of legacyTargets) {
   const file = path.join(outDir, 'prayer-times', `${slug}.html`);
   fs.writeFileSync(file, buildLegacyRedirect(city), 'utf8');
