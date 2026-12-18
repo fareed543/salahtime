@@ -32,7 +32,8 @@
 
 html.lang-ar,
 /* Location dialog open: stop the page behind it from scrolling (the dialog's own card still scrolls). */
-body.location-dialog-open {
+html.location-dialog-open,
+html.location-dialog-open body {
   overflow: hidden;
 }
 
