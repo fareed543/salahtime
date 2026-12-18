@@ -26,6 +26,7 @@ import { HijriCalendarService } from '../../services/hijri-calendar.service';
   styleUrls: ['./salahtime.component.scss']
 })
 export class SalahtimeComponent implements OnInit, OnDestroy {
+  readonly isNativeApp = Capacitor.isNativePlatform();
   readonly siteUrl = 'https://salah-times.in';
   readonly farzPrayerOrder: SalahKey[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
   readonly otherPrayerOrder: SalahKey[] = ['tahajjud', 'sahri', 'tulu', 'ishraq', 'chast', 'zawal', 'gurub', 'iftar', 'awabin'];

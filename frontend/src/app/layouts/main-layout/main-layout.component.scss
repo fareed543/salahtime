@@ -278,3 +278,10 @@
 .main-content-shell {
   padding-top: 62px;
 }
+
+/* Website header location chip (main-layout.component.html). The native app never renders it. */
+.header-location{display:flex;align-items:center;min-width:0;margin-right:.5rem}
+.header-location-chip{display:inline-flex;align-items:center;gap:.35rem;max-width:14rem;color:inherit;text-decoration:none;padding:.25rem .5rem}
+.header-location-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.header-location-control ::ng-deep .adminuiux-search-full{display:none}
+@media (max-width: 575.98px){.header-location-name{display:none}}

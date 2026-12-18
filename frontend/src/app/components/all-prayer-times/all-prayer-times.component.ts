@@ -24,6 +24,7 @@ import { HijriCalendarService } from '../../services/hijri-calendar.service';
   styleUrls: ['./all-prayer-times.component.scss']
 })
 export class AllPrayerTimesComponent implements OnInit, OnDestroy {
+  readonly isNativeApp = Capacitor.isNativePlatform();
   /** CR-006: default city shown on the website while no location is saved. */
   fallbackLocation: SalahLocationSelection | null = null;
   readonly farzPrayerOrder: SalahKey[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];

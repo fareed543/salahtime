@@ -1,5 +1,5 @@
 <app-city-prayer-seo part="header"></app-city-prayer-seo>
-<div class="row gx-3 align-items-center mb-3">
+<div class="row gx-3 align-items-center mb-3" *ngIf="isNativeApp">
   <div class="col-12 col-lg">
     <app-autocomplete-control
       (notificationSettingsClick)="openReminderDefaultsDialog()"

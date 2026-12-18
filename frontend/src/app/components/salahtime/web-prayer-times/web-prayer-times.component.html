@@ -39,7 +39,7 @@
         </div>
       </div>
 
-      <div class="wp-search">
+      <div class="wp-search" *ngIf="isNativeApp">
         <app-autocomplete-control
           (notificationSettingsClick)="openReminderDefaultsDialog()"
           (settingsClick)="openSettingsDialog()"></app-autocomplete-control>
