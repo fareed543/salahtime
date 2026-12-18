@@ -28,6 +28,7 @@
           [attr.aria-label]="'LOCATION_DIALOG.CHANGE_CITY' | translate">
           <i class="bi bi-geo-alt" aria-hidden="true"></i>
           <span class="header-location-name">{{ headerCity?.selectedLocationLabel }}</span>
+          <i class="bi bi-chevron-down header-location-caret" aria-hidden="true"></i>
         </button>
         <app-autocomplete-control #headerCity class="header-location-control"></app-autocomplete-control>
       </div>
