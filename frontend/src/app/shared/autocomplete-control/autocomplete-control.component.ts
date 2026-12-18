@@ -88,9 +88,9 @@ export class AutocompleteControlComponent implements OnInit, OnDestroy {
     this.setPageScrollLocked(false);
   }
 
-  /* Keeps the page behind the location dialog from scrolling. */
+  /* Keeps the page behind the location dialog from scrolling (html is the scroller, so the class goes there). */
   private setPageScrollLocked(locked: boolean): void {
-    this.document.body.classList.toggle('location-dialog-open', locked);
+    this.document.documentElement.classList.toggle('location-dialog-open', locked);
   }
 
   /* ---------------- RESTORE ---------------- */
