@@ -47,7 +47,7 @@
   .wp-farz-item{flex-direction:row;align-items:center;flex-wrap:wrap;column-gap:.75rem}
   .wp-farz-name{flex:1 1 auto}
   .wp-farz-range{flex-basis:100%;order:3}
-  .wp-others{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wp-others>li{width:8.25rem}
   .wp-other{padding:.55rem .5rem}
   .wp-other-time{font-size:.95rem;white-space:nowrap}
   .wp-other-note{font-size:.62rem}
