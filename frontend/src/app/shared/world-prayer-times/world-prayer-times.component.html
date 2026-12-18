@@ -4,7 +4,7 @@
     <div class="world-prayer-grid">
       <a
         *ngFor="let country of countries"
-        [routerLink]="['/prayer-times', country.slug]"
+        [routerLink]="['/namaz-timings', country.slug]"
         [title]="'Prayer times in ' + country.name"
       >
         <span class="world-prayer-flag" aria-hidden="true">{{ country.flag }}</span>

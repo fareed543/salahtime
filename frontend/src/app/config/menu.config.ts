@@ -4,7 +4,7 @@ import { MenuConfigItem } from '../models/menu-config.model';
 // not the side menu (routes stay).
 export const SIDEBAR_MENU_ITEMS: MenuConfigItem[] = [
   { labelKey: 'MENU.HOME', icon: 'bi-house-door', route: '/', enabled: true, exact: true },
-  { labelKey: 'NAV.SALAH', icon: 'bi-clock-history', route: '/prayer-times', enabled: true },
+  { labelKey: 'NAV.SALAH', icon: 'bi-clock-history', route: '/namaz-timings', enabled: true },
   { labelKey: 'MENU.SALAH_CALENDAR', icon: 'bi-calendar2-week', route: '/salah-calendar', enabled: true },
   { labelKey: 'MENU.RAMZAN_CALENDAR', icon: 'bi-moon-stars', route: '/sehri-iftar', enabled: false },
   { labelKey: 'MENU.QIBLA_DIRECTION', icon: 'bi-compass', route: '/qibla-direction', enabled: true },

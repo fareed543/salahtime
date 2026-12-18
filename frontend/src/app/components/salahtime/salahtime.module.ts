@@ -21,7 +21,7 @@ const routes: Routes = [
     component: PrayerTimesPageComponent
   },
   {
-    // NF-010: monthly timetable, /prayer-times/india/chennai/november-2026; the page sets its own SEO.
+    // NF-010: monthly timetable, /namaz-timings/india/chennai/november-2026; the page sets its own SEO.
     path: ':country/:city/:month',
     component: CityMonthComponent,
     data: { seoManaged: true }

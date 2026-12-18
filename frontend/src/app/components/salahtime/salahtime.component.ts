@@ -116,7 +116,7 @@ export class SalahtimeComponent implements OnInit, OnDestroy {
         return;
       }
 
-      await this.router.navigate(['/prayer-times'], { replaceUrl: true, queryParamsHandling: 'preserve', preserveFragment: true });
+      await this.router.navigate(['/namaz-timings'], { replaceUrl: true, queryParamsHandling: 'preserve', preserveFragment: true });
     }
 
     const current = this.settingsService.getCurrentSettings();

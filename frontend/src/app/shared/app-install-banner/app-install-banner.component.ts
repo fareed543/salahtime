@@ -14,7 +14,7 @@ export const APP_BANNER_HIDE_MS = 14 * 24 * 60 * 60 * 1000;
 export const APP_BANNER_DELAY_MS = 3000;
 
 /** City pages whose 2nd and 3rd URL segments are <country>/<city> (CR-006, NF-009, NF-010). */
-const CITY_PAGE_SECTION = /^(prayer-times|sehri-iftar|[a-z]+-time)$/;
+const CITY_PAGE_SECTION = /^(namaz-timings|prayer-times|sehri-iftar|[a-z]+-time)$/;
 
 /**
  * CR-014: "Get the app" bar for visitors on an Android browser (never inside the app, on desktop

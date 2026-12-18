@@ -65,11 +65,11 @@ export function citySlug(value: string): string {
 export function cityRoute(city: SeoCity): string[] {
   const country = citySlug(city.country ?? '');
   return country
-    ? ['/prayer-times', country, citySlug(city.city)]
-    : ['/prayer-times', citySlug(city.city)];
+    ? ['/namaz-timings', country, citySlug(city.city)]
+    : ['/namaz-timings', citySlug(city.city)];
 }
 
-// ---------------------------------------------------------------- /prayer-times and city pages
+// ---------------------------------------------------------------- /namaz-timings and city pages
 
 export function cityLocationName(city: SeoCity | null): string {
   return city ? city.city : 'your city';
@@ -120,7 +120,7 @@ export function cityPageMeta(city: SeoCity | null, times?: Partial<Record<FarzKe
   const where = city ? [city.city, city.state, city.country].filter(Boolean).join(', ') : '';
   const timesText = times ? farzTimesText(times) : '';
   return {
-    url: city ? `${SITE_URL}${cityRoute(city).join('/')}` : `${SITE_URL}/prayer-times`,
+    url: city ? `${SITE_URL}${cityRoute(city).join('/')}` : `${SITE_URL}/namaz-timings`,
     title: city
       ? cityPageTitle(city)
       : 'Prayer Times Today: Namaz and Azan Timings | SalahTime',
@@ -174,7 +174,7 @@ export function cityPageSchema(city: SeoCity | null): object {
                 '@type': 'ListItem',
                 position: 1,
                 name: 'Prayer Times',
-                item: `${SITE_URL}/prayer-times`
+                item: `${SITE_URL}/namaz-timings`
               },
               {
                 '@type': 'ListItem',
@@ -216,7 +216,7 @@ export function countryPageMeta(country: string): PageMeta & { heading: string }
     heading,
     title: `${heading} | SalahTime`,
     description: `Browse cities in ${country} for today's Fajr, Dhuhr, Asr, Maghrib and Isha prayer times.`,
-    url: `${SITE_URL}/prayer-times/${citySlug(country)}`
+    url: `${SITE_URL}/namaz-timings/${citySlug(country)}`
   };
 }
 
@@ -233,7 +233,7 @@ export const HOME_INTRO_PARAGRAPHS = [
 ];
 
 export const HOME_TOOL_LINKS: Array<{ route: string; title: string; description: string }> = [
-  { route: '/prayer-times', title: 'Prayer times today', description: 'Fajr, Dhuhr, Asr, Maghrib and Isha for your city, plus Ishraq, Chasht, Zawal and Tahajjud.' },
+  { route: '/namaz-timings', title: 'Prayer times today', description: 'Fajr, Dhuhr, Asr, Maghrib and Isha for your city, plus Ishraq, Chasht, Zawal and Tahajjud.' },
   { route: '/salah-calendar', title: 'Salah calendar', description: 'Monthly namaz timetable with Gregorian and Hijri dates.' },
   { route: '/sehri-iftar', title: 'Sehri and Iftar times', description: 'Daily Sehri end and Iftar times for Ramadan and voluntary fasts.' },
   { route: '/qibla-direction', title: 'Qibla direction', description: 'Find the direction of the Kaaba from where you are.' },
@@ -1509,7 +1509,7 @@ export function cityMonthSchema(city: SeoCity, month: CityMonth, meta: PageMeta)
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Prayer Times', item: `${SITE_URL}/prayer-times` },
+        { '@type': 'ListItem', position: 1, name: 'Prayer Times', item: `${SITE_URL}/namaz-timings` },
         { '@type': 'ListItem', position: 2, name: city.city, item: `${SITE_URL}${cityRoute(city).join('/')}` },
         { '@type': 'ListItem', position: 3, name: monthName(month), item: meta.url }
       ]

@@ -9,7 +9,7 @@ import { AllPrayerTimesComponent } from './all-prayer-times.component';
 import { AllPrayerTimesCurrentTimeComponent } from './current-time/current-time.component';
 
 // The mobile prayer layout. It has no routes of its own: PrayerTimesPageComponent shows it
-// at the /prayer-times URLs on narrow screens.
+// at the /namaz-timings URLs on narrow screens.
 @NgModule({
   declarations: [
     AllPrayerTimesComponent,

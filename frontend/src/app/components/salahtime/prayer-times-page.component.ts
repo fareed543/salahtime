@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { DeviceInfoService } from 'src/app/services/device-info.service';
 
 /**
- * /prayer-times pages.
+ * /namaz-timings pages.
  * - Website (CR-021): the new website prayer-times page at every screen width.
  * - Android app: unchanged — the wide layout or the mobile layout, switching on resize.
  */

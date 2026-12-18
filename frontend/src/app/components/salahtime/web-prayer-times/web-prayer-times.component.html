@@ -6,7 +6,7 @@
     <div class="wp-container wp-hero-inner">
       <nav class="wp-breadcrumb" aria-label="Breadcrumb">
         <a routerLink="/">{{ 'MENU.HOME' | translate }}</a><span aria-hidden="true">›</span>
-        <a routerLink="/prayer-times">{{ 'WEB_PRAYER.BREADCRUMB' | translate }}</a>
+        <a routerLink="/namaz-timings">{{ 'WEB_PRAYER.BREADCRUMB' | translate }}</a>
         <ng-container *ngIf="seo.city && countryLink">
           <span aria-hidden="true">›</span><a [routerLink]="countryLink">{{ seo.localCountry || shownCity?.country }}</a>
           <span aria-hidden="true">›</span><span>{{ seo.localCity || shownCity?.city }}</span>
@@ -194,7 +194,7 @@
             <li *ngFor="let city of group.cities; trackBy: trackByCity" [hidden]="!isCityShown(city)"><a [routerLink]="cityLink(city)">{{ city.city }}</a></li>
           </ul>
         </div>
-        <a class="wp-link-strong" routerLink="/prayer-times/india">{{ 'WEB_PRAYER.BROWSE_ALL' | translate }} →</a>
+        <a class="wp-link-strong" routerLink="/namaz-timings/india">{{ 'WEB_PRAYER.BROWSE_ALL' | translate }} →</a>
       </div>
     </section>
     <!-- Prayer times around the world (same block as before) -->

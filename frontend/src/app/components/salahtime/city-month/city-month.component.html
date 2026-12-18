@@ -3,7 +3,7 @@
 
   <ng-container *ngIf="!loading && city && month">
     <nav aria-label="Breadcrumb" class="small mb-2">
-      <a routerLink="/">Home</a> › <a routerLink="/prayer-times">Prayer Times</a> ›
+      <a routerLink="/">Home</a> › <a routerLink="/namaz-timings">Prayer Times</a> ›
       <a [routerLink]="cityLink">{{ city.city }}</a> › {{ monthLabel }}
     </nav>
     <h1 class="h3 mb-2">{{ heading }}</h1>
