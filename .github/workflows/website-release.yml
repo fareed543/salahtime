@@ -1,16 +1,16 @@
 # SalahTime website (FO, frontend/): build and upload to Hostinger over FTP, on GitHub's servers
 # (no laptop needed). CR-022.
 #
-# Runs:
-#   1. On every merge (push) into the release branch, e.g. feature-dev/1.0.54 -> develop/1.0.54,
-#      when website files changed.
+# Runs (all three build RELEASE_BRANCH only, never another branch):
+#   1. On every merge (push) into develop/1.0.54, when website files changed.
 #   2. Every night at 00:05 IST, so the prerendered titles carry the new day's prayer times (CR-006).
-#   3. By hand: Actions -> "Website release" -> Run workflow.
+#   3. By hand: Actions -> "Website release" -> Run workflow. Only from the develop/1.0.54 ref.
 #
-# The release branch is the repository variable WEBSITE_BRANCH (Settings -> Secrets and variables ->
-# Actions -> Variables), e.g. develop/1.0.54. Change it there when a new release branch starts.
-# GitHub only runs the nightly schedule from the copy of this file on the default branch (main), and
-# the merge trigger from the copy on the release branch, so this file must be on both.
+# The release branch is fixed here (RELEASE_BRANCH below), not read from the WEBSITE_BRANCH repository
+# variable. To start a new release branch, change RELEASE_BRANCH and the push filter below on the
+# default branch (main) and on the release branch, in the same change.
+# GitHub runs the nightly schedule from the copy of this file on the default branch (main), and the
+# merge trigger from the copy on the release branch, so this file must be identical on both.
 #
 # Same build as the Jenkins job (Jenkinsfile). Upload: deploy/zip-deploy.js sends the changed files as ONE
 # zip plus a one-time PHP script (deploy/zip-deploy.php) that backs the live site up into /Backup (newest 2
@@ -19,11 +19,12 @@
 # .deploy-manifest.json as Jenkins' deploy/ftp-deploy.js, so both can release.
 
 name: Website release
+run-name: Website release - build develop/1.0.54 (${{ github.event_name }})
 
 on:
   push:
     branches:
-      - "develop/**"
+      - "develop/1.0.54"
     paths:
       - "frontend/**"
       - "deploy/zip-deploy.js"
@@ -36,10 +37,6 @@ on:
     - cron: "35 18 * * *"
   workflow_dispatch:
     inputs:
-      branch:
-        description: "Branch to build (empty = the WEBSITE_BRANCH variable)"
-        required: false
-        default: ""
       upload_prerendered:
         description: "Also upload prerendered/ (SEO pages with today's times; ~4,500 files, slow)"
         type: boolean
@@ -50,31 +47,24 @@ concurrency:
   group: website-ftp-upload
   cancel-in-progress: false
 
+env:
+  RELEASE_BRANCH: develop/1.0.54
+
 jobs:
   release:
-    # A merge into another develop/... branch (e.g. an old release) never touches the live site.
-    if: github.event_name != 'push' || github.ref_name == vars.WEBSITE_BRANCH
+    # Only a run of the release branch itself: a manual run started from any other branch does nothing.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/develop/1.0.54'
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      BRANCH: ${{ github.event_name == 'push' && github.ref_name || inputs.branch || vars.WEBSITE_BRANCH }}
 
     steps:
-      - name: Check settings
-        run: |
-          if [ -z "$BRANCH" ]; then
-            echo "::error::Set the repository variable WEBSITE_BRANCH (e.g. develop/1.0.54) in Settings -> Secrets and variables -> Actions -> Variables."
-            exit 1
-          fi
-          echo "Building ${BRANCH} (${{ github.event_name }})"
-
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # A merge builds exactly the merged commit; the nightly run builds the branch's latest commit.
+          # A merge builds exactly the merged commit; the nightly and manual runs build the branch's latest commit.
           # Full ref name: a short name makes checkout fetch with a 'develop/1.0.54*' pattern, which the
           # runner's git (2.56) rejected (run #1, 2026-11-15).
-          ref: ${{ github.event_name == 'push' && github.sha || format('refs/heads/{0}', env.BRANCH) }}
+          ref: ${{ github.event_name == 'push' && github.sha || format('refs/heads/{0}', env.RELEASE_BRANCH) }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
