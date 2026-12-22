@@ -511,6 +511,40 @@ const buildBlogAuthor = authorPath => {
   return renderPage({ ...meta, body, blogStyles: true });
 };
 
+// About pages: the same copy the app shows (src/assets/i18n/en.json, aboutUs) and the contact address
+// from contact.component.ts, so the text is in the raw HTML and not only after Angular runs.
+const aboutCopy = JSON.parse(read('src/assets/i18n/en.json')).aboutUs;
+const aboutContactEmail = 'admin.salah-times.in@gmail.com';
+const aboutSections = {
+  '/about': [
+    [aboutCopy.title, [aboutCopy.subtitle, aboutCopy.description]],
+    [aboutCopy.calc.TITLE, [aboutCopy.calc.INTRO]],
+    ['Fajr', [aboutCopy.fajr]], ['Dhuhr', [aboutCopy.dhuhr]], ['Asr', [aboutCopy.asr]],
+    ['Maghrib', [aboutCopy.maghrib]], ['Isha', [aboutCopy.isha]],
+    [aboutCopy.trust.WHO_TITLE, [aboutCopy.trust.WHO_TEXT]],
+    [aboutCopy.trust.PURPOSE_TITLE, [aboutCopy.trust.PURPOSE_TEXT]],
+    [null, [aboutCopy.footer]],
+  ],
+  '/about/methodology': [
+    [aboutCopy.method.TITLE, [aboutCopy.method.INTRO]],
+    [aboutCopy.calc.STEP_SUN_TITLE, [aboutCopy.calc.STEP_SUN]],
+    [aboutCopy.calc.STEP_NOON_TITLE, [aboutCopy.calc.STEP_NOON]],
+    [aboutCopy.calc.STEP_ANGLES_TITLE, [aboutCopy.calc.STEP_ANGLES]],
+    [aboutCopy.calc.METHODS_TITLE, [aboutCopy.calc.METHODS_INTRO, aboutCopy.calc.ANGLE_NOTE]],
+    [aboutCopy.calc.ASR_TITLE, [aboutCopy.calc.ASR_HANAFI, aboutCopy.calc.ASR_SHAFII]],
+    [aboutCopy.method.MADHAB_TITLE, [aboutCopy.method.MADHAB_TEXT]],
+    [aboutCopy.calc.ACCURACY_TITLE, [aboutCopy.calc.ACCURACY]],
+    [aboutCopy.method.SOURCES_TITLE, [aboutCopy.method.SOURCES_TEXT]],
+  ],
+  '/about/contact': [
+    [aboutCopy.contact.TITLE, [aboutCopy.contact.TEXT, `${aboutCopy.contact.EMAIL_LABEL}: ${aboutContactEmail}`, aboutCopy.contact.REPORT_TEXT]],
+  ],
+};
+
+const aboutBody = url => (aboutSections[url] || []).map(([heading, paragraphs]) =>
+  `<section>${heading ? `<h2>${escapeHtml(heading)}</h2>` : ''}${paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</section>`
+).join('');
+
 const buildStatic = url => {
   const route = routeSeo.get(url);
   if (!route) throw new Error(`No data.seo with canonicalPath '${url}' for sitemap URL ${url}`);
@@ -518,6 +552,7 @@ const buildStatic = url => {
   const body = [
     `<nav aria-label="Breadcrumb">${link('/', 'Home')}</nav>`,
     `<h1>${escapeHtml(heading)}</h1><p>${escapeHtml(route.description)}</p>`,
+    aboutBody(url),
     `<section><h2>More from SalahTime</h2>`,
     linkList(seo.HOME_TOOL_LINKS.filter(tool => tool.route !== url).map(tool => link(tool.route, tool.title))),
     `</section>`
