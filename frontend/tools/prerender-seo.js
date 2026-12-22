@@ -543,7 +543,58 @@ const aboutSections = {
   ],
 };
 
-const aboutBody = url => (aboutSections[url] || []).map(([heading, paragraphs]) =>
+// Privacy policy: the same text as privacy-policy.component.html (h2 headings, p and li text).
+const privacySections = () => {
+  const html = read('src/app/components/privacy-policy/privacy-policy.component.html');
+  const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const effective = (html.match(/subtitle="([^"]*)"/) || [])[1];
+  const out = effective ? [[null, [effective]]] : [];
+  let current = null;
+  const re = /<h2[^>]*>([\s\S]*?)<\/h2>|<p[^>]*>([\s\S]*?)<\/p>|<li[^>]*>([\s\S]*?)<\/li>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    if (m[1] !== undefined) { current = [text(m[1]), []]; out.push(current); continue; }
+    const t = text(m[2] ?? m[3]);
+    if (!t) continue;
+    if (!current) { current = [null, []]; out.push(current); }
+    current[1].push(t);
+  }
+  return out;
+};
+
+// Zikar (tasbih), Qibla and Calendar: only the app's own strings and route descriptions.
+const featureSections = {
+  '/zikar': [
+    ['Digital tasbih counter', [en.TASBIH.SUBTITLE, en.TASBIH.COUNT_HINT, en.TASBIH.CUSTOMIZE + ': ' + en.TASBIH.CUSTOM_TARGET_LABEL + '.', en.TASBIH.VIBRATION + ' and ' + en.TASBIH.SOUND.toLowerCase() + ' can be turned on or off.']],
+    ['Dhikr you can count', [
+      `${en.TASBIH.DUAS.SUBHANALLAH.TEXT}: ${en.TASBIH.DUAS.SUBHANALLAH.MEANING}`,
+      `${en.TASBIH.DUAS.ALHAMDULILLAH.TEXT}: ${en.TASBIH.DUAS.ALHAMDULILLAH.MEANING}`,
+      `${en.TASBIH.DUAS.ALLAHU_AKBAR.TEXT}: ${en.TASBIH.DUAS.ALLAHU_AKBAR.MEANING}`,
+      `${en.TASBIH.DUAS.ASTAGHFIRULLAH.TEXT}: ${en.TASBIH.DUAS.ASTAGHFIRULLAH.MEANING}`,
+      `${en.TASBIH.DUAS.LA_ILAHA_ILLALLAH.TEXT}: ${en.TASBIH.DUAS.LA_ILAHA_ILLALLAH.MEANING}`,
+      `${en.TASBIH.DUAS.SUBHANALLAHI_WA_BIHAMDIHI.TEXT}: ${en.TASBIH.DUAS.SUBHANALLAHI_WA_BIHAMDIHI.MEANING}`
+    ]],
+    ['Zikar reminders', [en.ZIKAR.NOTIFICATION_INTERVAL, en.ZIKAR.PAUSE_DURING_SLEEP_HELP]],
+  ],
+  '/qibla-direction': [
+    ['Qibla direction', [en.QIBLA_PAGE.STATUS.QIBLA_BEARING_HELP, en.QIBLA_PAGE.STATUS.CALIBRATION_DEFAULT]],
+    ['Compass and location access', [en.QIBLA_PAGE.STATUS.COMPASS_PERMISSION_REQUIRED, en.QIBLA_PAGE.STATUS.LOCATION_PERMISSION_NEEDED]],
+  ],
+  '/salah-calendar': [
+    ['Monthly prayer timetable', [
+      'The salah calendar shows the daily Islamic prayer times for each date of the month.',
+      en.CALENDAR_PAGE.SPECIAL_DATES_FOR.replace('{{month}}', 'each month') + ' Ramadan dates, Sehri and Iftar times are included.'
+    ]],
+    ['Copy, share or save', [`You can copy, share or save the calendar to your device. ${en.CALENDAR_PAGE.SAVED}`]],
+  ],
+};
+
+const pageSections = url => {
+  if (url === '/privacy-policy') return privacySections();
+  return aboutSections[url] || featureSections[url] || [];
+};
+
+const aboutBody = url => pageSections(url).map(([heading, paragraphs]) =>
   `<section>${heading ? `<h2>${escapeHtml(heading)}</h2>` : ''}${paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</section>`
 ).join('');
 
@@ -722,7 +773,9 @@ const buildCityMonth = (city, month) => {
 
 fs.rmSync(outDir, { recursive: true, force: true });
 const counts = { home: 0, index: 0, country: 0, city: 0, prayer: 0, masjid: 0, blog: 0, dua: 0, shorts: 0, ramadan: 0, month: 0, static: 0 };
-for (const url of sitemapUrls) {
+// The home page is not in the sitemap (noindex), but it is still prerendered so the root never falls back to the
+// indexable app shell (dist/salahtime/index.html says index, follow).
+for (const url of new Set(['/', ...sitemapUrls])) {
   const parts = url.split('/').filter(Boolean);
   const prayerPage = seo.prayerPageBySlug(parts[0] ?? '');
   let html;
@@ -788,7 +841,8 @@ for (const url of sitemapUrls) {
 }
 
 const total = Object.values(counts).reduce((a, b) => a + b, 0);
-if (total !== sitemapUrls.length) throw new Error(`Prerendered ${total} pages for ${sitemapUrls.length} sitemap URLs`);
+const expectedPages = new Set(['/', ...sitemapUrls]).size;
+if (total !== expectedPages) throw new Error(`Prerendered ${total} pages for ${expectedPages} URLs (sitemap plus home)`);
 
 // ---------------------------------------------------------------- old city URLs
 // City pages used to live at /namaz-timings/<city>; Google still has many of those indexed.
