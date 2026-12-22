@@ -111,9 +111,9 @@
     <div class="wh-app-band">
       <div class="wh-phone" role="img" [attr.aria-label]="'WEB_HOME.PHONE_ALT' | translate">
         <img src="assets/images/logo.png" alt="" class="wh-phone-logo">
-        <span class="wh-phone-time">{{ next ? (next.time | date:'shortTime') : '05:01' }}</span>
-        <span class="wh-phone-prayer">{{ (next?.nameKey || 'FAJR') | translate }}</span>
-        <span class="wh-phone-city">{{ cityName }}</span>
+        <span class="wh-phone-time" *ngIf="next">{{ next.time | date:'shortTime' }}</span>
+        <span class="wh-phone-prayer" *ngIf="next">{{ next.nameKey | translate }}</span>
+        <span class="wh-phone-city" *ngIf="!needsLocation">{{ cityName }}</span>
         <span class="wh-phone-stop">{{ 'AZAN_ALARM.STOP' | translate }}</span>
       </div>
       <div class="wh-app-band-copy">
