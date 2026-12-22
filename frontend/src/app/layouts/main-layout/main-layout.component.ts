@@ -45,9 +45,13 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
   @ViewChild('headerCity') headerCity: any;
 
   /** Page content (web home "Choose city") asks for the header's location picker. */
-  @HostListener('window:salah-open-location')
-  openLocationFromPage(): void {
-    this.headerCity?.openLocationDialog();
+  @HostListener('window:salah-open-location', ['$event'])
+  openLocationFromPage(event: Event): void {
+    if (!this.headerCity) {
+      return;
+    }
+    this.headerCity.blocking = !!(event as CustomEvent).detail?.blocking;
+    void this.headerCity.openLocationDialog();
   }
   private readonly menuLabelFallbacks: Record<string, string> = {
     'MENU.DUAS': 'Duas',

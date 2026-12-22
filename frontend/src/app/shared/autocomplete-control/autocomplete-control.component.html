@@ -48,10 +48,10 @@
 
 </div>
 
-<div *ngIf="showLocationDialog" class="location-dialog-backdrop" (click)="closeLocationDialog()"></div>
+<div *ngIf="showLocationDialog" class="location-dialog-backdrop" (click)="dismissLocationDialog()"></div>
 <div *ngIf="showLocationDialog" class="location-dialog-wrap" role="dialog" aria-modal="true" aria-labelledby="location-dialog-title">
   <section class="location-dialog-card" [class.location-dialog-compact]="compactDialog" (click)="$event.stopPropagation()">
-    <button type="button" class="btn-close location-dialog-close" [attr.aria-label]="'LOCATION_DIALOG.CLOSE' | translate" (click)="closeLocationDialog()"></button>
+    <button type="button" class="btn-close location-dialog-close" [attr.aria-label]="'LOCATION_DIALOG.CLOSE' | translate" (click)="dismissLocationDialog()"></button>
 
     <ng-container *ngIf="locationDialogStep === 'options'; else manualLocationSearch">
       <div class="location-dialog-screen">

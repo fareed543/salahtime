@@ -243,6 +243,17 @@ export class AutocompleteControlComponent implements OnInit, OnDestroy {
     this.setPageScrollLocked(true);
   }
 
+  /** Set by the home page when no location is saved: the dialog cannot be dismissed until a city is chosen. */
+  blocking = false;
+
+  /** Backdrop and close button. While blocking and no location is saved, the dialog stays open. */
+  dismissLocationDialog(): void {
+    if (this.blocking && !this.citySelectedData) {
+      return;
+    }
+    this.closeLocationDialog();
+  }
+
   closeLocationDialog(): void {
     this.showLocationDialog = false;
     this.setPageScrollLocked(false);

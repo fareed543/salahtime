@@ -148,6 +148,10 @@ export class WebHomeComponent implements OnInit, OnDestroy {
     this.settings = settings;
     const location = settings?.location ?? null;
     this.needsLocation = !location;
+    if (!location) {
+      // No saved location: open the location dialog, which cannot be dismissed until a city is chosen.
+      window.dispatchEvent(new CustomEvent('salah-open-location', { detail: { blocking: true } }));
+    }
     this.zone.run(() => {
       this.location = location;
       this.cityName = location?.city.displayName || location?.city.city || '';
@@ -163,7 +167,7 @@ export class WebHomeComponent implements OnInit, OnDestroy {
 
   /** Opens the header's location picker (same dialog as "Change city"). */
   chooseLocation(): void {
-    window.dispatchEvent(new CustomEvent('salah-open-location'));
+    window.dispatchEvent(new CustomEvent('salah-open-location', { detail: { blocking: false } }));
   }
 
   private computeTimes(): void {
