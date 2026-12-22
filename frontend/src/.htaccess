@@ -53,6 +53,9 @@ RewriteRule ^(fajr-time|dhuhr-time|asr-time|maghrib-time|isha-time|ishraq-time|c
 # canada/scarborough -> canada/toronto
 RewriteRule ^(?:prayer-times|namaz-timings)/canada/scarborough(/[a-z]+-[0-9]{4})?/?$ https://salah-times.in/namaz-timings/canada/toronto [R=301,L,NE,E=NO_CACHE:1]
 RewriteRule ^(fajr-time|dhuhr-time|asr-time|maghrib-time|isha-time|ishraq-time|chasht-time|zawal-time|tahajjud-time)/canada/scarborough/?$ https://salah-times.in/$1/canada/toronto [R=301,L,NE,E=NO_CACHE:1]
+# Time pages for the six top cities (web only): served from their prerendered files, before the redirect below.
+RewriteCond %{DOCUMENT_ROOT}/prerendered/$1.html -f
+RewriteRule ^((?:ishraq|zawal|tahajjud)-time/india/(?:hyderabad|srinagar|new-delhi|chennai|lucknow|ahmedabad))/?$ prerendered/$1.html [L]
 RewriteRule ^(fajr-time|dhuhr-time|asr-time|maghrib-time|isha-time|ishraq-time|chasht-time|zawal-time|tahajjud-time)/([a-z0-9-]+)/([a-z0-9-]+)/?$ https://salah-times.in/namaz-timings/$2/$3 [R=301,L,NE,E=NO_CACHE:1]
 RewriteRule ^(?:prayer-times|namaz-timings)/([a-z0-9-]+)/([a-z0-9-]+)/[a-z]+-[0-9]{4}/?$ https://salah-times.in/namaz-timings/$1/$2 [R=301,L,NE,E=NO_CACHE:1]
 # 2393 cities not indexed (no clicks in the 3-month export): noindex shell.

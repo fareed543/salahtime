@@ -70,6 +70,9 @@ const staticPages = [
   ['/blog', 'daily', '0.7', ['src/app/components/blog']]
 ];
 
+const TIMING_PAGE_KEYS = ['ishraq', 'zawal', 'tahajjud'];
+const TIMING_PAGE_CITIES = ['india/hyderabad', 'india/srinagar', 'india/new-delhi', 'india/chennai', 'india/lucknow', 'india/ahmedabad'];
+
 const urlEntry = (url, lastmod, changefreq, priority) =>
   `  <url>\n    <loc>${siteUrl}${url}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
 
@@ -225,8 +228,12 @@ const main = async () => {
     .sort((a, b) => a.publicPath.localeCompare(b.publicPath))
     .map(masjid => urlEntry(masjid.publicPath, masjidLastmod(masjid), 'weekly', '0.7'));
 
+  // Time pages for the top cities (web only): /<ishraq|zawal|tahajjud>-time/india/<city>. Keep in sync with src/.htaccess.
+  const timingPageEntries = TIMING_PAGE_KEYS.flatMap(key => TIMING_PAGE_CITIES.map(city => urlEntry(`/${key}-time/${city}`, today, 'daily', '0.6')));
+
   const sitemaps = [
     ['sitemap-pages.xml', pageEntries, lastModified(staticPages.flatMap(page => page[3]))],
+    ['sitemap-timings.xml', timingPageEntries, today],
     // Country pages and city pages (/namaz-timings/<country>/<city>). Time-of-day and monthly URLs 301 to the city page (manual-action fix 2026-12-07).
     ['sitemap-cities.xml', [...countryEntries, ...cityEntries], citiesLastmod],
     // Not in the sitemap index (see below): the masjid list is still beta, so only the prerender step reads this file.
