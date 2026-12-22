@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { animate, query, style, transition, trigger } from '@angular/animations';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { environment } from 'src/environments/environment';
@@ -43,6 +43,12 @@ export function isHiddenOnWebsite(item: MenuConfigItem, native = Capacitor.isNat
 export class MainLayoutComponent implements OnInit, OnDestroy {
   readonly isNativeApp = Capacitor.isNativePlatform();
   @ViewChild('headerCity') headerCity: any;
+
+  /** Page content (web home "Choose city") asks for the header's location picker. */
+  @HostListener('window:salah-open-location')
+  openLocationFromPage(): void {
+    this.headerCity?.openLocationDialog();
+  }
   private readonly menuLabelFallbacks: Record<string, string> = {
     'MENU.DUAS': 'Duas',
     'MENU.DUAS_SHORTCUT': 'Duas shortcut',

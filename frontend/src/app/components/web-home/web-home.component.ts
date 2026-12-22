@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, Inject, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { firstValueFrom, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { SalahKey, SalahLocationSelection, SalahSettings } from 'src/app/models/salah.model';
 import {
   BLOG_LIST_PATH,
@@ -22,7 +22,6 @@ import { LocationService } from 'src/app/services/location.service';
 import { RamadanApiService } from 'src/app/services/ramadan-api.service';
 import { SettingsService } from 'src/app/services/settings.service';
 import { WaqtService } from 'src/app/services/waqt.service';
-import { defaultPrayerLocation } from 'src/app/utils/default-prayer-location';
 import { locationNow, locationOffsetHours } from 'src/app/utils/location-timezone';
 import { nextPrayer, timeUntil } from 'src/app/utils/next-prayer';
 import { playStoreLink } from 'src/app/utils/play-store-link';
@@ -72,7 +71,8 @@ export class WebHomeComponent implements OnInit, OnDestroy {
   next: HomePrayer | null = null;
   countdown = { hours: 0, minutes: 0 };
   cityName = '';
-  usingDefaultCity = false;
+  /** No saved location yet: show the choose-city prompt instead of any city's times (search engines get no default city). */
+  needsLocation = false;
   today = new Date();
   hijriDate = '';
   ramadanLink: string = RAMADAN_LIST_PATH;
@@ -146,11 +146,8 @@ export class WebHomeComponent implements OnInit, OnDestroy {
 
   private async applySettings(settings: SalahSettings | null): Promise<void> {
     this.settings = settings;
-    let location = settings?.location ?? null;
-    this.usingDefaultCity = !location;
-    if (!location) {
-      location = defaultPrayerLocation(await firstValueFrom(this.locationService.getOfflineLocationsList()));
-    }
+    const location = settings?.location ?? null;
+    this.needsLocation = !location;
     this.zone.run(() => {
       this.location = location;
       this.cityName = location?.city.displayName || location?.city.city || '';
@@ -159,9 +156,14 @@ export class WebHomeComponent implements OnInit, OnDestroy {
       this.ramadanLink = location?.city.country
         ? ramadanCityPath({ city: location.city.city, country: location.city.country })
         : RAMADAN_LIST_PATH;
-      this.loadMasjids(this.usingDefaultCity ? null : location);
+      this.loadMasjids(location);
       this.loading = false;
     });
+  }
+
+  /** Opens the header's location picker (same dialog as "Change city"). */
+  chooseLocation(): void {
+    window.dispatchEvent(new CustomEvent('salah-open-location'));
   }
 
   private computeTimes(): void {

@@ -55,7 +55,6 @@ const indiaPopular = seo.HOME_POPULAR_CITIES.map(city => seo.citySlug(city.city)
 const shortsPages = fs.existsSync(path.join(__dirname, 'shorts-pages.js')) ? require('./shorts-pages')({ root, loadTs }) : null;
 
 const staticPages = [
-  ['/', 'daily', '1.0', ['src/app/components/dashboard']],
   ['/namaz-timings', 'daily', '0.9', prayerTimesSources],
   ['/about', 'monthly', '0.8', ['src/app/components/about']],
   ['/about/methodology', 'monthly', '0.7', ['src/app/components/about']],

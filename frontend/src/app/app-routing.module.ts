@@ -25,7 +25,8 @@ const routes: Routes = [
           seo: {
             title: 'Salah Times Today: Namaz Timing & Prayer Times | SalahTime',
             description: 'SalahTime shows current namaz timing, namaz time, daily Islamic prayer times, Fajr, Dhuhr, Asr, Maghrib, Isha, Qibla direction, Islamic calendar, duas and tasbih tools.',
-            canonicalPath: '/'
+            canonicalPath: '/',
+            robots: 'noindex, follow'
           }
         }
       },

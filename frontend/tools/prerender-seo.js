@@ -374,8 +374,10 @@ const buildHome = () => {
     `<p>${link('/namaz-timings/india', 'Browse all cities in India')}</p></section>`,
     `<section><h2>Salah FAQ</h2>${faqHtml(seo.HOME_FAQ_ITEMS)}</section>`
   ].join('');
+  // Home shows the visitor's own city only; with no city saved it is a choose-city prompt, so it is not indexed.
   return renderPage({
     ...route,
+    noindex: true,
     url: `${seo.SITE_URL}/`,
     schemas: [['dashboard-faq-schema', { '@context': 'https://schema.org', ...seo.faqPageSchema(seo.HOME_FAQ_ITEMS) }]],
     body
