@@ -53,6 +53,7 @@ RewriteRule ^(fajr-time|dhuhr-time|asr-time|maghrib-time|isha-time|ishraq-time|c
 # canada/scarborough -> canada/toronto
 RewriteRule ^(?:prayer-times|namaz-timings)/canada/scarborough(/[a-z]+-[0-9]{4})?/?$ https://salah-times.in/namaz-timings/canada/toronto [R=301,L,NE,E=NO_CACHE:1]
 RewriteRule ^(fajr-time|dhuhr-time|asr-time|maghrib-time|isha-time|ishraq-time|chasht-time|zawal-time|tahajjud-time)/canada/scarborough/?$ https://salah-times.in/$1/canada/toronto [R=301,L,NE,E=NO_CACHE:1]
+# Revision 2026-12-22b: time-page condition fixed; file re-sent after it was removed on the server.
 # Time pages for the six top cities (web only): served from their prerendered files, before the redirect below.
 RewriteCond %{DOCUMENT_ROOT}/prerendered%{REQUEST_URI}.html -f
 RewriteRule ^/?((?:ishraq|zawal|tahajjud)-time/india/(?:hyderabad|srinagar|new-delhi|chennai|lucknow|ahmedabad))/?$ prerendered/$1.html [L]
