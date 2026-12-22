@@ -1726,3 +1726,72 @@ export function duaCategorySchema(category: SeoDuaCategory): object {
     }
   };
 }
+
+/**
+ * City facts for the city landing page: yearly range of Fajr and Isha, daylight length on the solstices and the
+ * nearest cities. Built from the same prayer-time calculation the page shows (`timesOn`), formatted in the
+ * city's own time zone, so the prerender (tools/prerender-seo.js) and the app (SeoCityPageService) write the same text.
+ */
+export function cityFactLines(
+  city: SeoCity,
+  timesOn: (date: Date) => Record<string, { start: Date } | undefined>,
+  zone: string,
+  nearby: SeoLocation[],
+  year: number
+): string[] {
+  const formatter = new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit' });
+  const clock = (date: Date) => formatter.format(date);
+  const minutesOf = (date: Date): number => {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date);
+    return Number(parts.find(p => p.type === 'hour')?.value ?? 0) * 60 + Number(parts.find(p => p.type === 'minute')?.value ?? 0);
+  };
+  // Sample the 1st and 15th of every month (noon local, so the day is the intended date in the city's zone).
+  const samples: Array<Record<string, { start: Date } | undefined>> = [];
+  for (let month = 0; month < 12; month++) {
+    for (const day of [1, 15]) {
+      samples.push(timesOn(new Date(year, month, day, 12)));
+    }
+  }
+  const range = (key: string): [Date, Date] | null => {
+    const points = samples.map(t => t[key]?.start).filter((d): d is Date => !!d);
+    if (!points.length) {
+      return null;
+    }
+    points.sort((a, b) => minutesOf(a) - minutesOf(b));
+    return [points[0], points[points.length - 1]];
+  };
+  const daylight = (month: number, day: number): string | null => {
+    const t = timesOn(new Date(year, month, day, 12));
+    const rise = t['tulu']?.start;
+    const set = t['maghrib']?.start;
+    if (!rise || !set) {
+      return null;
+    }
+    const minutes = Math.round((set.getTime() - rise.getTime()) / 60000);
+    return `${Math.floor(minutes / 60)} hours ${minutes % 60} minutes`;
+  };
+
+  const lines: string[] = [];
+  const fajr = range('fajr');
+  if (fajr) {
+    lines.push(`Fajr in ${city.city} starts between ${clock(fajr[0])} and ${clock(fajr[1])} over the year.`);
+  }
+  const isha = range('isha');
+  if (isha) {
+    lines.push(`Isha in ${city.city} starts between ${clock(isha[0])} and ${clock(isha[1])} over the year.`);
+  }
+  const june = daylight(5, 21);
+  const december = daylight(11, 21);
+  if (june && december) {
+    lines.push(`From sunrise to Maghrib, the day is about ${june} on 21 June and about ${december} on 21 December.`);
+  }
+  const near = nearby
+    .filter(other => other.coordinates && other.city !== city.city)
+    .slice(0, 3)
+    .map(other => `${other.city} (${Math.round(distanceKm(city as SeoLocation, other))} km)`);
+  if (near.length) {
+    lines.push(`Nearest cities with prayer times: ${near.join(', ')}.`);
+  }
+  lines.push(`All times on this page are shown in the ${zone} time zone.`);
+  return lines;
+}

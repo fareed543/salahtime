@@ -305,6 +305,12 @@ const cityTodaySection = city => {
     + `</tbody></table></section>`;
 };
 
+// City facts (yearly Fajr/Isha range, daylight on the solstices, nearest cities): same text as the app city page.
+const cityFactsSection = city => {
+  const lines = seo.cityFactLines(city, date => timesOn(city, date), zoneOf(city), seo.nearbyCities(city, locations, 3), now.getFullYear());
+  return `<section><h2>About prayer times in ${escapeHtml(city.city)}</h2><ul>${lines.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul></section>`;
+};
+
 const buildCity = city => {
   const meta = seo.cityPageMeta(city, farzText(timesFor(city)));
   const countrySlug = seo.citySlug(city.country ?? '');
@@ -316,6 +322,7 @@ const buildCity = city => {
     `<h1>${escapeHtml(translate(en.SALAHTIME.SEO_TITLE_CITY, { city: city.city, country: city.country }))}</h1>`,
     `<p>${escapeHtml(translate(en.SALAHTIME.SEO_DESC_CITY, { city: city.city, country: city.country }))}</p>`,
     cityTodaySection(city),
+    seo.isIndexedCity(city) ? cityFactsSection(city) : '',
     cityContentSection(city),
     prayerLinksSection(city),
     // NF-009 / NF-010: the city's monthly timetables and Ramadan timetable (same links as the app).
