@@ -9,12 +9,17 @@
           <span>{{ today | date:'fullDate' }}</span>
           <ng-container *ngIf="hijriDate"><span aria-hidden="true">·</span><span>{{ hijriDate }}</span></ng-container>
         </p>
-        <h1 id="whTitle" class="wh-hero-title">{{ 'WEB_HOME.HERO_TITLE' | translate:{ city: cityName } }}</h1>
-        <div class="wh-hero-actions">
-          <span class="wh-hero-hint" *ngIf="usingDefaultCity">{{ 'WEB_HOME.DEFAULT_CITY_HINT' | translate }}</span>
+        <h1 *ngIf="!needsLocation" id="whTitle" class="wh-hero-title">{{ 'WEB_HOME.HERO_TITLE' | translate:{ city: cityName } }}</h1>
+        <h1 *ngIf="needsLocation" id="whTitle" class="wh-hero-title">{{ 'WEB_HOME.CHOOSE_CITY_TITLE' | translate }}</h1>
+
+        <div class="wh-times-card wh-choose-city" *ngIf="needsLocation">
+          <p class="mb-3">{{ 'WEB_HOME.CHOOSE_CITY_TEXT' | translate }}</p>
+          <button type="button" class="btn btn-primary" (click)="chooseLocation()">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i> {{ 'WEB_HOME.CHOOSE_CITY_BUTTON' | translate }}
+          </button>
         </div>
 
-        <div class="wh-times-card">
+        <div class="wh-times-card" *ngIf="!needsLocation">
           <div class="wh-times-head">
             <div *ngIf="next; else allDone">
               <div class="wh-eyebrow">{{ 'WEB_HOME.NEXT_PRAYER' | translate }}</div>
@@ -106,9 +111,9 @@
     <div class="wh-app-band">
       <div class="wh-phone" role="img" [attr.aria-label]="'WEB_HOME.PHONE_ALT' | translate">
         <img src="assets/images/logo.png" alt="" class="wh-phone-logo">
-        <span class="wh-phone-time">{{ next ? (next.time | date:'shortTime') : '05:01' }}</span>
-        <span class="wh-phone-prayer">{{ (next?.nameKey || 'FAJR') | translate }}</span>
-        <span class="wh-phone-city">{{ cityName }}</span>
+        <span class="wh-phone-time" *ngIf="next">{{ next.time | date:'shortTime' }}</span>
+        <span class="wh-phone-prayer" *ngIf="next">{{ next.nameKey | translate }}</span>
+        <span class="wh-phone-city" *ngIf="!needsLocation">{{ cityName }}</span>
         <span class="wh-phone-stop">{{ 'AZAN_ALARM.STOP' | translate }}</span>
       </div>
       <div class="wh-app-band-copy">

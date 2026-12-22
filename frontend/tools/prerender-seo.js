@@ -305,6 +305,12 @@ const cityTodaySection = city => {
     + `</tbody></table></section>`;
 };
 
+// City facts (yearly Fajr/Isha range, daylight on the solstices, nearest cities): same text as the app city page.
+const cityFactsSection = city => {
+  const lines = seo.cityFactLines(city, date => timesOn(city, date), zoneOf(city), seo.nearbyCities(city, locations, 3), now.getFullYear());
+  return `<section><h2>About prayer times in ${escapeHtml(city.city)}</h2><ul>${lines.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul></section>`;
+};
+
 const buildCity = city => {
   const meta = seo.cityPageMeta(city, farzText(timesFor(city)));
   const countrySlug = seo.citySlug(city.country ?? '');
@@ -316,6 +322,7 @@ const buildCity = city => {
     `<h1>${escapeHtml(translate(en.SALAHTIME.SEO_TITLE_CITY, { city: city.city, country: city.country }))}</h1>`,
     `<p>${escapeHtml(translate(en.SALAHTIME.SEO_DESC_CITY, { city: city.city, country: city.country }))}</p>`,
     cityTodaySection(city),
+    seo.isIndexedCity(city) ? cityFactsSection(city) : '',
     cityContentSection(city),
     prayerLinksSection(city),
     // NF-009 / NF-010: the city's monthly timetables and Ramadan timetable (same links as the app).
@@ -374,8 +381,10 @@ const buildHome = () => {
     `<p>${link('/namaz-timings/india', 'Browse all cities in India')}</p></section>`,
     `<section><h2>Salah FAQ</h2>${faqHtml(seo.HOME_FAQ_ITEMS)}</section>`
   ].join('');
+  // Home shows the visitor's own city only; with no city saved it is a choose-city prompt, so it is not indexed.
   return renderPage({
     ...route,
+    noindex: true,
     url: `${seo.SITE_URL}/`,
     schemas: [['dashboard-faq-schema', { '@context': 'https://schema.org', ...seo.faqPageSchema(seo.HOME_FAQ_ITEMS) }]],
     body
@@ -511,6 +520,91 @@ const buildBlogAuthor = authorPath => {
   return renderPage({ ...meta, body, blogStyles: true });
 };
 
+// About pages: the same copy the app shows (src/assets/i18n/en.json, aboutUs) and the contact address
+// from contact.component.ts, so the text is in the raw HTML and not only after Angular runs.
+const aboutCopy = JSON.parse(read('src/assets/i18n/en.json')).aboutUs;
+const aboutContactEmail = 'admin.salah-times.in@gmail.com';
+const aboutSections = {
+  '/about': [
+    [aboutCopy.title, [aboutCopy.subtitle, aboutCopy.description]],
+    [aboutCopy.calc.TITLE, [aboutCopy.calc.INTRO]],
+    ['Fajr', [aboutCopy.fajr]], ['Dhuhr', [aboutCopy.dhuhr]], ['Asr', [aboutCopy.asr]],
+    ['Maghrib', [aboutCopy.maghrib]], ['Isha', [aboutCopy.isha]],
+    [aboutCopy.trust.WHO_TITLE, [aboutCopy.trust.WHO_TEXT]],
+    [aboutCopy.trust.PURPOSE_TITLE, [aboutCopy.trust.PURPOSE_TEXT]],
+    [null, [aboutCopy.footer]],
+  ],
+  '/about/methodology': [
+    [aboutCopy.method.TITLE, [aboutCopy.method.INTRO]],
+    [aboutCopy.calc.STEP_SUN_TITLE, [aboutCopy.calc.STEP_SUN]],
+    [aboutCopy.calc.STEP_NOON_TITLE, [aboutCopy.calc.STEP_NOON]],
+    [aboutCopy.calc.STEP_ANGLES_TITLE, [aboutCopy.calc.STEP_ANGLES]],
+    [aboutCopy.calc.METHODS_TITLE, [aboutCopy.calc.METHODS_INTRO, aboutCopy.calc.ANGLE_NOTE]],
+    [aboutCopy.calc.ASR_TITLE, [aboutCopy.calc.ASR_HANAFI, aboutCopy.calc.ASR_SHAFII]],
+    [aboutCopy.method.MADHAB_TITLE, [aboutCopy.method.MADHAB_TEXT]],
+    [aboutCopy.calc.ACCURACY_TITLE, [aboutCopy.calc.ACCURACY]],
+    [aboutCopy.method.SOURCES_TITLE, [aboutCopy.method.SOURCES_TEXT]],
+  ],
+  '/about/contact': [
+    [aboutCopy.contact.TITLE, [aboutCopy.contact.TEXT, `${aboutCopy.contact.EMAIL_LABEL}: ${aboutContactEmail}`, aboutCopy.contact.REPORT_TEXT]],
+  ],
+};
+
+// Privacy policy: the same text as privacy-policy.component.html (h2 headings, p and li text).
+const privacySections = () => {
+  const html = read('src/app/components/privacy-policy/privacy-policy.component.html');
+  const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const effective = (html.match(/subtitle="([^"]*)"/) || [])[1];
+  const out = effective ? [[null, [effective]]] : [];
+  let current = null;
+  const re = /<h2[^>]*>([\s\S]*?)<\/h2>|<p[^>]*>([\s\S]*?)<\/p>|<li[^>]*>([\s\S]*?)<\/li>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    if (m[1] !== undefined) { current = [text(m[1]), []]; out.push(current); continue; }
+    const t = text(m[2] ?? m[3]);
+    if (!t) continue;
+    if (!current) { current = [null, []]; out.push(current); }
+    current[1].push(t);
+  }
+  return out;
+};
+
+// Zikar (tasbih), Qibla and Calendar: only the app's own strings and route descriptions.
+const featureSections = {
+  '/zikar': [
+    ['Digital tasbih counter', [en.TASBIH.SUBTITLE, en.TASBIH.COUNT_HINT, en.TASBIH.CUSTOMIZE + ': ' + en.TASBIH.CUSTOM_TARGET_LABEL + '.', en.TASBIH.VIBRATION + ' and ' + en.TASBIH.SOUND.toLowerCase() + ' can be turned on or off.']],
+    ['Dhikr you can count', [
+      `${en.TASBIH.DUAS.SUBHANALLAH.TEXT}: ${en.TASBIH.DUAS.SUBHANALLAH.MEANING}`,
+      `${en.TASBIH.DUAS.ALHAMDULILLAH.TEXT}: ${en.TASBIH.DUAS.ALHAMDULILLAH.MEANING}`,
+      `${en.TASBIH.DUAS.ALLAHU_AKBAR.TEXT}: ${en.TASBIH.DUAS.ALLAHU_AKBAR.MEANING}`,
+      `${en.TASBIH.DUAS.ASTAGHFIRULLAH.TEXT}: ${en.TASBIH.DUAS.ASTAGHFIRULLAH.MEANING}`,
+      `${en.TASBIH.DUAS.LA_ILAHA_ILLALLAH.TEXT}: ${en.TASBIH.DUAS.LA_ILAHA_ILLALLAH.MEANING}`,
+      `${en.TASBIH.DUAS.SUBHANALLAHI_WA_BIHAMDIHI.TEXT}: ${en.TASBIH.DUAS.SUBHANALLAHI_WA_BIHAMDIHI.MEANING}`
+    ]],
+    ['Zikar reminders', [en.ZIKAR.NOTIFICATION_INTERVAL, en.ZIKAR.PAUSE_DURING_SLEEP_HELP]],
+  ],
+  '/qibla-direction': [
+    ['Qibla direction', [en.QIBLA_PAGE.STATUS.QIBLA_BEARING_HELP, en.QIBLA_PAGE.STATUS.CALIBRATION_DEFAULT]],
+    ['Compass and location access', [en.QIBLA_PAGE.STATUS.COMPASS_PERMISSION_REQUIRED, en.QIBLA_PAGE.STATUS.LOCATION_PERMISSION_NEEDED]],
+  ],
+  '/salah-calendar': [
+    ['Monthly prayer timetable', [
+      'The salah calendar shows the daily Islamic prayer times for each date of the month.',
+      en.CALENDAR_PAGE.SPECIAL_DATES_FOR.replace('{{month}}', 'each month') + ' Ramadan dates, Sehri and Iftar times are included.'
+    ]],
+    ['Copy, share or save', [`You can copy, share or save the calendar to your device. ${en.CALENDAR_PAGE.SAVED}`]],
+  ],
+};
+
+const pageSections = url => {
+  if (url === '/privacy-policy') return privacySections();
+  return aboutSections[url] || featureSections[url] || [];
+};
+
+const aboutBody = url => pageSections(url).map(([heading, paragraphs]) =>
+  `<section>${heading ? `<h2>${escapeHtml(heading)}</h2>` : ''}${paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</section>`
+).join('');
+
 const buildStatic = url => {
   const route = routeSeo.get(url);
   if (!route) throw new Error(`No data.seo with canonicalPath '${url}' for sitemap URL ${url}`);
@@ -518,6 +612,7 @@ const buildStatic = url => {
   const body = [
     `<nav aria-label="Breadcrumb">${link('/', 'Home')}</nav>`,
     `<h1>${escapeHtml(heading)}</h1><p>${escapeHtml(route.description)}</p>`,
+    aboutBody(url),
     `<section><h2>More from SalahTime</h2>`,
     linkList(seo.HOME_TOOL_LINKS.filter(tool => tool.route !== url).map(tool => link(tool.route, tool.title))),
     `</section>`
@@ -685,7 +780,9 @@ const buildCityMonth = (city, month) => {
 
 fs.rmSync(outDir, { recursive: true, force: true });
 const counts = { home: 0, index: 0, country: 0, city: 0, prayer: 0, masjid: 0, blog: 0, dua: 0, shorts: 0, ramadan: 0, month: 0, static: 0 };
-for (const url of sitemapUrls) {
+// The home page is not in the sitemap (noindex), but it is still prerendered so the root never falls back to the
+// indexable app shell (dist/salahtime/index.html says index, follow).
+for (const url of new Set(['/', ...sitemapUrls])) {
   const parts = url.split('/').filter(Boolean);
   const prayerPage = seo.prayerPageBySlug(parts[0] ?? '');
   let html;
@@ -751,7 +848,8 @@ for (const url of sitemapUrls) {
 }
 
 const total = Object.values(counts).reduce((a, b) => a + b, 0);
-if (total !== sitemapUrls.length) throw new Error(`Prerendered ${total} pages for ${sitemapUrls.length} sitemap URLs`);
+const expectedPages = new Set(['/', ...sitemapUrls]).size;
+if (total !== expectedPages) throw new Error(`Prerendered ${total} pages for ${expectedPages} URLs (sitemap plus home)`);
 
 // ---------------------------------------------------------------- old city URLs
 // City pages used to live at /namaz-timings/<city>; Google still has many of those indexed.
