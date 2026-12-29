@@ -490,3 +490,7 @@ body.rtl .salah-time-range {
 .st-swal .swal2-timer-progress-bar{
   background:rgba(17,116,99,.45);
 }
+
+/* Zikar/Tasbih: no minimum page height, so the counter fits one screen. */
+#main-content:has(.tasbih-page){min-height:0 !important}
+body:has(app-tasbih){padding-bottom:0 !important}

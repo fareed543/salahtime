@@ -95,3 +95,22 @@
 .tasbih-counter-round{
   margin:.45rem 0 0;
 }
+
+/* One-glance layout: the counter fits the viewport without vertical scrolling. */
+.tasbih-shell { padding-bottom: 0 !important; }
+.tasbih-page { min-height: 0; }
+.zikar-category-tabs { margin: 0 0 .45rem; }
+.zikar-category-tab { padding: .45rem .35rem; }
+.tasbih-counter-shell { padding: .1rem 0 0 !important; }
+.tasbih-progress-button { width: min(100%, 18.5rem, 22vh) !important; }
+.tasbih-dua-card .card-body { padding: .55rem .75rem !important; }
+.tasbih-dua-section { padding: .3rem .1rem !important; }
+.tasbih-dua-divider { margin: .15rem 0 !important; }
+.tasbih-dua-arabic { font-size: clamp(1.05rem, 3.6vh, 1.6rem) !important; line-height: 1.7 !important; margin: 0 !important; }
+.tasbih-dua-roman, .tasbih-dua-meaning { font-size: clamp(.72rem, 1.9vh, .92rem) !important; line-height: 1.35 !important; margin: 0 !important; }
+.tasbih-step-btn, .tasbih-floating-edit { width: 3rem !important; height: 3rem !important; }
+
+@media (max-height: 760px) {
+  .tasbih-progress-button { width: min(100%, 18.5rem, 18vh) !important; }
+  .tasbih-dua-meaning { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
