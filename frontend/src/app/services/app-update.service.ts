@@ -20,7 +20,10 @@ export class AppUpdateService {
   ) {}
 
   checkForUpdate(): Observable<AppUpdateInfo | null> {
-    return this.http.get<AppUpdateInfo>(environment.updateConfigUrl).pipe(
+    // Two version endpoints: the new app-version API first, the original http-app-version
+    // endpoint as fallback for installed apps. Remove the fallback once all users have updated.
+    return this.http.get<AppUpdateInfo>(environment.updateConfigUrlV2).pipe(
+      catchError(() => this.http.get<AppUpdateInfo>(environment.updateConfigUrl)),
       map((config) => {
         if (!config?.version) {
           return null;
