@@ -1141,7 +1141,7 @@ class AdminCommunityController extends Controller
     }
 
     /* ------------------------------------------------------------------ */
-    /* Helpers (mirrors AdminLocationsController)                          */
+    /* Helpers (mirrors AdminLocationController)                          */
     /* ------------------------------------------------------------------ */
 
     /** @return array<int,int> id => count */

@@ -10,7 +10,7 @@ use app\models\Customer;
 use app\models\Events;
 use app\models\EventMember;
 
-class HttpEventController extends \yii\web\Controller
+class EventController extends \yii\web\Controller
 {
     public function __construct($id, $module, $config = [])
     {

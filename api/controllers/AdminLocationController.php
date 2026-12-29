@@ -11,7 +11,7 @@ use Yii;
 use yii\web\Controller;
 use yii\web\Response;
 
-class AdminLocationsController extends Controller
+class AdminLocationController extends Controller
 {
     public function behaviors()
     {

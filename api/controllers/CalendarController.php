@@ -11,7 +11,7 @@ use app\models\LocationObservance;
 use yii\web\Controller;
 use yii\web\Response;
 
-class HttpCalendarController extends Controller
+class CalendarController extends Controller
 {
     public function behaviors()
     {

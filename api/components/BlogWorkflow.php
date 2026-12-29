@@ -9,7 +9,7 @@ use app\models\Customer;
 use Yii;
 
 /**
- * Blog article workflow shared by HttpBlogController (authors, readers) and AdminBlogController (NF-003):
+ * Blog article workflow shared by BlogController (authors, readers) and AdminBlogController (NF-003):
  * building versions, status changes, the proposal diff, view counting and JSON shapes.
  *
  * Status flow:  draft → submitted → published | rejected | changes_proposed

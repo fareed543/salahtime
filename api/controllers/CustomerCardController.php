@@ -9,7 +9,7 @@ use app\models\Cards;
 use yii\web\UploadedFile;
 use Intervention\Image\ImageManagerStatic as Image;
 
-class HttpCardController extends \yii\web\Controller
+class CustomerCardController extends \yii\web\Controller
 {
     public function __construct($id, $module, $config = [])
     {

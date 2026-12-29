@@ -21,7 +21,7 @@ use yii\web\Response;
  * Anyone can report; a valid Bearer token links the report to the logged-in user.
  * Limited to MAX_PER_HOUR reports per IP address. The admin is emailed for every report.
  */
-class HttpSupportController extends Controller
+class SupportController extends Controller
 {
     private const MAX_PER_HOUR = 5;
 

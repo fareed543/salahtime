@@ -10,7 +10,7 @@ use yii\web\Response;
  * Public language list for the app's language picker, managed in the back office (Languages).
  * The app only offers the codes it ships a translation for.
  */
-class HttpLanguageController extends \yii\web\Controller
+class LanguageController extends \yii\web\Controller
 {
     public function behaviors()
     {
