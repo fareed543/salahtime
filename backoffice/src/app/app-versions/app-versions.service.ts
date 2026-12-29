@@ -54,7 +54,7 @@ export class AppVersionsService {
 
   getAppVersions(): Observable<AdminAppVersionsResponse> {
     return this.http.get<AdminAppVersionsResponse>(
-      `${environment.apiUrl}admin/app-versions`,
+      `${environment.apiUrl}admin-config/app-versions`,
       { headers: this.buildAuthHeaders() }
     );
   }
@@ -67,7 +67,7 @@ export class AppVersionsService {
 
   saveAppVersion(payload: SaveAdminAppVersionPayload): Observable<AdminAppVersionsResponse> {
     return this.http.post<AdminAppVersionsResponse>(
-      `${environment.apiUrl}admin/save-app-version`,
+      `${environment.apiUrl}admin-config/save-app-version`,
       payload,
       { headers: this.buildAuthHeaders() }
     );
@@ -75,7 +75,7 @@ export class AppVersionsService {
 
   activateAppVersion(id: number): Observable<AdminAppVersionsResponse> {
     return this.http.post<AdminAppVersionsResponse>(
-      `${environment.apiUrl}admin/activate-app-version`,
+      `${environment.apiUrl}admin-config/activate-app-version`,
       { id },
       { headers: this.buildAuthHeaders() }
     );
@@ -83,7 +83,7 @@ export class AppVersionsService {
 
   deleteAppVersion(id: number): Observable<AdminAppVersionsResponse> {
     return this.http.post<AdminAppVersionsResponse>(
-      `${environment.apiUrl}admin/delete-app-version`,
+      `${environment.apiUrl}admin-config/delete-app-version`,
       { id },
       { headers: this.buildAuthHeaders() }
     );

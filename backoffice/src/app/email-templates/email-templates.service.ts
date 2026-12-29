@@ -48,7 +48,7 @@ export class EmailTemplatesService {
       .set('search', search.trim());
 
     return this.http.get<AdminEmailTemplatesListResponse>(
-      `${environment.apiUrl}admin/email-templates`,
+      `${environment.apiUrl}admin-content/email-templates`,
       {
         headers: this.buildAuthHeaders(),
         params
@@ -58,7 +58,7 @@ export class EmailTemplatesService {
 
   getEmailTemplateById(id: number): Observable<AdminEmailTemplateDetailResponse> {
     return this.http.get<AdminEmailTemplateDetailResponse>(
-      `${environment.apiUrl}admin/email-template-detail`,
+      `${environment.apiUrl}admin-content/email-template-detail`,
       {
         headers: this.buildAuthHeaders(),
         params: new HttpParams().set('id', id)
@@ -72,7 +72,7 @@ export class EmailTemplatesService {
     email_template: string;
   }): Observable<AdminEmailTemplateDetailResponse> {
     return this.http.post<AdminEmailTemplateDetailResponse>(
-      `${environment.apiUrl}admin/save-email-template`,
+      `${environment.apiUrl}admin-content/save-email-template`,
       payload,
       { headers: this.buildAuthHeaders() }
     );
@@ -80,7 +80,7 @@ export class EmailTemplatesService {
 
   deleteEmailTemplate(id: number): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(
-      `${environment.apiUrl}admin/delete-email-template`,
+      `${environment.apiUrl}admin-content/delete-email-template`,
       { id },
       { headers: this.buildAuthHeaders() }
     );
@@ -88,7 +88,7 @@ export class EmailTemplatesService {
 
   bulkDeleteEmailTemplates(ids: number[]): Observable<{ message: string; deletedCount: number }> {
     return this.http.post<{ message: string; deletedCount: number }>(
-      `${environment.apiUrl}admin/bulk-delete-email-templates`,
+      `${environment.apiUrl}admin-content/bulk-delete-email-templates`,
       { ids },
       { headers: this.buildAuthHeaders() }
     );

@@ -51,7 +51,7 @@ export class LanguagesService {
       .set('search', search.trim());
 
     return this.http.get<AdminLanguagesListResponse>(
-      `${environment.apiUrl}admin/languages`,
+      `${environment.apiUrl}admin-content/languages`,
       {
         headers: this.buildAuthHeaders(),
         params
@@ -61,7 +61,7 @@ export class LanguagesService {
 
   getLanguageById(id: number): Observable<AdminLanguageItem> {
     return this.http.get<AdminLanguageItem>(
-      `${environment.apiUrl}admin/language-detail`,
+      `${environment.apiUrl}admin-content/language-detail`,
       {
         headers: this.buildAuthHeaders(),
         params: new HttpParams().set('id', id)
@@ -79,7 +79,7 @@ export class LanguagesService {
     sort_order: number;
   }): Observable<AdminLanguageItem> {
     return this.http.post<AdminLanguageItem>(
-      `${environment.apiUrl}admin/save-language`,
+      `${environment.apiUrl}admin-content/save-language`,
       payload,
       { headers: this.buildAuthHeaders() }
     );
@@ -87,7 +87,7 @@ export class LanguagesService {
 
   toggleLanguageStatus(id: number): Observable<{ message: string; item: AdminLanguageItem }> {
     return this.http.post<{ message: string; item: AdminLanguageItem }>(
-      `${environment.apiUrl}admin/toggle-language-status`,
+      `${environment.apiUrl}admin-content/toggle-language-status`,
       { id },
       { headers: this.buildAuthHeaders() }
     );
@@ -95,7 +95,7 @@ export class LanguagesService {
 
   deleteLanguage(id: number): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(
-      `${environment.apiUrl}admin/delete-language`,
+      `${environment.apiUrl}admin-content/delete-language`,
       { id },
       { headers: this.buildAuthHeaders() }
     );

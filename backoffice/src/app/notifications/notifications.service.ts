@@ -56,7 +56,7 @@ export class NotificationsService {
 
   getNotifications(): Observable<AdminNotificationsResponse> {
     return this.http.get<AdminNotificationsResponse>(
-      `${environment.apiUrl}admin/notifications`,
+      `${environment.apiUrl}admin-content/notifications`,
       { headers: this.buildAuthHeaders() }
     );
   }
@@ -69,7 +69,7 @@ export class NotificationsService {
 
   saveNotification(payload: SaveAdminNotificationPayload): Observable<AdminNotificationsResponse> {
     return this.http.post<AdminNotificationsResponse>(
-      `${environment.apiUrl}admin/save-notification`,
+      `${environment.apiUrl}admin-content/save-notification`,
       payload,
       { headers: this.buildAuthHeaders() }
     );
@@ -78,7 +78,7 @@ export class NotificationsService {
   /** NF-013: sends a test push to the signed-in admin's own devices only. */
   sendTestNotification(payload: { title?: string; message?: string }): Observable<TestNotificationResult> {
     return this.http.post<TestNotificationResult>(
-      `${environment.apiUrl}admin/send-test-notification`,
+      `${environment.apiUrl}admin-content/send-test-notification`,
       payload,
       { headers: this.buildAuthHeaders() }
     );
@@ -86,7 +86,7 @@ export class NotificationsService {
 
   publishNotification(payload: SaveAdminNotificationPayload): Observable<AdminNotificationsResponse> {
     return this.http.post<AdminNotificationsResponse>(
-      `${environment.apiUrl}admin/publish-notification`,
+      `${environment.apiUrl}admin-content/publish-notification`,
       payload,
       { headers: this.buildAuthHeaders() }
     );

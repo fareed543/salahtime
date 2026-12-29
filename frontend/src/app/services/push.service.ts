@@ -96,7 +96,7 @@ export class PushService {
   }
 
   private sendToken(pushToken: string): void {
-    this.http.post(`${environment.apiUrl}admin/register-push-subscription`, {
+    this.http.post(`${environment.apiUrl}admin-content/register-push-subscription`, {
       installId: this.installId(),
       platform: Capacitor.getPlatform(),
       pushToken,

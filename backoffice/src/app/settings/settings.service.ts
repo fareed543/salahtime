@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
 import { environment } from 'src/environment/environment';
 
-/** One section of General Settings as returned by admin/settings. */
+/** One section of General Settings as returned by admin-config/settings. */
 export interface SettingsSection<TValues = Record<string, unknown>, TMeta = Record<string, unknown>> {
   values: TValues;
   meta: TMeta;
@@ -88,14 +88,14 @@ export class SettingsService {
 
   getSettings(): Observable<SettingsResponse> {
     return this.http.get<SettingsResponse>(
-      `${environment.apiUrl}admin/settings`,
+      `${environment.apiUrl}admin-config/settings`,
       { headers: this.buildAuthHeaders() }
     );
   }
 
   saveSection<TValues, TMeta>(section: string, values: TValues): Observable<{ section: SettingsSection<TValues, TMeta> }> {
     return this.http.post<{ section: SettingsSection<TValues, TMeta> }>(
-      `${environment.apiUrl}admin/save-settings`,
+      `${environment.apiUrl}admin-config/save-settings`,
       { section, values },
       { headers: this.buildAuthHeaders() }
     );
@@ -104,7 +104,7 @@ export class SettingsService {
   /** Sends a test OTP with the SMS settings as entered (saved or not). */
   testSms(mobile: string, values: SmsProviderValues): Observable<SmsTestResult> {
     return this.http.post<SmsTestResult>(
-      `${environment.apiUrl}admin/test-sms`,
+      `${environment.apiUrl}admin-config/test-sms`,
       { mobile, values },
       { headers: this.buildAuthHeaders() }
     );
@@ -113,7 +113,7 @@ export class SettingsService {
   /** Checks the selected OCR provider's key and model as entered (saved or not); reads no photo. */
   testOcr(values: OcrValues): Observable<OcrTestResult> {
     return this.http.post<OcrTestResult>(
-      `${environment.apiUrl}admin/test-ocr`,
+      `${environment.apiUrl}admin-config/test-ocr`,
       { values },
       { headers: this.buildAuthHeaders() }
     );

@@ -15,7 +15,7 @@ describe('LocationService auto location name (ST-00016)', () => {
   const chennai: SalahLocationCity = { city: 'Chennai', country: 'India', coordinates: { latitude: 13.08, longitude: 80.27 } };
   const yercaud = { lat: 11.7748, lng: 78.209 };
   const yercaudName = { city: 'Yercaud', displayName: 'Yercaud, Tamil Nadu, India', state: 'Tamil Nadu', country: 'India' };
-  const reverseGeocodeUrl = `${environment.apiUrl}http-location/reverse-geocode`;
+  const reverseGeocodeUrl = `${environment.apiUrl}location/reverse-geocode`;
 
   const expectLookup = () => http.expectOne((request) => request.url === reverseGeocodeUrl);
   const expectNoLookup = () => http.expectNone((request) => request.url === reverseGeocodeUrl);

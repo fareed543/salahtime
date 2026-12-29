@@ -165,7 +165,7 @@ export class AppTranslateService {
   }
 
   /**
-   * Loads the enabled languages from the back office (http-language/list) and caches them. Only codes
+   * Loads the enabled languages from the back office (language/list) and caches them. Only codes
    * the app has a translation for are kept; on any failure the current list stays.
    */
   refreshLanguages(): void {
@@ -173,7 +173,7 @@ export class AppTranslateService {
       return;
     }
 
-    this.http.get<{ items?: AppLanguage[] }>(`${environment.apiUrl}http-language/list`, {
+    this.http.get<{ items?: AppLanguage[] }>(`${environment.apiUrl}language/list`, {
       context: new HttpContext().set(SKIP_LOGIN_REDIRECT, true)
     }).subscribe({
       next: response => {

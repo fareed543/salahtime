@@ -36,7 +36,7 @@ describe('LocationService city search', () => {
     service.searchPublicCities(' CH ', 1).subscribe(results => expect(results).toEqual([cities[0]]));
     http.expectOne('assets/locations.json').flush(cities);
     // With internet the service also checks for a newer back-office city list; nothing newer here.
-    http.match(`${environment.apiUrl}http-location/latest-release`).forEach(request => request.flush({}));
+    http.match(`${environment.apiUrl}location/latest-release`).forEach(request => request.flush({}));
     service.searchPublicCities('mum').subscribe(results => expect(results).toEqual([cities[2]]));
     service.searchPublicCities('india', 20).subscribe(results => expect(results).toEqual(cities));
     service.searchPublicCities('no match').subscribe(results => expect(results).toEqual([]));
@@ -53,7 +53,7 @@ describe('LocationService city search', () => {
     environment.offline = false;
     spyOn(service, 'hasInternetConnection').and.returnValue(true);
     service.searchPublicCities('ch', 20).subscribe(results => expect(results).toEqual(cities.slice(0, 2)));
-    const request = http.expectOne(`${environment.apiUrl}http-location/search?q=ch&limit=20`);
+    const request = http.expectOne(`${environment.apiUrl}location/search?q=ch&limit=20`);
     request.flush({ items: cities.slice(0, 2) });
   });
 });

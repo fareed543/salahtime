@@ -24,7 +24,7 @@ export interface SupportIssueResponse {
   message: string;
 }
 
-/** Support Desk: sends "Report an Issue" submissions (http-support/*). */
+/** Support Desk: sends "Report an Issue" submissions (support/*). */
 @Injectable({
   providedIn: 'root'
 })
@@ -34,7 +34,7 @@ export class SupportApiService {
   /** Sent as JSON. File attachments are not accepted. */
   submitIssue(payload: SupportIssuePayload): Observable<SupportIssueResponse> {
     // Reporting works without an account, so an expired session must not bounce the user to login.
-    return this.http.post<SupportIssueResponse>(`${environment.apiUrl}http-support/submit`, payload, {
+    return this.http.post<SupportIssueResponse>(`${environment.apiUrl}support/submit`, payload, {
       context: new HttpContext().set(SKIP_LOGIN_REDIRECT, true)
     });
   }

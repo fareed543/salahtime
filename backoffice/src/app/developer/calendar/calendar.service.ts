@@ -52,14 +52,14 @@ export class CalendarService {
 
   getAdjustments(): Observable<AdminCalendarAdjustmentResponse> {
     return this.http.get<AdminCalendarAdjustmentResponse>(
-      `${environment.apiUrl}admin/calendar-adjustments`,
+      `${environment.apiUrl}admin-config/calendar-adjustments`,
       { headers: this.buildAuthHeaders() }
     );
   }
 
   saveAdjustments(items: AdminCalendarAdjustment[]): Observable<AdminCalendarAdjustmentResponse> {
     return this.http.post<AdminCalendarAdjustmentResponse>(
-      `${environment.apiUrl}admin/save-calendar-adjustments`,
+      `${environment.apiUrl}admin-config/save-calendar-adjustments`,
       { items },
       { headers: this.buildAuthHeaders() }
     );
@@ -67,14 +67,14 @@ export class CalendarService {
 
   getSpecialDates(): Observable<AdminCalendarSpecialDateResponse> {
     return this.http.get<AdminCalendarSpecialDateResponse>(
-      `${environment.apiUrl}admin/calendar-special-dates`,
+      `${environment.apiUrl}admin-config/calendar-special-dates`,
       { headers: this.buildAuthHeaders() }
     );
   }
 
   saveSpecialDates(items: AdminCalendarSpecialDate[]): Observable<AdminCalendarSpecialDateResponse> {
     return this.http.post<AdminCalendarSpecialDateResponse>(
-      `${environment.apiUrl}admin/save-calendar-special-dates`,
+      `${environment.apiUrl}admin-config/save-calendar-special-dates`,
       { items },
       { headers: this.buildAuthHeaders() }
     );

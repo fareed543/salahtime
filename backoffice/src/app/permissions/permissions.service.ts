@@ -30,7 +30,7 @@ export class PermissionsService {
   ) {}
 
   getPermissions(): Observable<PermissionsResponse> {
-    return this.http.get<PermissionsResponse>(`${environment.apiUrl}admin/permissions`, {
+    return this.http.get<PermissionsResponse>(`${environment.apiUrl}admin-user/permissions`, {
       headers: this.buildAuthHeaders()
     });
   }
@@ -43,13 +43,13 @@ export class PermissionsService {
     description?: string;
     status: boolean;
   }): Observable<PermissionsResponse> {
-    return this.http.post<PermissionsResponse>(`${environment.apiUrl}admin/save-permission`, payload, {
+    return this.http.post<PermissionsResponse>(`${environment.apiUrl}admin-user/save-permission`, payload, {
       headers: this.buildAuthHeaders()
     });
   }
 
   deletePermission(id: number): Observable<{ message: string }> {
-    return this.http.post<{ message: string }>(`${environment.apiUrl}admin/delete-permission`, { id }, {
+    return this.http.post<{ message: string }>(`${environment.apiUrl}admin-user/delete-permission`, { id }, {
       headers: this.buildAuthHeaders()
     });
   }

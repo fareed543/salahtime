@@ -250,10 +250,9 @@ export interface ProgramMemberAddPayload {
   force?: boolean;
 }
 
-/** Back office API for masjid and program management (admin-community/*). */
+/** Back office API for masjid and program management (admin-masjid/* and admin-program/*). */
 @Injectable({ providedIn: 'root' })
 export class CommunityService {
-  private readonly baseUrl = `${environment.apiUrl}admin-community`;
 
   constructor(
     private readonly http: HttpClient,
@@ -261,96 +260,96 @@ export class CommunityService {
   ) {}
 
   listMasjids(filters: Record<string, string | number>): Observable<PageResponse<MasjidRow>> {
-    return this.http.get<PageResponse<MasjidRow>>(`${this.baseUrl}/masjids`, this.options(filters))
+    return this.http.get<PageResponse<MasjidRow>>(`${environment.apiUrl}admin-masjid/masjids`, this.options(filters))
       .pipe(map((response) => this.normalizePage(response)));
   }
 
   masjid(id: number): Observable<MasjidDetail> {
-    return this.http.get<MasjidDetail>(`${this.baseUrl}/masjid/${id}`, this.options());
+    return this.http.get<MasjidDetail>(`${environment.apiUrl}admin-masjid/masjid/${id}`, this.options());
   }
 
   saveMasjid(id: number, payload: MasjidSavePayload): Observable<{ message: string; item: MasjidDetail }> {
-    return this.http.put<{ message: string; item: MasjidDetail }>(`${this.baseUrl}/masjid/${id}`, payload, this.options());
+    return this.http.put<{ message: string; item: MasjidDetail }>(`${environment.apiUrl}admin-masjid/masjid/${id}`, payload, this.options());
   }
 
   /** Reads timings from a board photo (slow: an AI reads the image). Returns a draft only. */
   captureMasjidTimings(id: number, image: Blob): Observable<MasjidTimingCapture> {
-    return this.http.post<MasjidTimingCapture>(`${this.baseUrl}/masjid-timing-capture/${id}`, this.imageForm(image, 'board.jpg'), this.options());
+    return this.http.post<MasjidTimingCapture>(`${environment.apiUrl}admin-masjid/masjid-timing-capture/${id}`, this.imageForm(image, 'board.jpg'), this.options());
   }
 
   masjidTimingVersions(id: number): Observable<MasjidTimingVersion[]> {
-    return this.http.get<{ versions: MasjidTimingVersion[] }>(`${this.baseUrl}/masjid-timing-versions/${id}`, this.options())
+    return this.http.get<{ versions: MasjidTimingVersion[] }>(`${environment.apiUrl}admin-masjid/masjid-timing-versions/${id}`, this.options())
       .pipe(map((response) => response?.versions ?? []));
   }
 
   /** Restoring is saved as a new version, so it can itself be undone. */
   restoreMasjidTimings(id: number, versionId: number): Observable<{ message: string; item: MasjidDetail }> {
-    return this.http.post<{ message: string; item: MasjidDetail }>(`${this.baseUrl}/masjid-timing-restore/${id}`, { versionId }, this.options());
+    return this.http.post<{ message: string; item: MasjidDetail }>(`${environment.apiUrl}admin-masjid/masjid-timing-restore/${id}`, { versionId }, this.options());
   }
 
   uploadMasjidImage(id: number, image: Blob): Observable<MasjidImage> {
-    return this.http.post<MasjidImage>(`${this.baseUrl}/masjid-images/${id}`, this.imageForm(image, 'photo.jpg'), this.options());
+    return this.http.post<MasjidImage>(`${environment.apiUrl}admin-masjid/masjid-images/${id}`, this.imageForm(image, 'photo.jpg'), this.options());
   }
 
   deleteMasjidImage(imageId: number): Observable<{ message: string }> {
-    return this.http.delete<{ message: string }>(`${this.baseUrl}/masjid-image/${imageId}`, this.options());
+    return this.http.delete<{ message: string }>(`${environment.apiUrl}admin-masjid/masjid-image/${imageId}`, this.options());
   }
 
   /** Approves a pending masjid, otherwise toggles active/inactive. */
   toggleMasjidStatus(id: number): Observable<{ message: string; status: MasjidStatus; isActive: boolean }> {
-    return this.http.patch<{ message: string; status: MasjidStatus; isActive: boolean }>(`${this.baseUrl}/masjid-status/${id}`, {}, this.options());
+    return this.http.patch<{ message: string; status: MasjidStatus; isActive: boolean }>(`${environment.apiUrl}admin-masjid/masjid-status/${id}`, {}, this.options());
   }
 
   deleteMasjid(id: number): Observable<{ message: string }> {
-    return this.http.delete<{ message: string }>(`${this.baseUrl}/masjid/${id}`, this.options());
+    return this.http.delete<{ message: string }>(`${environment.apiUrl}admin-masjid/masjid/${id}`, this.options());
   }
 
   listPrograms(filters: Record<string, string | number>): Observable<PageResponse<ProgramRow>> {
-    return this.http.get<PageResponse<ProgramRow>>(`${this.baseUrl}/programs`, this.options(filters))
+    return this.http.get<PageResponse<ProgramRow>>(`${environment.apiUrl}admin-program/programs`, this.options(filters))
       .pipe(map((response) => this.normalizePage(response)));
   }
 
   program(id: number): Observable<ProgramDetail> {
-    return this.http.get<ProgramDetail>(`${this.baseUrl}/program/${id}`, this.options());
+    return this.http.get<ProgramDetail>(`${environment.apiUrl}admin-program/program/${id}`, this.options());
   }
 
   saveProgram(id: number, payload: Partial<ProgramDetail>): Observable<{ message: string; item: ProgramDetail }> {
-    return this.http.put<{ message: string; item: ProgramDetail }>(`${this.baseUrl}/program/${id}`, payload, this.options());
+    return this.http.put<{ message: string; item: ProgramDetail }>(`${environment.apiUrl}admin-program/program/${id}`, payload, this.options());
   }
 
   /** CR-024: members with search (name / mobile), role and gender filters. */
   programMembers(id: number, filters: Record<string, string | number>): Observable<ProgramMembersResponse> {
-    return this.http.get<ProgramMembersResponse>(`${this.baseUrl}/program-members/${id}`, this.options(filters));
+    return this.http.get<ProgramMembersResponse>(`${environment.apiUrl}admin-program/program-members/${id}`, this.options(filters));
   }
 
   addProgramMember(id: number, payload: ProgramMemberAddPayload): Observable<{ message: string; status: string; created: boolean }> {
-    return this.http.post<{ message: string; status: string; created: boolean }>(`${this.baseUrl}/program-member-add/${id}`, payload, this.options());
+    return this.http.post<{ message: string; status: string; created: boolean }>(`${environment.apiUrl}admin-program/program-member-add/${id}`, payload, this.options());
   }
 
   /** role: 2 volunteer, 3 subscriber, 0 remove. */
   setProgramMemberRole(id: number, idCustomer: number, role: 0 | 2 | 3): Observable<{ message: string }> {
-    return this.http.post<{ message: string }>(`${this.baseUrl}/program-member-role/${id}`, { idCustomer, role }, this.options());
+    return this.http.post<{ message: string }>(`${environment.apiUrl}admin-program/program-member-role/${id}`, { idCustomer, role }, this.options());
   }
 
   deleteProgram(id: number): Observable<{ message: string }> {
-    return this.http.delete<{ message: string }>(`${this.baseUrl}/program/${id}`, this.options());
+    return this.http.delete<{ message: string }>(`${environment.apiUrl}admin-program/program/${id}`, this.options());
   }
 
   halqaOptions(): Observable<OptionItem[]> {
-    return this.http.get<OptionItem[]>(`${this.baseUrl}/halqa-options`, this.options());
+    return this.http.get<OptionItem[]>(`${environment.apiUrl}admin-program/halqa-options`, this.options());
   }
 
   /** NF-016: masjids that have members, for the export dialog. */
   memberExportOptions(): Observable<MemberExportMasjidOption[]> {
-    return this.http.get<MemberExportMasjidOption[]>(`${this.baseUrl}/member-export-options`, this.options());
+    return this.http.get<MemberExportMasjidOption[]>(`${environment.apiUrl}admin-program/member-export-options`, this.options());
   }
 
   memberExportCount(filters: MemberExportFilters): Observable<{ total: number; masjidCount: number }> {
-    return this.http.post<{ total: number; masjidCount: number }>(`${this.baseUrl}/member-export`, { ...filters, countOnly: true }, this.options());
+    return this.http.post<{ total: number; masjidCount: number }>(`${environment.apiUrl}admin-program/member-export`, { ...filters, countOnly: true }, this.options());
   }
 
   memberExport(filters: MemberExportFilters): Observable<MemberExportResult> {
-    return this.http.post<MemberExportResult>(`${this.baseUrl}/member-export`, filters, this.options());
+    return this.http.post<MemberExportResult>(`${environment.apiUrl}admin-program/member-export`, filters, this.options());
   }
 
   private options(filters: Record<string, string | number> = {}): { headers: HttpHeaders; params: HttpParams } {

@@ -33,14 +33,14 @@ export class MenuService {
 
   getFrontendMenuConfig(): Observable<FrontendMenuConfig> {
     return this.http.get<FrontendMenuConfig>(
-      `${environment.apiUrl}admin/menu-config`,
+      `${environment.apiUrl}admin-config/menu-config`,
       { headers: this.buildAuthHeaders() }
     );
   }
 
   saveFrontendMenuConfig(payload: FrontendMenuConfig): Observable<FrontendMenuConfig> {
     return this.http.post<FrontendMenuConfig>(
-      `${environment.apiUrl}admin/save-menu-config`,
+      `${environment.apiUrl}admin-config/save-menu-config`,
       payload,
       { headers: this.buildAuthHeaders() }
     );

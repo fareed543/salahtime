@@ -67,7 +67,7 @@ export class AddressLookupService {
 
     if (this.locationService.hasInternetConnection()) {
       try {
-        const response = await firstValueFrom(this.http.get<any>(`${environment.apiUrl}http-location/pincode`, { params: { code: pincode } }));
+        const response = await firstValueFrom(this.http.get<any>(`${environment.apiUrl}location/pincode`, { params: { code: pincode } }));
         if (response?.success) {
           return {
             city: response.city ?? undefined,
@@ -96,7 +96,7 @@ export class AddressLookupService {
 
     if (this.locationService.hasInternetConnection()) {
       try {
-        const response = await firstValueFrom(this.http.get<any>(`${environment.apiUrl}http-location/reverse-geocode`, {
+        const response = await firstValueFrom(this.http.get<any>(`${environment.apiUrl}location/reverse-geocode`, {
           params: { lat: String(lat), lng: String(lng), detail: '1' }
         }));
         const location = response?.location;

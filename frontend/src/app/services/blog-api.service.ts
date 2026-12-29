@@ -146,12 +146,12 @@ export interface BlogMine {
   author: BlogAuthor;
 }
 
-/** Blog (NF-003): reading published articles and writing your own (http-blog/*). */
+/** Blog (NF-003): reading published articles and writing your own (blog/*). */
 @Injectable({
   providedIn: 'root'
 })
 export class BlogApiService {
-  private readonly base = `${environment.apiUrl}http-blog/`;
+  private readonly base = `${environment.apiUrl}blog/`;
   // Reading works without an account, so an expired session must not bounce the reader to login.
   private readonly publicContext = new HttpContext().set(SKIP_LOGIN_REDIRECT, true);
 

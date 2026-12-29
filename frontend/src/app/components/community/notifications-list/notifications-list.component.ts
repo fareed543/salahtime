@@ -80,7 +80,7 @@ export class NotificationsListComponent implements OnInit {
 
   ngOnInit(): void {
     this.push.permission$.subscribe((value) => this.permission = value);
-    this.http.get<{ list: Announcement[] }>(`${environment.apiUrl}admin/public-notifications`).subscribe({
+    this.http.get<{ list: Announcement[] }>(`${environment.apiUrl}admin-content/public-notifications`).subscribe({
       next: (response) => {
         this.items = response?.list ?? [];
         this.loading = false;
