@@ -171,6 +171,7 @@ const routes: Routes = [
         path: 'zikar',
         loadChildren: () => import('./components/tasbih/tasbih.module').then(m => m.TasbihModule),
         data: {
+          titleKey: 'ZIKAR.TITLE',
           seo: {
             title: 'Digital Tasbih Counter | SalahTime',
             description: 'Use the SalahTime digital tasbih counter alongside namaz timing, duas, Qibla direction and Islamic daily tools.',
@@ -179,9 +180,18 @@ const routes: Routes = [
         }
       },
       {
+        // Tasbih counter: same counter as Zikar, without reminder notifications.
         path: 'tasbih',
-        redirectTo: 'zikar',
-        pathMatch: 'full'
+        loadChildren: () => import('./components/tasbih/tasbih.module').then(m => m.TasbihModule),
+        data: {
+          notifications: false,
+          titleKey: 'TASBIH.TITLE',
+          seo: {
+            title: 'Digital Tasbih Counter | SalahTime',
+            description: 'Use the SalahTime digital tasbih counter alongside namaz timing, duas, Qibla direction and Islamic daily tools.',
+            canonicalPath: '/tasbih'
+          }
+        }
       },
       {
         // NF-015 Sunnah Shorts. Title and description: SHORTS_META in seo/seo-content.ts.

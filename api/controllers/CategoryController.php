@@ -11,7 +11,7 @@ use app\models\BudgetPlanner;
 use app\models\Type;
 use Intervention\Image\ImageManagerStatic as Image;
 
-class HttpCategoryController extends \yii\web\Controller
+class CategoryController extends \yii\web\Controller
 {
     public function __construct($id, $module, $config = [])
     {

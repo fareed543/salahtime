@@ -82,20 +82,20 @@ export class LocationsService {
       }
     });
 
-    return this.http.get<LocationListResponse | { data?: LocationListResponse }>(`${environment.apiUrl}admin-locations/${kind}`, {
+    return this.http.get<LocationListResponse | { data?: LocationListResponse }>(`${environment.apiUrl}admin-location/${kind}`, {
       headers: this.buildAuthHeaders(),
       params
     }).pipe(map((response) => this.normalizeListResponse(response)));
   }
 
   detail(kind: LocationKind, id: number): Observable<any> {
-    return this.http.get<any>(`${environment.apiUrl}admin-locations/${this.getSingularKind(kind)}/${id}`, {
+    return this.http.get<any>(`${environment.apiUrl}admin-location/${this.getSingularKind(kind)}/${id}`, {
       headers: this.buildAuthHeaders()
     });
   }
 
   save(kind: LocationKind, payload: any, id?: number | null): Observable<any> {
-    const baseUrl = `${environment.apiUrl}admin-locations`;
+    const baseUrl = `${environment.apiUrl}admin-location`;
     const url = id ? `${baseUrl}/${this.getSingularKind(kind)}/${id}` : `${baseUrl}/${kind}`;
     const request = id
       ? this.http.put<any>(url, payload, { headers: this.buildAuthHeaders() })
@@ -106,35 +106,35 @@ export class LocationsService {
 
   toggleStatus(kind: LocationKind, id: number): Observable<{ message: string }> {
     return this.http.patch<{ message: string }>(
-      `${environment.apiUrl}admin-locations/${this.getSingularKind(kind)}/${id}/status`,
+      `${environment.apiUrl}admin-location/${this.getSingularKind(kind)}/${id}/status`,
       {},
       { headers: this.buildAuthHeaders() }
     );
   }
 
   delete(kind: LocationKind, id: number): Observable<{ message: string }> {
-    return this.http.delete<{ message: string }>(`${environment.apiUrl}admin-locations/${this.getSingularKind(kind)}/${id}`, {
+    return this.http.delete<{ message: string }>(`${environment.apiUrl}admin-location/${this.getSingularKind(kind)}/${id}`, {
       headers: this.buildAuthHeaders()
     });
   }
 
   bulkDelete(kind: LocationKind, ids: number[]): Observable<{ message: string; deletedCount: number }> {
     return this.http.post<{ message: string; deletedCount: number }>(
-      `${environment.apiUrl}admin-locations/bulk-delete`,
+      `${environment.apiUrl}admin-location/bulk-delete`,
       { kind, ids },
       { headers: this.buildAuthHeaders() }
     );
   }
 
   releaseStatus(): Observable<LocationReleaseStatus> {
-    return this.http.get<LocationReleaseStatus>(`${environment.apiUrl}admin-locations/release`, {
+    return this.http.get<LocationReleaseStatus>(`${environment.apiUrl}admin-location/release`, {
       headers: this.buildAuthHeaders()
     });
   }
 
   release(notes: string): Observable<{ message: string; release: LocationReleaseItem }> {
     return this.http.post<{ message: string; release: LocationReleaseItem }>(
-      `${environment.apiUrl}admin-locations/release`,
+      `${environment.apiUrl}admin-location/release`,
       { notes },
       { headers: this.buildAuthHeaders() }
     );
@@ -142,7 +142,7 @@ export class LocationsService {
 
   /** The JSON a release would publish now (auth needed, so fetched as a blob rather than a plain link). */
   releasePreview(): Observable<Blob> {
-    return this.http.get(`${environment.apiUrl}admin-locations/release-preview`, {
+    return this.http.get(`${environment.apiUrl}admin-location/release-preview`, {
       headers: this.buildAuthHeaders(),
       responseType: 'blob'
     });

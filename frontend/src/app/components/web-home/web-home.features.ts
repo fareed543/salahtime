@@ -14,7 +14,7 @@ export const WEB_HOME_FEATURES: WebHomeFeature[] = [
   { key: 'TIMETABLE', icon: 'bi-calendar3', route: '/salah-calendar' },
   { key: 'AZAN_ALARM', icon: 'bi-alarm', route: '/settings', appOnly: true },
   { key: 'QIBLA', icon: 'bi-compass', route: '/qibla-direction' },
-  { key: 'ZIKAR', icon: 'bi-flower1', route: '/tasbih' },
+  { key: 'ZIKAR', icon: 'bi-flower1', route: '/zikar' },
   { key: 'DUAS', icon: 'bi-journal-richtext', route: '/duas' },
   { key: 'SHORTS', icon: 'bi-collection-play', route: '/shorts' },
   { key: 'MASJIDS', icon: 'bi-buildings', route: '/masjid' },

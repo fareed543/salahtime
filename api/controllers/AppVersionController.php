@@ -6,7 +6,7 @@ use Yii;
 use app\models\AppVersion;
 use yii\web\Response;
 
-class HttpAppVersionController extends \yii\web\Controller
+class AppVersionController extends \yii\web\Controller
 {
     public function behaviors()
     {

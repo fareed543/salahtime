@@ -45,7 +45,7 @@ export class RolesService {
   ) {}
 
   getRoles(): Observable<RolesResponse> {
-    return this.http.get<RolesResponse>(`${environment.apiUrl}admin/roles`, {
+    return this.http.get<RolesResponse>(`${environment.apiUrl}admin-user/roles`, {
       headers: this.buildAuthHeaders()
     });
   }
@@ -58,13 +58,13 @@ export class RolesService {
     status: boolean;
     permissionIds: number[];
   }): Observable<RolesResponse> {
-    return this.http.post<RolesResponse>(`${environment.apiUrl}admin/save-role`, payload, {
+    return this.http.post<RolesResponse>(`${environment.apiUrl}admin-user/save-role`, payload, {
       headers: this.buildAuthHeaders()
     });
   }
 
   deleteRole(id: number): Observable<{ message: string }> {
-    return this.http.post<{ message: string }>(`${environment.apiUrl}admin/delete-role`, { id }, {
+    return this.http.post<{ message: string }>(`${environment.apiUrl}admin-user/delete-role`, { id }, {
       headers: this.buildAuthHeaders()
     });
   }

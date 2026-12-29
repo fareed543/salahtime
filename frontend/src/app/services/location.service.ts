@@ -307,7 +307,7 @@ export class LocationService {
     this.releaseCheckInFlight = true;
     try {
       const latest = await firstValueFrom(this.http.get<{ version: number; url?: string; checksum?: string }>(
-        `${environment.apiUrl}http-location/latest-release`
+        `${environment.apiUrl}location/latest-release`
       ));
       this.safeStorageSet(this.RELEASE_CHECKED_KEY, String(Date.now()));
       const current = this.readCachedRelease();
@@ -393,7 +393,7 @@ export class LocationService {
 
   getCountries(): Observable<PublicLocationCountry[]> {
     return this.http.get<PublicLocationListResponse<PublicLocationCountry>>(
-      `${environment.apiUrl}http-location/countries`
+      `${environment.apiUrl}location/countries`
     ).pipe(
       map((response) => response.items ?? [])
     );
@@ -401,7 +401,7 @@ export class LocationService {
 
   getCountryDirectory(countrySlug: string): Observable<PublicCountryDirectoryResponse> {
     return this.http.get<PublicCountryDirectoryResponse>(
-      `${environment.apiUrl}http-location/country-directory`,
+      `${environment.apiUrl}location/country-directory`,
       {
         params: { countrySlug }
       }
@@ -423,7 +423,7 @@ export class LocationService {
     }
 
     return this.http.get<PublicLocationListResponse<SalahLocationCity>>(
-      `${environment.apiUrl}http-location/search`,
+      `${environment.apiUrl}location/search`,
       {
         params: {
           q: query,
@@ -606,7 +606,7 @@ export class LocationService {
     try {
       const response = await firstValueFrom(
         this.http.get<ReverseGeocodeResponse>(
-          `${environment.apiUrl}http-location/reverse-geocode`,
+          `${environment.apiUrl}location/reverse-geocode`,
           {
             params: {
               lat: String(latitude),

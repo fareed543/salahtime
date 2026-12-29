@@ -9,7 +9,6 @@ use DateTime;
 use yii\db\Query;
 use yii\web\UploadedFile;
 use app\models\Customer;
-use app\models\Events;
 use yii\web\Response;
 use Intervention\Image\ImageManagerStatic as Image;
 
@@ -705,65 +704,6 @@ class BudgetController extends \yii\web\Controller
             return \yii\helpers\Json::encode(['error' => 'UnAuthorized']);
         }
     }
-
-    public function actionEvents()
-    {
-        $headers = Yii::$app->request->headers;
-        if ($headers->has('Authorization')) {
-            $authorizationHeader = $headers->get('Authorization');
-            $token = str_replace('Bearer ', '', $authorizationHeader);
-            $user = Customer::find()->where(['authKey' => $token])->one();
-
-            if ($user) {
-                $events = Events::find()
-                    ->where(['id_customer' => $user->id])
-                    ->orderBy(['id_event' => SORT_DESC])
-                    ->all();
-
-                $eventData = [];
-                foreach ($events as $event) {
-                    // Retrieve participants with names for each event
-                    $participantsQuery = (new Query())
-                        ->select(['bt_event_member.id_member', 'bt_member.firstname', 'bt_member.lastname']) // Correct table
-                        ->from('bt_event_member')
-                        ->leftJoin('bt_member', 'bt_event_member.id_member = bt_member.id_member')
-                        ->where(['bt_event_member.id_event' => $event->id_event]);
-
-                    $participantsCommand = $participantsQuery->createCommand();
-                    $participants = $participantsCommand->queryAll(); // Get all participant details
-
-                    // Format participants to include their names
-                    $formattedParticipants = array_map(function ($participant) {
-                        return [
-                            'id_member' => $participant['id_member'],
-                            'firstname' => $participant['firstname'],
-                            'lastname' => $participant['lastname']
-                        ];
-                    }, $participants);
-
-                    $eventData[] = [
-                        'id_event' => $event->id_event,
-                        'event_name' => $event->event_name,
-                        'start_date' => $event->start_date,
-                        'end_date' => $event->end_date,
-                        'status' => $event->status,
-                        'id_customer' => $event->id_customer,
-                        'members' => $formattedParticipants
-                    ];
-                }
-
-                Yii::$app->response->statusCode = 200;
-                return \yii\helpers\Json::encode($eventData);
-            } else {
-                Yii::$app->response->statusCode = 401;
-                return \yii\helpers\Json::encode(['error' => 'Unauthorized']);
-            }
-        } else {
-            Yii::$app->response->statusCode = 401;
-            return \yii\helpers\Json::encode(['error' => 'Unauthorized']);
-        }
-    }
-
 
     public function actionExpenseMemberTotal()
     {

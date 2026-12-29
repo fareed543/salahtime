@@ -111,7 +111,7 @@ export class UsersService {
     }
 
     return this.http.get<AdminUsersListResponse>(
-      `${environment.apiUrl}admin/users`,
+      `${environment.apiUrl}admin-user/users`,
       {
         headers: this.buildAuthHeaders(),
         params
@@ -123,7 +123,7 @@ export class UsersService {
 
   getUserById(id: number): Observable<AdminUserDetailResponse> {
     return this.http.get<AdminUserDetailResponse>(
-      `${environment.apiUrl}admin/user-detail`,
+      `${environment.apiUrl}admin-user/user-detail`,
       {
         headers: this.buildAuthHeaders(),
         params: new HttpParams().set('id', id)
@@ -133,7 +133,7 @@ export class UsersService {
 
   deleteUser(id: number): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(
-      `${environment.apiUrl}admin/delete-user`,
+      `${environment.apiUrl}admin-user/delete-user`,
       { id },
       {
         headers: this.buildAuthHeaders()
@@ -143,7 +143,7 @@ export class UsersService {
 
   bulkDeleteUsers(ids: number[]): Observable<{ message: string; deletedCount: number }> {
     return this.http.post<{ message: string; deletedCount: number }>(
-      `${environment.apiUrl}admin/bulk-delete-users`,
+      `${environment.apiUrl}admin-user/bulk-delete-users`,
       { ids },
       {
         headers: this.buildAuthHeaders()
@@ -153,7 +153,7 @@ export class UsersService {
 
   saveUser(payload: Partial<AdminUserDetailResponse> & { id?: number; roleId?: number; roleIds?: number[] }): Observable<AdminUserDetailResponse> {
     return this.http.post<AdminUserDetailResponse>(
-      `${environment.apiUrl}admin/save-user`,
+      `${environment.apiUrl}admin-user/save-user`,
       payload,
       {
         headers: this.buildAuthHeaders()

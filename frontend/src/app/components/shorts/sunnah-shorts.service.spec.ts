@@ -83,7 +83,7 @@ describe('SunnahShortsService (NF-015)', () => {
     service.toggleLike(item);
     expect(service.isLiked(item)).toBeTrue();
     expect(item.likes).toBe(11);
-    const request = http.expectOne(`${environment.apiUrl}http-sunnah/like`);
+    const request = http.expectOne(`${environment.apiUrl}sunnah/like`);
     expect(request.request.body.cardId).toBe(7);
     expect(request.request.body.liked).toBeTrue();
     expect(request.request.body.deviceId).toMatch(/^[A-Za-z0-9-]{16,64}$/);
@@ -94,12 +94,12 @@ describe('SunnahShortsService (NF-015)', () => {
   it('falls back to the cached list when offline', () => {
     const list: SunnahList = { version: 1, categories: [{ id: 1, name: { en: 'Sunnat-e-Zohar' }, cardCount: 1 }], cards: [card()] };
     service.list().subscribe();
-    http.expectOne(`${environment.apiUrl}http-sunnah/list`).flush(list);
+    http.expectOne(`${environment.apiUrl}sunnah/list`).flush(list);
 
     service.retry();
     let offline: SunnahList | undefined;
     service.list().subscribe(result => offline = result);
-    http.expectOne(`${environment.apiUrl}http-sunnah/list`).error(new ProgressEvent('offline'));
+    http.expectOne(`${environment.apiUrl}sunnah/list`).error(new ProgressEvent('offline'));
     expect(offline?.cards.length).toBe(1);
   });
 });

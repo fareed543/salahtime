@@ -34,7 +34,7 @@ use yii\web\UploadedFile;
  *   POST http-blog/proposal/{id}        { decision: accept|decline, note? } answer an editor's proposed changes
  *   POST http-blog/cover                multipart "image" -> { imageUrl, thumbUrl }
  */
-class HttpBlogController extends Controller
+class BlogController extends Controller
 {
     private const AUTHOR_ACTIONS = ['mine', 'my-article', 'save', 'submit', 'proposal', 'cover'];
 

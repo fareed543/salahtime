@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { AppTranslateService } from 'src/app/services/translate.service';
 import { LocalStorageService } from 'src/app/services/local-storage.service';
@@ -13,6 +14,11 @@ interface TasbihDuaStep {
   arabic: string;
   target: number;
   category: 'morning' | 'evening' | 'night';
+  // Optional second tab the step also appears in (e.g. after-Fajr and after-Asr sessions).
+  alsoIn?: Array<'morning' | 'evening' | 'night'>;
+  // Reference and grading as researched; verify before publishing.
+  source?: string;
+  grading?: string;
 }
 
 interface TasbihState {
@@ -45,7 +51,19 @@ export class TasbihComponent implements OnInit {
   private readonly notificationsAction: ScreenHeaderAction = { id: 'notifications', icon: 'bi-bell', ariaLabel: '', toggle: true };
   private readonly headerActionList = [this.resetAction, this.vibrationAction, this.notificationsAction];
 
+  // Tasbih route turns reminders off; the Zikar route keeps them (route data `notifications`).
+  get showNotifications(): boolean {
+    return this.route.snapshot.data['notifications'] !== false;
+  }
+
+  get titleKey(): string {
+    return this.route.snapshot.data['titleKey'] ?? 'ZIKAR.TITLE';
+  }
+
   get headerActions(): ScreenHeaderAction[] {
+    if (!this.showNotifications) {
+      return [this.resetAction, this.vibrationAction];
+    }
     this.resetAction.ariaLabel = this.i18n.translateWithParams('TASBIH.RESET', {});
     this.vibrationAction.ariaLabel = this.i18n.translateWithParams('TASBIH.VIBRATION', {});
     this.vibrationAction.active = this.state.vibrationEnabled;
@@ -83,7 +101,14 @@ export class TasbihComponent implements OnInit {
     { id: 'HASBIYALLAH', arabic: 'حَسْبِيَ اللَّهُ وَنِعْمَ الْوَكِيلُ', target: 33, category: 'night' },
     { id: 'ALLAHUMMA_SALLI', arabic: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', target: 33, category: 'morning' },
     { id: 'RABBIGHFIRLI', arabic: 'رَبِّ اغْفِرْ لِي', target: 33, category: 'evening' },
-    { id: 'YA_HAYYU_YA_QAYYUM', arabic: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ', target: 33, category: 'night' }
+    { id: 'YA_HAYYU_YA_QAYYUM', arabic: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ', target: 33, category: 'night' },
+    { id: 'KALIMA_TAMJEED', arabic: 'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ', target: 100, category: 'morning', alsoIn: ['evening'], source: "Sahih Muslim 2695 (four-phrase form only; the 'la hawla' addition has no authentic source found)", grading: 'Sahih (four-phrase form); full form unverified' },
+    { id: 'DAROOD_SHAREEF', arabic: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ', target: 100, category: 'morning', alsoIn: ['evening'], source: 'Sahih al-Bukhari 3370; Sahih Muslim 406 (number varies by edition)', grading: 'Sahih' },
+    { id: 'DAROOD_BARAKAT', arabic: 'اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ', target: 100, category: 'morning', alsoIn: ['evening'], source: 'Source not yet verified (same narration family as Bukhari 3370)', grading: 'Not yet verified' },
+    { id: 'ISTIGHFAR_100', arabic: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ', target: 100, category: 'morning', alsoIn: ['evening'], source: "Jami' at-Tirmidhi 3577; Sunan Abu Dawud 1517 (Bilal ibn Yasar, from his father and grandfather)", grading: 'Tirmidhi: Hasan (Darussalam) or Sahih (Albani); Abu Dawud: Sahih (Albani)' },
+    { id: 'AYAT_AL_KURSI', arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ', target: 1, category: 'night', source: 'Sahih al-Bukhari 2311, cited by a practice guide; not verified on a primary source', grading: 'Not yet verified' },
+    { id: 'QUL_SURAHS', arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ', target: 3, category: 'night', source: 'Sahih al-Bukhari 5017 (Aisha; sunnah.com numbering, one source gives 5960)', grading: 'Sahih (sunnah.global)' },
+    { id: 'TASBIH_FATIMAH', arabic: 'سُبْحَانَ اللَّهِ ٣٣ · الْحَمْدُ لِلَّهِ ٣٣ · اللَّهُ أَكْبَرُ ٣٤', target: 100, category: 'night', source: 'Sahih al-Bukhari 3113 and Sahih Muslim (Ali and Fatimah at bedtime); from memory, not verified here', grading: 'Sahih (widely accepted); reference not yet verified' }
   ];
 
   state: TasbihState = {
@@ -105,7 +130,8 @@ export class TasbihComponent implements OnInit {
     public i18n: AppTranslateService,
     private notificationService: NotificationService,
     private matDialog: MatDialog,
-    private appReviewService: AppReviewService
+    private appReviewService: AppReviewService,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -113,7 +139,9 @@ export class TasbihComponent implements OnInit {
     if (saved) {
       this.state = { ...this.state, ...saved };
     }
-    this.restoreZikarReminderState();
+    if (this.showNotifications) {
+      this.restoreZikarReminderState();
+    }
     this.state.counts = this.normalizeCounts(this.state.counts);
   }
 
@@ -124,7 +152,7 @@ export class TasbihComponent implements OnInit {
   get visibleDuas(): TasbihDuaStep[] {
     return this.selectedCategory === 'all'
       ? this.duas
-      : this.duas.filter((dua) => dua.category === this.selectedCategory);
+      : this.duas.filter((dua) => dua.category === this.selectedCategory || !!dua.alsoIn?.includes(this.selectedCategory as TasbihDuaStep['category']));
   }
 
   get currentCount(): number {

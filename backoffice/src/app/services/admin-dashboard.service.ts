@@ -164,7 +164,7 @@ export class AdminDashboardService {
 
   getSummary(): Observable<AdminDashboardSummary> {
     return this.http.get<AdminDashboardSummary>(
-      `${environment.apiUrl}admin/dashboard-summary`,
+      `${environment.apiUrl}admin-dashboard/dashboard-summary`,
       { headers: this.buildAuthHeaders() }
     );
   }

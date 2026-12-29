@@ -1,4 +1,4 @@
-// NF-015 Sunnah Shorts: shape of http-sunnah/list (api/components/SunnahShorts.php).
+// NF-015 Sunnah Shorts: shape of sunnah/list (api/components/SunnahShorts.php).
 
 /** Text per app language; English is always present and is the fallback. */
 export type SunnahText = { en: string; [language: string]: string };

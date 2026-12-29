@@ -32,7 +32,7 @@ export class SunnahShortsService {
   constructor(private http: HttpClient, private storage: LocalStorageService) {}
 
   list(): Observable<SunnahList> {
-    return this.list$ ??= this.http.get<SunnahList>(`${environment.apiUrl}http-sunnah/list`).pipe(
+    return this.list$ ??= this.http.get<SunnahList>(`${environment.apiUrl}sunnah/list`).pipe(
       map(list => {
         if (list?.version !== 1 || !Array.isArray(list.cards) || !Array.isArray(list.categories)) {
           throw new Error('Unsupported Sunnah list');
@@ -130,7 +130,7 @@ export class SunnahShortsService {
     liked ? this.liked.add(card.id) : this.liked.delete(card.id);
     card.likes = Math.max(0, card.likes + (liked ? 1 : -1));
     this.storage.setItem(LIKED_KEY, [...this.liked]);
-    this.http.post<{ likes: number }>(`${environment.apiUrl}http-sunnah/like`,
+    this.http.post<{ likes: number }>(`${environment.apiUrl}sunnah/like`,
       { cardId: card.id, deviceId: this.deviceId(), liked },
       { context: new HttpContext().set(SKIP_SPINNER, true) }
     ).subscribe({

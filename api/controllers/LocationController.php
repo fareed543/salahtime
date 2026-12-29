@@ -9,7 +9,7 @@ use app\models\LocationCountry;
 use yii\web\Controller;
 use yii\web\Response;
 
-class HttpLocationController extends Controller
+class LocationController extends Controller
 {
     public function behaviors()
     {

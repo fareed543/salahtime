@@ -19,7 +19,7 @@ use yii\web\Response;
  * A like is one row per card + device id (a random id the app keeps in localStorage). Likes are
  * limited per IP so a script cannot inflate counts quickly.
  */
-class HttpSunnahController extends Controller
+class SunnahController extends Controller
 {
     private const LIKES_PER_IP_PER_10_MIN = 200;
 

@@ -62,7 +62,7 @@ export class HijriCalendarService {
     if (!this.adjustmentsRequest$) {
       const adjustmentsSource = environment.offline
         ? this.adjustmentsAssetPath
-        : `${environment.apiUrl}http-calendar/adjustments`;
+        : `${environment.apiUrl}calendar/adjustments`;
 
       this.adjustmentsRequest$ = this.http.get<{
         items?: HijriCalendarAdjustment[];

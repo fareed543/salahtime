@@ -7,7 +7,7 @@ use yii\helpers\Json;
 use yii\web\Controller;
 use yii\web\Response;
 
-class HttpMenuController extends Controller
+class MenuController extends Controller
 {
     private const MENU_STORAGE_PATH = '@app/data/frontend-menu.json';
 
