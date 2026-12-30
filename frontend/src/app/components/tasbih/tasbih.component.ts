@@ -87,24 +87,11 @@ export class TasbihComponent implements OnInit {
         break;
     }
   }
-  readonly storageKey = 'tasbih-state-v3';
+  readonly storageKey = 'tasbih-state-v4';
   readonly roundOptions = [33, 99, 1000];
   readonly duas: TasbihDuaStep[] = [
-    { id: 'SUBHANALLAH', arabic: 'سُبْحَانَ اللَّهِ', target: 33, category: 'morning' },
-    { id: 'ALHAMDULILLAH', arabic: 'الْحَمْدُ لِلَّهِ', target: 33, category: 'morning' },
-    { id: 'ALLAHU_AKBAR', arabic: 'اللَّهُ أَكْبَرُ', target: 34, category: 'morning' },
-    { id: 'ASTAGHFIRULLAH', arabic: 'أَسْتَغْفِرُ اللَّهَ', target: 33, category: 'evening' },
-    { id: 'LA_ILAHA_ILLALLAH', arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ', target: 33, category: 'evening' },
-    { id: 'SUBHANALLAHI_WA_BIHAMDIHI', arabic: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', target: 33, category: 'evening' },
-    { id: 'SUBHANALLAHIL_AZEEM', arabic: 'سُبْحَانَ اللَّهِ الْعَظِيمِ', target: 33, category: 'night' },
-    { id: 'LA_HAWLA_WALA_QUWWATA', arabic: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', target: 33, category: 'night' },
-    { id: 'HASBIYALLAH', arabic: 'حَسْبِيَ اللَّهُ وَنِعْمَ الْوَكِيلُ', target: 33, category: 'night' },
-    { id: 'ALLAHUMMA_SALLI', arabic: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', target: 33, category: 'morning' },
-    { id: 'RABBIGHFIRLI', arabic: 'رَبِّ اغْفِرْ لِي', target: 33, category: 'evening' },
-    { id: 'YA_HAYYU_YA_QAYYUM', arabic: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ', target: 33, category: 'night' },
     { id: 'KALIMA_TAMJEED', arabic: 'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ', target: 100, category: 'morning', alsoIn: ['evening'], source: "Sahih Muslim 2695 (four-phrase form only; the 'la hawla' addition has no authentic source found)", grading: 'Sahih (four-phrase form); full form unverified' },
     { id: 'DAROOD_SHAREEF', arabic: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ', target: 100, category: 'morning', alsoIn: ['evening'], source: 'Sahih al-Bukhari 3370; Sahih Muslim 406 (number varies by edition)', grading: 'Sahih' },
-    { id: 'DAROOD_BARAKAT', arabic: 'اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ', target: 100, category: 'morning', alsoIn: ['evening'], source: 'Source not yet verified (same narration family as Bukhari 3370)', grading: 'Not yet verified' },
     { id: 'ISTIGHFAR_100', arabic: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ', target: 100, category: 'morning', alsoIn: ['evening'], source: "Jami' at-Tirmidhi 3577; Sunan Abu Dawud 1517 (Bilal ibn Yasar, from his father and grandfather)", grading: 'Tirmidhi: Hasan (Darussalam) or Sahih (Albani); Abu Dawud: Sahih (Albani)' },
     { id: 'AYAT_AL_KURSI', arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ', target: 1, category: 'night', source: 'Sahih al-Bukhari 2311, cited by a practice guide; not verified on a primary source', grading: 'Not yet verified' },
     { id: 'QUL_SURAHS', arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ', target: 3, category: 'night', source: 'Sahih al-Bukhari 5017 (Aisha; sunnah.com numbering, one source gives 5960)', grading: 'Sahih (sunnah.global)' },
