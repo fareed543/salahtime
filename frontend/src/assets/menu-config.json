@@ -67,13 +67,24 @@
       "requiresAuth": false
     },
     {
+      "id": 18,
+      "code": "",
+      "labelKey": "MENU.TASBIH",
+      "icon": "bi-record-circle",
+      "route": "/tasbih",
+      "enabled": true,
+      "sortOrder": 7,
+      "exact": false,
+      "requiresAuth": false
+    },
+    {
       "id": 7,
       "code": "",
       "labelKey": "MENU.DUAS",
       "icon": "bi-book",
       "route": "/duas",
       "enabled": false,
-      "sortOrder": 7,
+      "sortOrder": 8,
       "exact": false,
       "requiresAuth": false
     },
@@ -84,7 +95,7 @@
       "icon": "bi-calendar-event",
       "route": "/programs",
       "enabled": true,
-      "sortOrder": 8,
+      "sortOrder": 9,
       "exact": false,
       "requiresAuth": true
     },
@@ -95,7 +106,7 @@
       "icon": "bi-building",
       "route": "/masjid",
       "enabled": true,
-      "sortOrder": 9,
+      "sortOrder": 10,
       "exact": false,
       "requiresAuth": true
     },
@@ -106,7 +117,7 @@
       "icon": "bi-geo-alt",
       "route": "/area",
       "enabled": false,
-      "sortOrder": 10,
+      "sortOrder": 11,
       "exact": false,
       "requiresAuth": true
     },
@@ -117,7 +128,7 @@
       "icon": "bi-gear",
       "route": "/settings",
       "enabled": false,
-      "sortOrder": 11,
+      "sortOrder": 12,
       "exact": false,
       "requiresAuth": false
     },
@@ -128,7 +139,7 @@
       "icon": "bi-info-circle",
       "route": "/about",
       "enabled": true,
-      "sortOrder": 12,
+      "sortOrder": 13,
       "exact": false,
       "requiresAuth": false
     },
@@ -139,7 +150,7 @@
       "icon": "bi-shield-check",
       "route": "/privacy-policy",
       "enabled": true,
-      "sortOrder": 13,
+      "sortOrder": 14,
       "exact": false,
       "requiresAuth": false
     },
@@ -150,7 +161,7 @@
       "icon": "bi-collection-play",
       "route": "/shorts",
       "enabled": false,
-      "sortOrder": 7.5,
+      "sortOrder": 15,
       "exact": false,
       "requiresAuth": false
     },
@@ -161,7 +172,7 @@
       "icon": "bi-journal-text",
       "route": "/blog",
       "enabled": false,
-      "sortOrder": 7.6,
+      "sortOrder": 16,
       "exact": false,
       "requiresAuth": false
     },
@@ -172,7 +183,7 @@
       "icon": "bi-bell",
       "route": "/notifications",
       "enabled": false,
-      "sortOrder": 7.7,
+      "sortOrder": 17,
       "exact": false,
       "requiresAuth": false
     },
@@ -183,7 +194,7 @@
       "icon": "bi-flag",
       "route": "/report-issue",
       "enabled": false,
-      "sortOrder": 14,
+      "sortOrder": 18,
       "exact": false,
       "requiresAuth": false
     }
